@@ -117,7 +117,7 @@ STYLE = {  # fill, stroke, text, dash
 
 def diagram(key, lang):
     spec = D[key]
-    w, h, gx, gy, pad = 178, 62, 64, 26, 18
+    w, h, gx, gy, pad = 178, 62, 124, 26, 18
     rows = max(len(c) for c in spec["cols"])
     height = pad * 2 + rows * h + (rows - 1) * gy + 18
     width = pad * 2 + len(spec["cols"]) * w + (len(spec["cols"]) - 1) * gx
@@ -130,6 +130,7 @@ def diagram(key, lang):
     parts = [f'<svg class="dg" viewBox="0 0 {width} {height}" role="img" aria-label="{html.escape(key)}" xmlns="http://www.w3.org/2000/svg">',
              '<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
              '<path d="M0 0L10 5L0 10z" fill="#4A3D6E"/></marker></defs>']
+    labels = []  # drawn last, so boxes never cover them
     for a, b, zl, el in spec["edges"]:
         ax, ay, _ = pos[a]
         bx, by, _ = pos[b]
@@ -141,7 +142,7 @@ def diagram(key, lang):
         parts.append(f'<path d="M{x1:.0f} {y1:.0f} C{(x1 + x2) / 2:.0f} {y1:.0f} {(x1 + x2) / 2:.0f} {y2:.0f} {x2 - 2:.0f} {y2:.0f}" '
                      f'fill="none" stroke="#8B82A0" stroke-width="1.4" marker-end="url(#ah)"/>')
         if label:
-            parts.append(f'<text x="{(x1 + x2) / 2:.0f}" y="{(y1 + y2) / 2 - 6:.0f}" class="el">{html.escape(label)}</text>')
+            labels.append(f'<text x="{(x1 + x2) / 2:.0f}" y="{(y1 + y2) / 2 - 7:.0f}" class="el">{html.escape(label)}</text>')
     for nid, (x, y, node) in pos.items():
         _, kind, zt, zs, et, es = node
         title, sub = (zt, zs) if lang == "zh" else (et, es)
@@ -150,6 +151,7 @@ def diagram(key, lang):
         parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{w}" height="{h}" rx="10" fill="{fill}" stroke="{stroke}" stroke-width="1.3"{d}/>')
         parts.append(f'<text x="{x + w / 2:.0f}" y="{y + 26:.0f}" class="nt" fill="{text}">{html.escape(title)}</text>')
         parts.append(f'<text x="{x + w / 2:.0f}" y="{y + 45:.0f}" class="ns" fill="{text}">{html.escape(sub)}</text>')
+    parts += labels
     parts.append("</svg>")
     return f'<figure class="diagram"><div class="dg-scroll">{"".join(parts)}</div></figure>'
 
