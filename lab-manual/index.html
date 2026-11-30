@@ -132,6 +132,10 @@ body[data-os="mac"] .os-win, body[data-os="win"] .os-mac { display: none; }
 .dg .el { font: 500 10.5px var(--mono); fill: var(--ink-2); text-anchor: middle; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-3); margin: -8px 0 18px; }
 
+details.more { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); padding: 4px 16px; margin: 8px 0 16px; max-width: 80ch; }
+details.more > summary { cursor: pointer; font-weight: 600; font-size: 14.5px; padding: 8px 0; }
+details.more[open] { padding-bottom: 8px; }
+details.more p, details.more li { font-size: 14.5px; }
 .done-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0 18px; max-width: 78ch; }
 .done-list .eyebrow { display: block; }
 .done-list ul { list-style: none; padding: 0; margin: 8px 0 0; }
@@ -150,9 +154,9 @@ body[data-os="mac"] .os-win, body[data-os="win"] .os-mac { display: none; }
 </header>
 <div class="wrap">
   <aside class="rail"><details open><summary>目录 · Contents</summary><span class="eyebrow">Contents</span>
-<nav class="toc" data-lang="zh" hidden><ol><li class="l2"><a href="#zh-overview">课程总览</a></li><li class="l3"><a href="#zh-how-to-read">怎么读这本手册</a></li><li class="l2"><a href="#zh-ch0">第 0 章 · 准备环境并认识 App</a></li><li class="l3"><a href="#zh-s0-1">0.1 安装并登录 App，确认有 GPT-6 Luna</a></li><li class="l3"><a href="#zh-s0-2">0.2 检查本机工具，缺什么装什么</a></li><li class="l3"><a href="#zh-s0-3">0.3 建工作目录，克隆课程</a></li><li class="l3"><a href="#zh-s0-4">0.4 创建 Python 虚拟环境并安装依赖</a></li><li class="l3"><a href="#zh-s0-5">0.5 运行能力探测</a></li><li class="l3"><a href="#zh-s0-6">0.6 在 App 添加课程文件夹</a></li><li class="l3"><a href="#zh-s0-7">0.7 设置模式、权限和工作位置</a></li><li class="l3"><a href="#zh-s0-8">0.8 看一眼 Customize（只看不装）</a></li><li class="l3"><a href="#zh-s0-9">0.9 完成检查</a></li><li class="l2"><a href="#zh-lab1">Lab 1 · 楚河汉界：把需求说清楚</a></li><li class="l3"><a href="#zh-lab1-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s1-1">1.1 从课程文件夹新开 Autopilot 会话</a></li><li class="l3"><a href="#zh-s1-2">1.2 粘贴需求并发送</a></li><li class="l3"><a href="#zh-s1-3">1.3 第一次发送：信任仓库</a></li><li class="l3"><a href="#zh-s1-4">1.4 看它怎么干活</a></li><li class="l3"><a href="#zh-s1-5">1.5 读报告，看 diff</a></li><li class="l3"><a href="#zh-s1-6">1.6 在 App 的浏览器里打开游戏</a></li><li class="l3"><a href="#zh-s1-7">1.7 点最左边的红“兵”</a></li><li class="l3"><a href="#zh-s1-8">1.8 走一步，看轮到谁</a></li><li class="l3"><a href="#zh-s1-9">1.9 悔棋与重开</a></li><li class="l3"><a href="#zh-s1-10">1.10 检查手机宽度</a></li><li class="l3"><a href="#zh-s1-11">1.11 在终端跑规则测试</a></li><li class="l2"><a href="#zh-lab2">Lab 2 · 两分钟产品短片：先教会它，再让它做</a></li><li class="l3"><a href="#zh-lab2-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s2-0">2.0 先教会 Copilot 做视频：安装 HyperFrames Skills</a></li><li class="l3"><a href="#zh-s2-1">2.1 新开会话，切到 Plan</a></li><li class="l3"><a href="#zh-s2-2">2.2 发送规划需求，回答它的问题</a></li><li class="l3"><a href="#zh-s2-3">2.3 审阅计划并批准</a></li><li class="l3"><a href="#zh-s2-4">2.4 执行（仅在没有自动开始时发送）</a></li><li class="l3"><a href="#zh-s2-5">2.5 验收成片</a></li><li class="l2"><a href="#zh-lab3">Lab 3 · 经营观察室：一个 Agent 讲清一份财报</a></li><li class="l3"><a href="#zh-lab3-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s3-1">3.1 新开会话，切回 Autopilot</a></li><li class="l3"><a href="#zh-s3-2">3.2 读报告，看改动</a></li><li class="l3"><a href="#zh-s3-3">3.3 打开观察室</a></li><li class="l3"><a href="#zh-s3-4">3.4 核对四张卡片</a></li><li class="l3"><a href="#zh-s3-5">3.5 点 Intelligent Cloud</a></li><li class="l3"><a href="#zh-s3-6">3.6 切到 FY2024</a></li><li class="l3"><a href="#zh-s3-7">3.7 分部视图与来源</a></li><li class="l2"><a href="#zh-lab4">Lab 4 · 每周工作罗盘：三个 Agent 与 Canvas</a></li><li class="l3"><a href="#zh-lab4-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s4-1">4.1 新开 Autopilot 会话，发送需求</a></li><li class="l3"><a href="#zh-s4-2">4.2 确认三个会话，打开看板</a></li><li class="l3"><a href="#zh-s4-3">4.3 看证据，勾选后刷新</a></li><li class="l3"><a href="#zh-s4-4">4.4 把看板装进 App 侧栏（原生 Canvas）</a></li><li class="l3"><a href="#zh-s4-5">4.5 恢复初始状态，跑全部测试</a></li><li class="l2"><a href="#zh-appendix">附录</a></li><li class="l3"><a href="#zh-a-stop">A · 课后停止后台服务</a></li><li class="l3"><a href="#zh-a-reset">B · 课间复位（讲师）</a></li><li class="l3"><a href="#zh-a-diff">C · 实跑与课程 README 的差异（2026-11-25）</a></li><li class="l3"><a href="#zh-a-safety">D · 数据与安全守则</a></li><li class="l3"><a href="#zh-a-glossary">E · 术语表</a></li><li class="l3"><a href="#zh-a-instructor">F · 讲师课前清单</a></li><li class="l3"><a href="#zh-a-version">G · 版本与实跑记录</a></li></ol></nav>
-<nav class="toc" data-lang="tw" hidden><ol><li class="l2"><a href="#tw-overview">課程總覽</a></li><li class="l3"><a href="#tw-how-to-read">怎麼讀這本手冊</a></li><li class="l2"><a href="#tw-ch0">第 0 章 · 準備環境並認識 App</a></li><li class="l3"><a href="#tw-s0-1">0.1 安裝並登入 App，確認有 GPT-6 Luna</a></li><li class="l3"><a href="#tw-s0-2">0.2 檢查本機工具，缺什麼裝什麼</a></li><li class="l3"><a href="#tw-s0-3">0.3 建工作目錄，克隆課程</a></li><li class="l3"><a href="#tw-s0-4">0.4 建立 Python 虛擬環境並安裝依賴</a></li><li class="l3"><a href="#tw-s0-5">0.5 執行能力探測</a></li><li class="l3"><a href="#tw-s0-6">0.6 在 App 新增課程資料夾</a></li><li class="l3"><a href="#tw-s0-7">0.7 設定模式、權限和工作位置</a></li><li class="l3"><a href="#tw-s0-8">0.8 看一眼 Customize（只看不裝）</a></li><li class="l3"><a href="#tw-s0-9">0.9 完成檢查</a></li><li class="l2"><a href="#tw-lab1">Lab 1 · 楚河漢界：把需求說清楚</a></li><li class="l3"><a href="#tw-lab1-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s1-1">1.1 從課程資料夾新開 Autopilot 會話</a></li><li class="l3"><a href="#tw-s1-2">1.2 貼上需求併傳送</a></li><li class="l3"><a href="#tw-s1-3">1.3 第一次傳送：信任倉庫</a></li><li class="l3"><a href="#tw-s1-4">1.4 看它怎麼幹活</a></li><li class="l3"><a href="#tw-s1-5">1.5 讀報告，看 diff</a></li><li class="l3"><a href="#tw-s1-6">1.6 在 App 的瀏覽器裡開啟遊戲</a></li><li class="l3"><a href="#tw-s1-7">1.7 點最左邊的紅“兵”</a></li><li class="l3"><a href="#tw-s1-8">1.8 走一步，看輪到誰</a></li><li class="l3"><a href="#tw-s1-9">1.9 悔棋與重開</a></li><li class="l3"><a href="#tw-s1-10">1.10 檢查手機寬度</a></li><li class="l3"><a href="#tw-s1-11">1.11 在終端跑規則測試</a></li><li class="l2"><a href="#tw-lab2">Lab 2 · 兩分鐘產品短片：先教會它，再讓它做</a></li><li class="l3"><a href="#tw-lab2-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s2-0">2.0 先教會 Copilot 做影片：安裝 HyperFrames Skills</a></li><li class="l3"><a href="#tw-s2-1">2.1 新開會話，切到 Plan</a></li><li class="l3"><a href="#tw-s2-2">2.2 傳送規劃需求，回答它的問題</a></li><li class="l3"><a href="#tw-s2-3">2.3 審閱計劃並批准</a></li><li class="l3"><a href="#tw-s2-4">2.4 執行（僅在沒有自動開始時傳送）</a></li><li class="l3"><a href="#tw-s2-5">2.5 驗收成片</a></li><li class="l2"><a href="#tw-lab3">Lab 3 · 經營觀察室：一個 Agent 講清一份財報</a></li><li class="l3"><a href="#tw-lab3-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s3-1">3.1 新開會話，切回 Autopilot</a></li><li class="l3"><a href="#tw-s3-2">3.2 讀報告，看改動</a></li><li class="l3"><a href="#tw-s3-3">3.3 開啟觀察室</a></li><li class="l3"><a href="#tw-s3-4">3.4 核對四張卡片</a></li><li class="l3"><a href="#tw-s3-5">3.5 點 Intelligent Cloud</a></li><li class="l3"><a href="#tw-s3-6">3.6 切到 FY2024</a></li><li class="l3"><a href="#tw-s3-7">3.7 分部檢視與來源</a></li><li class="l2"><a href="#tw-lab4">Lab 4 · 每週工作羅盤：三個 Agent 與 Canvas</a></li><li class="l3"><a href="#tw-lab4-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s4-1">4.1 新開 Autopilot 會話，傳送需求</a></li><li class="l3"><a href="#tw-s4-2">4.2 確認三個會話，開啟看板</a></li><li class="l3"><a href="#tw-s4-3">4.3 看證據，勾選後重新整理</a></li><li class="l3"><a href="#tw-s4-4">4.4 把看板裝進 App 側欄（原生 Canvas）</a></li><li class="l3"><a href="#tw-s4-5">4.5 恢復初始狀態，跑全部測試</a></li><li class="l2"><a href="#tw-appendix">附錄</a></li><li class="l3"><a href="#tw-a-stop">A · 課後停止後臺服務</a></li><li class="l3"><a href="#tw-a-reset">B · 課間復位（講師）</a></li><li class="l3"><a href="#tw-a-diff">C · 實跑與課程 README 的差異（2026-11-25）</a></li><li class="l3"><a href="#tw-a-safety">D · 資料與安全守則</a></li><li class="l3"><a href="#tw-a-glossary">E · 術語表</a></li><li class="l3"><a href="#tw-a-instructor">F · 講師課前清單</a></li><li class="l3"><a href="#tw-a-version">G · 版本與實跑記錄</a></li></ol></nav>
-<nav class="toc" data-lang="en" hidden><ol><li class="l2"><a href="#en-overview">Course overview</a></li><li class="l3"><a href="#en-how-to-read">How to read this manual</a></li><li class="l2"><a href="#en-ch0">Chapter 0 · Set up and get to know the App</a></li><li class="l3"><a href="#en-s0-1">0.1 Install and sign in to the App, check for GPT-6 Luna</a></li><li class="l3"><a href="#en-s0-2">0.2 Check the local tools and install what's missing</a></li><li class="l3"><a href="#en-s0-3">0.3 Create the working folder and clone the course</a></li><li class="l3"><a href="#en-s0-4">0.4 Create the Python virtual environment and install dependencies</a></li><li class="l3"><a href="#en-s0-5">0.5 Run the capability probe</a></li><li class="l3"><a href="#en-s0-6">0.6 Add the course folder to the App</a></li><li class="l3"><a href="#en-s0-7">0.7 Set the mode, permissions and workspace</a></li><li class="l3"><a href="#en-s0-8">0.8 Look around Customize (look, don't install)</a></li><li class="l3"><a href="#en-s0-9">0.9 Checklist</a></li><li class="l2"><a href="#en-lab1">Lab 1 · Chinese chess: say clearly what you want</a></li><li class="l3"><a href="#en-lab1-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s1-1">1.1 Start an Autopilot session from the course folder</a></li><li class="l3"><a href="#en-s1-2">1.2 Paste the request and send</a></li><li class="l3"><a href="#en-s1-3">1.3 First send: trust the repository</a></li><li class="l3"><a href="#en-s1-4">1.4 Watch it work</a></li><li class="l3"><a href="#en-s1-5">1.5 Read the report and the diff</a></li><li class="l3"><a href="#en-s1-6">1.6 Open the game in the App's browser</a></li><li class="l3"><a href="#en-s1-7">1.7 Click the leftmost red soldier</a></li><li class="l3"><a href="#en-s1-8">1.8 Make the move and check whose turn it is</a></li><li class="l3"><a href="#en-s1-9">1.9 Undo and restart</a></li><li class="l3"><a href="#en-s1-10">1.10 Check the phone layout</a></li><li class="l3"><a href="#en-s1-11">1.11 Run the rule tests in the terminal</a></li><li class="l2"><a href="#en-lab2">Lab 2 · Two-minute product video: teach it first, then let it work</a></li><li class="l3"><a href="#en-lab2-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s2-0">2.0 Teach Copilot to make video: install the HyperFrames Skills</a></li><li class="l3"><a href="#en-s2-1">2.1 Start a new session and switch to Plan</a></li><li class="l3"><a href="#en-s2-2">2.2 Send the planning request and answer its question</a></li><li class="l3"><a href="#en-s2-3">2.3 Review the plan and approve it</a></li><li class="l3"><a href="#en-s2-4">2.4 Execute (send this only if it didn't start by itself)</a></li><li class="l3"><a href="#en-s2-5">2.5 Check the finished video</a></li><li class="l2"><a href="#en-lab3">Lab 3 · Finance observatory: one agent explains an annual report</a></li><li class="l3"><a href="#en-lab3-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s3-1">3.1 Start a new session and switch back to Autopilot</a></li><li class="l3"><a href="#en-s3-2">3.2 Read the report and the changes</a></li><li class="l3"><a href="#en-s3-3">3.3 Open the observatory</a></li><li class="l3"><a href="#en-s3-4">3.4 Check the four cards</a></li><li class="l3"><a href="#en-s3-5">3.5 Click Intelligent Cloud</a></li><li class="l3"><a href="#en-s3-6">3.6 Switch to FY2024</a></li><li class="l3"><a href="#en-s3-7">3.7 Segment view and sources</a></li><li class="l2"><a href="#en-lab4">Lab 4 · Weekly compass: three agents and a Canvas</a></li><li class="l3"><a href="#en-lab4-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s4-1">4.1 Start an Autopilot session and send the request</a></li><li class="l3"><a href="#en-s4-2">4.2 Confirm the three sessions and open the board</a></li><li class="l3"><a href="#en-s4-3">4.3 Check the evidence, tick a task and reload</a></li><li class="l3"><a href="#en-s4-4">4.4 Put the board in the App sidebar (native Canvas)</a></li><li class="l3"><a href="#en-s4-5">4.5 Restore the starting state and run all tests</a></li><li class="l2"><a href="#en-appendix">Appendix</a></li><li class="l3"><a href="#en-a-stop">A · Stop the background servers after class</a></li><li class="l3"><a href="#en-a-reset">B · Reset between classes (instructors)</a></li><li class="l3"><a href="#en-a-diff">C · Where the live run differs from the course README (2026-11-25)</a></li><li class="l3"><a href="#en-a-safety">D · Data and safety rules</a></li><li class="l3"><a href="#en-a-glossary">E · Glossary</a></li><li class="l3"><a href="#en-a-instructor">F · Instructor checklist before class</a></li><li class="l3"><a href="#en-a-version">G · Versions and run record</a></li></ol></nav>
+<nav class="toc" data-lang="zh" hidden><ol><li class="l2"><a href="#zh-overview">课程总览</a></li><li class="l3"><a href="#zh-how-to-read">怎么读这本手册</a></li><li class="l2"><a href="#zh-ch0">第 0 章 · 准备环境并认识 App</a></li><li class="l3"><a href="#zh-s0-0">0.0 用 Launchpad 把你的 GitHub 账号加入课程团队</a></li><li class="l3"><a href="#zh-s0-1">0.1 安装并登录 App，确认有 GPT-6 Luna</a></li><li class="l3"><a href="#zh-s0-2">0.2 检查本机工具，缺什么装什么</a></li><li class="l3"><a href="#zh-s0-3">0.3 建工作目录，克隆课程</a></li><li class="l3"><a href="#zh-s0-4">0.4 创建 Python 虚拟环境并安装依赖</a></li><li class="l3"><a href="#zh-s0-5">0.5 运行能力探测</a></li><li class="l3"><a href="#zh-s0-6">0.6 在 App 添加课程文件夹</a></li><li class="l3"><a href="#zh-s0-7">0.7 设置模式、权限和工作位置</a></li><li class="l3"><a href="#zh-s0-8">0.8 看一眼 Customize（只看不装）</a></li><li class="l3"><a href="#zh-s0-9">0.9 完成检查</a></li><li class="l2"><a href="#zh-lab1">Lab 1 · 楚河汉界：把需求说清楚</a></li><li class="l3"><a href="#zh-lab1-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s1-1">1.1 从课程文件夹新开 Autopilot 会话</a></li><li class="l3"><a href="#zh-s1-2">1.2 粘贴需求并发送</a></li><li class="l3"><a href="#zh-s1-3">1.3 第一次发送：信任仓库</a></li><li class="l3"><a href="#zh-s1-4">1.4 看它怎么干活</a></li><li class="l3"><a href="#zh-s1-5">1.5 读报告，看 diff</a></li><li class="l3"><a href="#zh-s1-6">1.6 在 App 的浏览器里打开游戏</a></li><li class="l3"><a href="#zh-s1-7">1.7 点最左边的红“兵”</a></li><li class="l3"><a href="#zh-s1-8">1.8 走一步，看轮到谁</a></li><li class="l3"><a href="#zh-s1-9">1.9 悔棋与重开</a></li><li class="l3"><a href="#zh-s1-10">1.10 检查手机宽度</a></li><li class="l3"><a href="#zh-s1-11">1.11 在终端跑规则测试</a></li><li class="l2"><a href="#zh-lab2">Lab 2 · 两分钟产品短片：先教会它，再让它做</a></li><li class="l3"><a href="#zh-lab2-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s2-0">2.0 先教会 Copilot 做视频：安装 HyperFrames Skills</a></li><li class="l3"><a href="#zh-s2-1">2.1 新开会话，切到 Plan</a></li><li class="l3"><a href="#zh-s2-2">2.2 发送规划需求，回答它的问题</a></li><li class="l3"><a href="#zh-s2-3">2.3 审阅计划并批准</a></li><li class="l3"><a href="#zh-s2-4">2.4 执行（仅在没有自动开始时发送）</a></li><li class="l3"><a href="#zh-s2-5">2.5 验收成片</a></li><li class="l2"><a href="#zh-lab3">Lab 3 · 经营观察室：一个 Agent 讲清一份财报</a></li><li class="l3"><a href="#zh-lab3-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s3-1">3.1 新开会话，切回 Autopilot</a></li><li class="l3"><a href="#zh-s3-2">3.2 读报告，看改动</a></li><li class="l3"><a href="#zh-s3-3">3.3 打开观察室</a></li><li class="l3"><a href="#zh-s3-4">3.4 核对四张卡片</a></li><li class="l3"><a href="#zh-s3-5">3.5 点 Intelligent Cloud</a></li><li class="l3"><a href="#zh-s3-6">3.6 切到 FY2024</a></li><li class="l3"><a href="#zh-s3-7">3.7 分部视图与来源</a></li><li class="l2"><a href="#zh-lab4">Lab 4 · 每周工作罗盘：三个 Agent 与 Canvas</a></li><li class="l3"><a href="#zh-lab4-arch">逻辑架构与代码架构</a></li><li class="l3"><a href="#zh-s4-1">4.1 新开 Autopilot 会话，发送需求</a></li><li class="l3"><a href="#zh-s4-2">4.2 确认三个会话，打开看板</a></li><li class="l3"><a href="#zh-s4-3">4.3 看证据，勾选后刷新</a></li><li class="l3"><a href="#zh-s4-4">4.4 把看板装进 App 侧栏（原生 Canvas）</a></li><li class="l3"><a href="#zh-s4-5">4.5 恢复初始状态，跑全部测试</a></li><li class="l2"><a href="#zh-appendix">附录</a></li><li class="l3"><a href="#zh-a-stop">A · 课后停止后台服务</a></li><li class="l3"><a href="#zh-a-reset">B · 课间复位（讲师）</a></li><li class="l3"><a href="#zh-a-diff">C · 实跑与课程 README 的差异（2026-11-25）</a></li><li class="l3"><a href="#zh-a-safety">D · 数据与安全守则</a></li><li class="l3"><a href="#zh-a-glossary">E · 术语表</a></li><li class="l3"><a href="#zh-a-instructor">F · 讲师课前清单</a></li><li class="l3"><a href="#zh-a-version">G · 版本与实跑记录</a></li></ol></nav>
+<nav class="toc" data-lang="tw" hidden><ol><li class="l2"><a href="#tw-overview">課程總覽</a></li><li class="l3"><a href="#tw-how-to-read">怎麼讀這本手冊</a></li><li class="l2"><a href="#tw-ch0">第 0 章 · 準備環境並認識 App</a></li><li class="l3"><a href="#tw-s0-0">0.0 用 Launchpad 把你的 GitHub 帳號加入課程團隊</a></li><li class="l3"><a href="#tw-s0-1">0.1 安裝並登入 App，確認有 GPT-6 Luna</a></li><li class="l3"><a href="#tw-s0-2">0.2 檢查本機工具，缺什麼裝什麼</a></li><li class="l3"><a href="#tw-s0-3">0.3 建工作目錄，克隆課程</a></li><li class="l3"><a href="#tw-s0-4">0.4 建立 Python 虛擬環境並安裝依賴</a></li><li class="l3"><a href="#tw-s0-5">0.5 執行能力探測</a></li><li class="l3"><a href="#tw-s0-6">0.6 在 App 新增課程資料夾</a></li><li class="l3"><a href="#tw-s0-7">0.7 設定模式、權限和工作位置</a></li><li class="l3"><a href="#tw-s0-8">0.8 看一眼 Customize（只看不裝）</a></li><li class="l3"><a href="#tw-s0-9">0.9 完成檢查</a></li><li class="l2"><a href="#tw-lab1">Lab 1 · 楚河漢界：把需求說清楚</a></li><li class="l3"><a href="#tw-lab1-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s1-1">1.1 從課程資料夾新開 Autopilot 會話</a></li><li class="l3"><a href="#tw-s1-2">1.2 貼上需求併傳送</a></li><li class="l3"><a href="#tw-s1-3">1.3 第一次傳送：信任倉庫</a></li><li class="l3"><a href="#tw-s1-4">1.4 看它怎麼幹活</a></li><li class="l3"><a href="#tw-s1-5">1.5 讀報告，看 diff</a></li><li class="l3"><a href="#tw-s1-6">1.6 在 App 的瀏覽器裡開啟遊戲</a></li><li class="l3"><a href="#tw-s1-7">1.7 點最左邊的紅“兵”</a></li><li class="l3"><a href="#tw-s1-8">1.8 走一步，看輪到誰</a></li><li class="l3"><a href="#tw-s1-9">1.9 悔棋與重開</a></li><li class="l3"><a href="#tw-s1-10">1.10 檢查手機寬度</a></li><li class="l3"><a href="#tw-s1-11">1.11 在終端跑規則測試</a></li><li class="l2"><a href="#tw-lab2">Lab 2 · 兩分鐘產品短片：先教會它，再讓它做</a></li><li class="l3"><a href="#tw-lab2-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s2-0">2.0 先教會 Copilot 做影片：安裝 HyperFrames Skills</a></li><li class="l3"><a href="#tw-s2-1">2.1 新開會話，切到 Plan</a></li><li class="l3"><a href="#tw-s2-2">2.2 傳送規劃需求，回答它的問題</a></li><li class="l3"><a href="#tw-s2-3">2.3 審閱計劃並批准</a></li><li class="l3"><a href="#tw-s2-4">2.4 執行（僅在沒有自動開始時傳送）</a></li><li class="l3"><a href="#tw-s2-5">2.5 驗收成片</a></li><li class="l2"><a href="#tw-lab3">Lab 3 · 經營觀察室：一個 Agent 講清一份財報</a></li><li class="l3"><a href="#tw-lab3-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s3-1">3.1 新開會話，切回 Autopilot</a></li><li class="l3"><a href="#tw-s3-2">3.2 讀報告，看改動</a></li><li class="l3"><a href="#tw-s3-3">3.3 開啟觀察室</a></li><li class="l3"><a href="#tw-s3-4">3.4 核對四張卡片</a></li><li class="l3"><a href="#tw-s3-5">3.5 點 Intelligent Cloud</a></li><li class="l3"><a href="#tw-s3-6">3.6 切到 FY2024</a></li><li class="l3"><a href="#tw-s3-7">3.7 分部檢視與來源</a></li><li class="l2"><a href="#tw-lab4">Lab 4 · 每週工作羅盤：三個 Agent 與 Canvas</a></li><li class="l3"><a href="#tw-lab4-arch">邏輯架構與程式碼架構</a></li><li class="l3"><a href="#tw-s4-1">4.1 新開 Autopilot 會話，傳送需求</a></li><li class="l3"><a href="#tw-s4-2">4.2 確認三個會話，開啟看板</a></li><li class="l3"><a href="#tw-s4-3">4.3 看證據，勾選後重新整理</a></li><li class="l3"><a href="#tw-s4-4">4.4 把看板裝進 App 側欄（原生 Canvas）</a></li><li class="l3"><a href="#tw-s4-5">4.5 恢復初始狀態，跑全部測試</a></li><li class="l2"><a href="#tw-appendix">附錄</a></li><li class="l3"><a href="#tw-a-stop">A · 課後停止後臺服務</a></li><li class="l3"><a href="#tw-a-reset">B · 課間復位（講師）</a></li><li class="l3"><a href="#tw-a-diff">C · 實跑與課程 README 的差異（2026-11-25）</a></li><li class="l3"><a href="#tw-a-safety">D · 資料與安全守則</a></li><li class="l3"><a href="#tw-a-glossary">E · 術語表</a></li><li class="l3"><a href="#tw-a-instructor">F · 講師課前清單</a></li><li class="l3"><a href="#tw-a-version">G · 版本與實跑記錄</a></li></ol></nav>
+<nav class="toc" data-lang="en" hidden><ol><li class="l2"><a href="#en-overview">Course overview</a></li><li class="l3"><a href="#en-how-to-read">How to read this manual</a></li><li class="l2"><a href="#en-ch0">Chapter 0 · Set up and get to know the App</a></li><li class="l3"><a href="#en-s0-0">0.0 Add your GitHub account to the course team with Launchpad</a></li><li class="l3"><a href="#en-s0-1">0.1 Install and sign in to the App, check for GPT-6 Luna</a></li><li class="l3"><a href="#en-s0-2">0.2 Check the local tools and install what's missing</a></li><li class="l3"><a href="#en-s0-3">0.3 Create the working folder and clone the course</a></li><li class="l3"><a href="#en-s0-4">0.4 Create the Python virtual environment and install dependencies</a></li><li class="l3"><a href="#en-s0-5">0.5 Run the capability probe</a></li><li class="l3"><a href="#en-s0-6">0.6 Add the course folder to the App</a></li><li class="l3"><a href="#en-s0-7">0.7 Set the mode, permissions and workspace</a></li><li class="l3"><a href="#en-s0-8">0.8 Look around Customize (look, don't install)</a></li><li class="l3"><a href="#en-s0-9">0.9 Checklist</a></li><li class="l2"><a href="#en-lab1">Lab 1 · Chinese chess: say clearly what you want</a></li><li class="l3"><a href="#en-lab1-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s1-1">1.1 Start an Autopilot session from the course folder</a></li><li class="l3"><a href="#en-s1-2">1.2 Paste the request and send</a></li><li class="l3"><a href="#en-s1-3">1.3 First send: trust the repository</a></li><li class="l3"><a href="#en-s1-4">1.4 Watch it work</a></li><li class="l3"><a href="#en-s1-5">1.5 Read the report and the diff</a></li><li class="l3"><a href="#en-s1-6">1.6 Open the game in the App's browser</a></li><li class="l3"><a href="#en-s1-7">1.7 Click the leftmost red soldier</a></li><li class="l3"><a href="#en-s1-8">1.8 Make the move and check whose turn it is</a></li><li class="l3"><a href="#en-s1-9">1.9 Undo and restart</a></li><li class="l3"><a href="#en-s1-10">1.10 Check the phone layout</a></li><li class="l3"><a href="#en-s1-11">1.11 Run the rule tests in the terminal</a></li><li class="l2"><a href="#en-lab2">Lab 2 · Two-minute product video: teach it first, then let it work</a></li><li class="l3"><a href="#en-lab2-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s2-0">2.0 Teach Copilot to make video: install the HyperFrames Skills</a></li><li class="l3"><a href="#en-s2-1">2.1 Start a new session and switch to Plan</a></li><li class="l3"><a href="#en-s2-2">2.2 Send the planning request and answer its question</a></li><li class="l3"><a href="#en-s2-3">2.3 Review the plan and approve it</a></li><li class="l3"><a href="#en-s2-4">2.4 Execute (send this only if it didn't start by itself)</a></li><li class="l3"><a href="#en-s2-5">2.5 Check the finished video</a></li><li class="l2"><a href="#en-lab3">Lab 3 · Finance observatory: one agent explains an annual report</a></li><li class="l3"><a href="#en-lab3-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s3-1">3.1 Start a new session and switch back to Autopilot</a></li><li class="l3"><a href="#en-s3-2">3.2 Read the report and the changes</a></li><li class="l3"><a href="#en-s3-3">3.3 Open the observatory</a></li><li class="l3"><a href="#en-s3-4">3.4 Check the four cards</a></li><li class="l3"><a href="#en-s3-5">3.5 Click Intelligent Cloud</a></li><li class="l3"><a href="#en-s3-6">3.6 Switch to FY2024</a></li><li class="l3"><a href="#en-s3-7">3.7 Segment view and sources</a></li><li class="l2"><a href="#en-lab4">Lab 4 · Weekly compass: three agents and a Canvas</a></li><li class="l3"><a href="#en-lab4-arch">Logical and code architecture</a></li><li class="l3"><a href="#en-s4-1">4.1 Start an Autopilot session and send the request</a></li><li class="l3"><a href="#en-s4-2">4.2 Confirm the three sessions and open the board</a></li><li class="l3"><a href="#en-s4-3">4.3 Check the evidence, tick a task and reload</a></li><li class="l3"><a href="#en-s4-4">4.4 Put the board in the App sidebar (native Canvas)</a></li><li class="l3"><a href="#en-s4-5">4.5 Restore the starting state and run all tests</a></li><li class="l2"><a href="#en-appendix">Appendix</a></li><li class="l3"><a href="#en-a-stop">A · Stop the background servers after class</a></li><li class="l3"><a href="#en-a-reset">B · Reset between classes (instructors)</a></li><li class="l3"><a href="#en-a-diff">C · Where the live run differs from the course README (2026-11-25)</a></li><li class="l3"><a href="#en-a-safety">D · Data and safety rules</a></li><li class="l3"><a href="#en-a-glossary">E · Glossary</a></li><li class="l3"><a href="#en-a-instructor">F · Instructor checklist before class</a></li><li class="l3"><a href="#en-a-version">G · Versions and run record</a></li></ol></nav>
   </details></aside>
   <main>
 <article class="edition" data-lang="zh" lang="zh-Hans" hidden><section class="hero">
@@ -192,8 +196,27 @@ body[data-os="mac"] .os-win, body[data-os="win"] .os-mac { display: none; }
 <hr class="rule">
 <p>这一章边准备边认识 App：每装好一样东西，就顺手看清它在 App 里对应哪个按钮。全部做完大约 25 分钟，请在课前完成。做完后，四个 Lab 只需要 App 和一个终端窗口。</p>
 
+<h3 id="zh-s0-0">0.0 用 Launchpad 把你的 GitHub 账号加入课程团队</h3>
+<p>课程用的 Copilot 授权和 GPT-6 Luna 来自 ITD 的 GitHub 企业。先在 Launchpad 登记你的 GitHub 用户名，系统会把你加入课程团队。</p>
+<p class="why"><b>为什么</b>你的个人 GitHub 账号默认没有课程的 Copilot 授权和模型。加入团队后，后面安装的 App 和 CLI 才能用这个账号调用 GPT-6 Luna。</p>
+<ol><li><b>准备 GitHub 账号</b>：没有的话先在 <a href="https://github.com/signup">github.com/signup</a> 注册。登录 github.com 后，点右上角头像，菜单顶部显示的就是你的<b>用户名</b>（不是邮箱，也不是显示名）。</li>
+<li><b>登录 Launchpad</b>：打开 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，填三项后点 <b>Sign in</b>：
+<ul><li><b>Workshop ID</b>：本场工作坊的编号，由讲师提供。</li>
+<li><b>Student ID</b>：讲师分配给你个人的编号（形如 <code>student-001</code>），每人一个，不要和别人共用。</li>
+<li><b>Invite code</b>：讲师提供的邀请码。</li></ul></li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0a-launchpad-sign-in-focus.webp" alt="Launchpad 登录页：Workshop ID、Student ID、Invite code（学员编号已打码）。" loading="lazy"><figcaption>Launchpad 登录页：Workshop ID、Student ID、Invite code（学员编号已打码）。</figcaption></figure>
+<ol start="3"><li><b>进入课程</b>：登录后看到欢迎页和课程卡片 <b>GitHub Copilot App 实操课程</b>。<b>Read course</b> 打开的就是本手册；点 <b>GitHub Copilot</b> 进入账号登记页。</li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0b-launchpad-dashboard-focus.webp" alt="欢迎页：课程卡片下有 Read course 和 GitHub Copilot 两个入口。" loading="lazy"><figcaption>欢迎页：课程卡片下有 Read course 和 GitHub Copilot 两个入口。</figcaption></figure>
+<ol start="4"><li><b>登记 GitHub 用户名</b>：在 <b>Get GitHub Copilot</b> 页的 <b>GitHub username</b> 填入第 1 步看到的用户名并提交。成功后显示 <b>Team membership active</b>，左侧是你加入的企业（<code>miruth</code>）和团队（<code>ent:itd</code>）。</li>
+<li><b>接受邀请</b>：如果 GitHub 给你发了企业或组织的邀请（邮箱或 github.com 右上角通知），点开并 <b>Accept</b>。</li>
+<li><b>确认授权</b>：页面提示团队成员身份不等于已经分到 Copilot 席位。等一两分钟后点 <b>Recheck status</b>，再按 0.1 在 App 里确认能看到 GPT-6 Luna。</li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0c-launchpad-copilot-focus.webp" alt="Get GitHub Copilot 页：GitHub enterprise = miruth，Team = ent:itd，状态 Team membership active（用户名已打码）。" loading="lazy"><figcaption>Get GitHub Copilot 页：GitHub enterprise = miruth，Team = ent:itd，状态 Team membership active（用户名已打码）。</figcaption></figure>
+<div class="check"><b>检查</b>页面显示 <b>Team membership active</b>；之后在 0.1 用<b>同一个</b> GitHub 账号登录 App，模型列表里有 GPT-6 Luna。</div>
+<div class="warn"><b>注意</b>用户名填错或绑定了别的账号，页面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，请找讲师重置绑定。<b>Retry same account</b> 只会对同一个账号重新提交。</div>
+<div class="note"><b>多个组织</b>如果你的 GitHub 账号同时属于其他有 Copilot 的组织，App 可能提示 “Billing setup required” 或 usage blocked。打开 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，在 <b>Usage billed to</b> 选 <b>miruth</b> 后重试。</div>
+
 <h3 id="zh-s0-1">0.1 安装并登录 App，确认有 GPT-6 Luna</h3>
-<p>从 <a href="https://gh.io/app">gh.io/app</a> 下载 GitHub Copilot App，用有 Copilot 授权的 GitHub 账号登录。点左上角 <b>New</b>，再点输入框下方的模型按钮（显示为 <code>GPT-6 Luna · Medium</code> 之类），展开 <b>Model</b>。</p>
+<p>从 <a href="https://gh.io/app">gh.io/app</a> 下载 GitHub Copilot App，用 0.0 里登记的那个 GitHub 账号登录。点左上角 <b>New</b>，再点输入框下方的模型按钮（显示为 <code>GPT-6 Luna · Medium</code> 之类），展开 <b>Model</b>。</p>
 <p class="why"><b>为什么</b>四个 Lab 都用 GPT-6 Luna。课程代码会检查模型，列表里没有就直接停止，不会悄悄换成别的模型。</p>
 <figure class="shot"><img src="../img/lab-manual/0.1-model-menu-focus.webp" alt="模型菜单：GPT-6 Luna 已勾选；上方还有 Copilot Fusion、Effort、Context window。" loading="lazy"><figcaption>模型菜单：GPT-6 Luna 已勾选；上方还有 Copilot Fusion、Effort、Context window。</figcaption><details class="full"><summary>查看整个窗口</summary><img src="../img/lab-manual/0.1-model-menu-full.webp" alt="" loading="lazy"></details></figure>
 <div class="check"><b>检查</b>Model 列表里有 <b>GPT-6 Luna</b>。没有的话，先找管理员解决账号或组织的模型权限，不要换模型继续。</div>
@@ -230,7 +253,22 @@ copilot --version</pre></div>
 <tr><td>FFmpeg / ffprobe</td><td>任意新版</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
 <tr><td>Copilot CLI</td><td>已登录</td><td colspan="2"><code>npm install -g @github/copilot</code>，然后运行 <code>copilot login</code>，在打开的官方页面完成登录</td><td>Python SDK 调用模型</td></tr>
 </tbody></table></div>
-<div class="check"><b>检查</b>七条命令都打印版本。本次实跑：Python 3.15.2、git 2.50.1、Node 26.13.0、npm 11.20.0、FFmpeg 9.0.2、Copilot CLI 1.0.106。</div>
+<div class="check"><b>检查</b>七条命令都打印版本。本次实跑：Python 3.15.2、git 2.50.1、Node 26.13.0、npm 11.20.0、FFmpeg 9.0.2、Copilot CLI 1.0.106（之后自动更新到 1.0.117，课程脚本不受影响，见 0.5）。</div>
+<details class="more os-win"><summary>Windows：winget 太慢或不可用时</summary>
+<p><b>Python</b>：直接下载官方安装包（安装时勾选 “Add python.exe to PATH”），装完重开 PowerShell，运行 <code>py -3.12 --version</code> 验证。</p>
+<ul><li>普通（Intel / AMD）电脑：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
+<li>ARM 电脑（例如骁龙处理器）：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
+<li>其他版本：<a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
+<p><b>FFmpeg</b>：较旧的 Windows 10 可能没有 winget，可改用 Chocolatey 安装（第一行只对当前窗口放开执行策略）：</p>
+<div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install ffmpeg -y</pre></div>
+<p>装完重开 PowerShell，运行 <code>ffmpeg -version</code> 验证。</p></details>
+<details class="more"><summary>在中国大陆下载慢：换用国内镜像</summary>
+<p>以下镜像只影响下载来源，装出来的版本和官方相同。</p>
+<ul><li><b>Copilot CLI（npm）</b>：<code>npm install -g @github/copilot --registry=https://registry.npmmirror.com</code></li>
+<li><b>Python 依赖（pip）</b>：在 0.4 的安装命令末尾加 <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code></li>
+<li><b>Playwright 浏览器</b>：在 0.4 运行 <code>playwright install</code> 之前设置镜像，见 0.4 的说明。</li></ul></details>
 <div class="warn"><b>安全</b>不要把密码、令牌粘贴进提示词、代码或截图。登录只在官方页面完成。</div>
 
 <h3 id="zh-s0-3">0.3 建工作目录，克隆课程</h3>
@@ -270,6 +308,13 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium</pre></div>
 <div class="check"><b>检查</b>四条命令都没有报错；激活后提示符前面出现 <code>(.venv)</code>。</div>
 <div class="note os-win"><b>Windows</b>如果 <code>Activate.ps1</code> 因执行策略被阻止，不要修改组织策略，直接把后面每条命令里的 <code>python</code> 换成 <code>.\.venv\Scripts\python.exe</code>。</div>
+<details class="more"><summary>在中国大陆下载慢：pip 与 Playwright 用镜像</summary>
+<div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+export PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
+python -m playwright install chromium</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"
+python -m playwright install chromium</pre></div>
+<p>镜像设置只对当前终端窗口有效。</p></details>
 <div class="note"><b>说明</b>每次新开终端都要重新激活：macOS 运行 <code>source .venv/bin/activate</code>，Windows 运行 <code>.\.venv\Scripts\Activate.ps1</code>。</div>
 
 <h3 id="zh-s0-5">0.5 运行能力探测</h3>
@@ -278,8 +323,14 @@ grep gpt-6-luna verification/capabilities.json</pre></div><div class="code cmd o
 Select-String gpt-6-luna verification\capabilities.json</pre></div>
 <p class="why"><b>为什么</b>这一步证明 Python 程序能通过 Copilot SDK 调到模型。App 能用不代表 SDK 能用，Lab 1–4 的脚本走的是 SDK。</p>
 <div class="check"><b>检查</b>输出的模型列表里有 <code>gpt-6-luna</code>，第二条命令能找到它；没有认证错误。</div>
+<div class="table wide"><table><thead><tr><th>看到的报错</th><th>原因</th><th>怎么办</th></tr></thead><tbody>
+<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>课程代码 2026-11-29 之前的版本会去调用电脑上的全局 <code>copilot</code>；它自动升级到 1.0.117 后，协议版本和 Python SDK 对不上</td><td>在课程根目录运行 <code>git pull</code> 获取修复版（现在 SDK 使用自带的匹配运行时，不再受全局 CLI 版本影响），再运行 <code>python tools/probe.py</code>。不需要降级 CLI</td></tr>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot 还没登录，或账号还没有课程授权</td><td>运行 <code>copilot login</code> 用 0.0 登记的账号登录；仍不行就回到 0.0 点 Recheck status</td></tr>
+<tr><td><code>verification/capabilities.json: No such file or directory</code></td><td>上一条 <code>probe.py</code> 失败了，没有生成这个文件；或者不在课程根目录</td><td>先解决 <code>probe.py</code> 的报错；用 <code>pwd</code>（Windows：<code>Get-Location</code>）确认在 <code>Demo-GH/gh_app_workshop</code></td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>输入法在中文状态，打出了全角句号</td><td>敲命令前把输入法切到英文；返回上一级是 <code>cd ..</code>（两个半角点）</td></tr>
+</tbody></table></div>
 <aside class="feature"><span class="tag">CLI 功能</span><h4>Copilot CLI 与 Python SDK <span class="it">CLI &amp; SDK</span></h4>
-<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接连云端：它在后台启动 <code>copilot</code> 命令，通过标准输入输出（stdio）和它对话。所以 CLI 必须装好、登录好。</li>
+<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接连云端：它在后台启动一个 Copilot 运行时，通过标准输入输出（stdio）和它对话。课程代码使用 SDK 自带并与之匹配的运行时（首次运行时自动下载），所以全局 <code>copilot</code> 自动升级也不会让脚本报协议不匹配。登录沿用 <code>copilot login</code> 的账号。</li>
 <li>App 和 CLI 共用 <code>~/.copilot</code> 目录（Windows 为 <code>%USERPROFILE%\.copilot</code>）：会话记录在 <code>session-state/</code>，插件、Skills、扩展也在这里。用 CLI 装的插件，App 不用重启就能看到（Lab 2 会用到）。</li>
 <li>课程的 <code>tools/agent.py</code> 给每个会话只开放“完成任务”一个工具，禁止它浏览网页、读写文件或创建子 Agent，并且不在模型不可用时偷偷换模型。</li></ul></aside>
 
@@ -736,7 +787,8 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <tr><td>8</td><td>Changes 显示本会话改动</td><td>Current checkout 下显示整个文件夹的改动</td><td>只看本 Lab 的文件</td></tr>
 <tr><td>9</td><td>用浏览器设备模式看手机宽度</td><td>App 浏览器没有设备模式</td><td>用 1.10 方法 A（Playwright）或 Chrome 开发者工具</td></tr>
 <tr><td>10</td><td>Lab 4 手填会话 UUID</td><td><code>install_canvas.py</code> 已能自动识别当前会话</td><td>直接运行，不用找 UUID</td></tr>
-<tr><td>11</td><td>—</td><td>Lab 3 来源页签以 JSON 显示核对结果；FY2024 副标题仍写 FY2025</td><td>以数字为准</td></tr></tbody></table></div>
+<tr><td>11</td><td>—</td><td>Lab 3 来源页签以 JSON 显示核对结果；FY2024 副标题仍写 FY2025</td><td>以数字为准</td></tr>
+<tr><td>12</td><td>脚本调用电脑上的 <code>copilot</code></td><td>全局 CLI 自动升级到 1.0.117 后，<code>probe.py</code> 和各 Lab 脚本报 “SDK protocol version mismatch”（macOS、Windows 都会）</td><td>2026-11-29 已修复：<code>git pull</code> 课程仓库即可，不必固定 CLI 版本</td></tr></tbody></table></div>
 
 <h3 id="zh-a-safety">D · 数据与安全守则</h3>
 <ol><li>课堂只使用公开资料（微软官网、年报）和明确标注的虚构资料。</li>
@@ -769,6 +821,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 
 <h3 id="zh-a-version">G · 版本与实跑记录</h3>
 <p>实跑时间 2026-11-25 至 11-26（美国太平洋时间），Mac mini（Apple 芯片，macOS）。GitHub Copilot App（当日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 插件 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。课程仓库 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截图中的账号名、会话 ID 和本机路径已打码，macOS 菜单栏已裁掉。</p>
+<p>2026-11-29 更新：新增 0.0（Launchpad 加入课程团队）；补充 Windows 与国内镜像的安装方法（感谢同事实跑反馈）；修复全局 Copilot CLI 升级后 SDK 协议不匹配的问题，并加入 0.5 报错对照表。</p>
 </article>
 <article class="edition" data-lang="tw" lang="zh-Hant" hidden><section class="hero">
   <span class="eyebrow">GitHub Copilot App · 實戰工作坊 · 學員手冊</span>
@@ -807,8 +860,27 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <hr class="rule">
 <p>這一章邊準備邊認識 App：每裝好一樣東西，就順手看清它在 App 裡對應哪個按鈕。全部做完大約 25 分鐘，請在課前完成。做完後，四個 Lab 只需要 App 和一個終端視窗。</p>
 
+<h3 id="tw-s0-0">0.0 用 Launchpad 把你的 GitHub 帳號加入課程團隊</h3>
+<p>課程用的 Copilot 授權和 GPT-6 Luna 來自 ITD 的 GitHub 企業。先在 Launchpad 登記你的 GitHub 使用者名稱，系統會把你加入課程團隊。</p>
+<p class="why"><b>為什麼</b>你的個人 GitHub 帳號預設沒有課程的 Copilot 授權和模型。加入團隊後，後面安裝的 App 和 CLI 才能用這個帳號呼叫 GPT-6 Luna。</p>
+<ol><li><b>準備 GitHub 帳號</b>：沒有的話先在 <a href="https://github.com/signup">github.com/signup</a> 註冊。登入 github.com 後，點右上角頭像，選單頂部顯示的就是你的<b>使用者名稱</b>（不是郵箱，也不是顯示名）。</li>
+<li><b>登入 Launchpad</b>：開啟 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，填三項後點 <b>Sign in</b>：
+<ul><li><b>Workshop ID</b>：本場工作坊的編號，由講師提供。</li>
+<li><b>Student ID</b>：講師分配給你個人的編號（形如 <code>student-001</code>），每人一個，不要和別人共用。</li>
+<li><b>Invite code</b>：講師提供的邀請碼。</li></ul></li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0a-launchpad-sign-in-focus.webp" alt="Launchpad 登入頁：Workshop ID、Student ID、Invite code（學員編號已打碼）。" loading="lazy"><figcaption>Launchpad 登入頁：Workshop ID、Student ID、Invite code（學員編號已打碼）。</figcaption></figure>
+<ol start="3"><li><b>進入課程</b>：登入後看到歡迎頁和課程卡片 <b>GitHub Copilot App 實操課程</b>。<b>Read course</b> 開啟的就是本手冊；點 <b>GitHub Copilot</b> 進入帳號登記頁。</li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0b-launchpad-dashboard-focus.webp" alt="歡迎頁：課程卡片下有 Read course 和 GitHub Copilot 兩個入口。" loading="lazy"><figcaption>歡迎頁：課程卡片下有 Read course 和 GitHub Copilot 兩個入口。</figcaption></figure>
+<ol start="4"><li><b>登記 GitHub 使用者名稱</b>：在 <b>Get GitHub Copilot</b> 頁的 <b>GitHub username</b> 填入第 1 步看到的使用者名稱並提交。成功後顯示 <b>Team membership active</b>，左側是你加入的企業（<code>miruth</code>）和團隊（<code>ent:itd</code>）。</li>
+<li><b>接受邀請</b>：如果 GitHub 給你發了企業或組織的邀請（郵箱或 github.com 右上角通知），點開並 <b>Accept</b>。</li>
+<li><b>確認授權</b>：頁面提示團隊成員身份不等於已經分到 Copilot 席位。等一兩分鐘後點 <b>Recheck status</b>，再按 0.1 在 App 裡確認能看到 GPT-6 Luna。</li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0c-launchpad-copilot-focus.webp" alt="Get GitHub Copilot 頁：GitHub enterprise = miruth，Team = ent:itd，狀態 Team membership active（使用者名稱已打碼）。" loading="lazy"><figcaption>Get GitHub Copilot 頁：GitHub enterprise = miruth，Team = ent:itd，狀態 Team membership active（使用者名稱已打碼）。</figcaption></figure>
+<div class="check"><b>檢查</b>頁面顯示 <b>Team membership active</b>；之後在 0.1 用<b>同一個</b> GitHub 帳號登入 App，模型列表裡有 GPT-6 Luna。</div>
+<div class="warn"><b>注意</b>使用者名稱填錯或繫結了別的帳號，頁面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，請找講師重置繫結。<b>Retry same account</b> 只會對同一個帳號重新提交。</div>
+<div class="note"><b>多個組織</b>如果你的 GitHub 帳號同時屬於其他有 Copilot 的組織，App 可能提示 “Billing setup required” 或 usage blocked。開啟 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，在 <b>Usage billed to</b> 選 <b>miruth</b> 後重試。</div>
+
 <h3 id="tw-s0-1">0.1 安裝並登入 App，確認有 GPT-6 Luna</h3>
-<p>從 <a href="https://gh.io/app">gh.io/app</a> 下載 GitHub Copilot App，用有 Copilot 授權的 GitHub 帳號登入。點左上角 <b>New</b>，再點輸入框下方的模型按鈕（顯示為 <code>GPT-6 Luna · Medium</code> 之類），展開 <b>Model</b>。</p>
+<p>從 <a href="https://gh.io/app">gh.io/app</a> 下載 GitHub Copilot App，用 0.0 裡登記的那個 GitHub 帳號登入。點左上角 <b>New</b>，再點輸入框下方的模型按鈕（顯示為 <code>GPT-6 Luna · Medium</code> 之類），展開 <b>Model</b>。</p>
 <p class="why"><b>為什麼</b>四個 Lab 都用 GPT-6 Luna。課程程式碼會檢查模型，列表裡沒有就直接停止，不會悄悄換成別的模型。</p>
 <figure class="shot"><img src="../img/lab-manual/0.1-model-menu-focus.webp" alt="模型選單：GPT-6 Luna 已勾選；上方還有 Copilot Fusion、Effort、Context window。" loading="lazy"><figcaption>模型選單：GPT-6 Luna 已勾選；上方還有 Copilot Fusion、Effort、Context window。</figcaption><details class="full"><summary>檢視整個視窗</summary><img src="../img/lab-manual/0.1-model-menu-full.webp" alt="" loading="lazy"></details></figure>
 <div class="check"><b>檢查</b>Model 列表裡有 <b>GPT-6 Luna</b>。沒有的話，先找管理員解決帳號或組織的模型權限，不要換模型繼續。</div>
@@ -845,7 +917,22 @@ copilot --version</pre></div>
 <tr><td>FFmpeg / ffprobe</td><td>任意新版</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
 <tr><td>Copilot CLI</td><td>已登入</td><td colspan="2"><code>npm install -g @github/copilot</code>，然後執行 <code>copilot login</code>，在開啟的官方頁面完成登入</td><td>Python SDK 呼叫模型</td></tr>
 </tbody></table></div>
-<div class="check"><b>檢查</b>七條命令都列印版本。本次實跑：Python 3.15.2、git 2.50.1、Node 26.13.0、npm 11.20.0、FFmpeg 9.0.2、Copilot CLI 1.0.106。</div>
+<div class="check"><b>檢查</b>七條命令都列印版本。本次實跑：Python 3.15.2、git 2.50.1、Node 26.13.0、npm 11.20.0、FFmpeg 9.0.2、Copilot CLI 1.0.106（之後自動更新到 1.0.117，課程腳本不受影響，見 0.5）。</div>
+<details class="more os-win"><summary>Windows：winget 太慢或不可用時</summary>
+<p><b>Python</b>：直接下載官方安裝包（安裝時勾選 “Add python.exe to PATH”），裝完重開 PowerShell，執行 <code>py -3.12 --version</code> 驗證。</p>
+<ul><li>普通（Intel / AMD）電腦：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
+<li>ARM 電腦（例如驍龍處理器）：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
+<li>其他版本：<a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
+<p><b>FFmpeg</b>：較舊的 Windows 10 可能沒有 winget，可改用 Chocolatey 安裝（第一行只對當前視窗放開執行策略）：</p>
+<div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install ffmpeg -y</pre></div>
+<p>裝完重開 PowerShell，執行 <code>ffmpeg -version</code> 驗證。</p></details>
+<details class="more"><summary>在中國大陸下載慢：換用國內映象</summary>
+<p>以下映象隻影響下載來源，裝出來的版本和官方相同。</p>
+<ul><li><b>Copilot CLI（npm）</b>：<code>npm install -g @github/copilot --registry=https://registry.npmmirror.com</code></li>
+<li><b>Python 依賴（pip）</b>：在 0.4 的安裝命令末尾加 <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code></li>
+<li><b>Playwright 瀏覽器</b>：在 0.4 執行 <code>playwright install</code> 之前設定映象，見 0.4 的說明。</li></ul></details>
 <div class="warn"><b>安全</b>不要把密碼、令牌貼上進提示詞、程式碼或截圖。登入只在官方頁面完成。</div>
 
 <h3 id="tw-s0-3">0.3 建工作目錄，克隆課程</h3>
@@ -885,6 +972,13 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium</pre></div>
 <div class="check"><b>檢查</b>四條命令都沒有報錯；啟用後提示符前面出現 <code>(.venv)</code>。</div>
 <div class="note os-win"><b>Windows</b>如果 <code>Activate.ps1</code> 因執行策略被阻止，不要修改組織策略，直接把後面每條命令裡的 <code>python</code> 換成 <code>.\.venv\Scripts\python.exe</code>。</div>
+<details class="more"><summary>在中國大陸下載慢：pip 與 Playwright 用映象</summary>
+<div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+export PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
+python -m playwright install chromium</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"
+python -m playwright install chromium</pre></div>
+<p>映象設定只對當前終端視窗有效。</p></details>
 <div class="note"><b>說明</b>每次新開終端都要重新啟用：macOS 執行 <code>source .venv/bin/activate</code>，Windows 執行 <code>.\.venv\Scripts\Activate.ps1</code>。</div>
 
 <h3 id="tw-s0-5">0.5 執行能力探測</h3>
@@ -893,8 +987,14 @@ grep gpt-6-luna verification/capabilities.json</pre></div><div class="code cmd o
 Select-String gpt-6-luna verification\capabilities.json</pre></div>
 <p class="why"><b>為什麼</b>這一步證明 Python 程式能透過 Copilot SDK 調到模型。App 能用不代表 SDK 能用，Lab 1–4 的腳本走的是 SDK。</p>
 <div class="check"><b>檢查</b>輸出的模型列表裡有 <code>gpt-6-luna</code>，第二條命令能找到它；沒有認證錯誤。</div>
+<div class="table wide"><table><thead><tr><th>看到的報錯</th><th>原因</th><th>怎麼辦</th></tr></thead><tbody>
+<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>課程程式碼 2026-11-29 之前的版本會去呼叫電腦上的全域 <code>copilot</code>；它自動升級到 1.0.117 後，協議版本和 Python SDK 對不上</td><td>在課程根目錄執行 <code>git pull</code> 獲取修復版（現在 SDK 使用自帶的匹配執行時，不再受全域 CLI 版本影響），再執行 <code>python tools/probe.py</code>。不需要降級 CLI</td></tr>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot 還沒登入，或帳號還沒有課程授權</td><td>執行 <code>copilot login</code> 用 0.0 登記的帳號登入；仍不行就回到 0.0 點 Recheck status</td></tr>
+<tr><td><code>verification/capabilities.json: No such file or directory</code></td><td>上一條 <code>probe.py</code> 失敗了，沒有生成這個檔案；或者不在課程根目錄</td><td>先解決 <code>probe.py</code> 的報錯；用 <code>pwd</code>（Windows：<code>Get-Location</code>）確認在 <code>Demo-GH/gh_app_workshop</code></td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>輸入法在中文狀態，打出了全形句號</td><td>敲命令前把輸入法切到英文；返回上一級是 <code>cd ..</code>（兩個半形點）</td></tr>
+</tbody></table></div>
 <aside class="feature"><span class="tag">CLI 功能</span><h4>Copilot CLI 與 Python SDK <span class="it">CLI &amp; SDK</span></h4>
-<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接連雲端：它在後臺啟動 <code>copilot</code> 命令，透過標準輸入輸出（stdio）和它對話。所以 CLI 必須裝好、登入好。</li>
+<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接連雲端：它在後臺啟動一個 Copilot 執行時，透過標準輸入輸出（stdio）和它對話。課程程式碼使用 SDK 自帶並與之匹配的執行時（首次執行時自動下載），所以全域 <code>copilot</code> 自動升級也不會讓腳本報協議不匹配。登入沿用 <code>copilot login</code> 的帳號。</li>
 <li>App 和 CLI 共用 <code>~/.copilot</code> 目錄（Windows 為 <code>%USERPROFILE%\.copilot</code>）：會話記錄在 <code>session-state/</code>，擴充功能、Skills、擴充功能也在這裡。用 CLI 裝的擴充功能，App 不用重啟就能看到（Lab 2 會用到）。</li>
 <li>課程的 <code>tools/agent.py</code> 給每個會話只開放“完成任務”一個工具，禁止它瀏覽網頁、讀寫檔案或建立子 Agent，並且不在模型不可用時偷偷換模型。</li></ul></aside>
 
@@ -1351,7 +1451,8 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <tr><td>8</td><td>Changes 顯示本會話改動</td><td>Current checkout 下顯示整個資料夾的改動</td><td>只看本 Lab 的檔案</td></tr>
 <tr><td>9</td><td>用瀏覽器裝置模式看手機寬度</td><td>App 瀏覽器沒有裝置模式</td><td>用 1.10 方法 A（Playwright）或 Chrome 開發者工具</td></tr>
 <tr><td>10</td><td>Lab 4 手填會話 UUID</td><td><code>install_canvas.py</code> 已能自動識別當前會話</td><td>直接執行，不用找 UUID</td></tr>
-<tr><td>11</td><td>—</td><td>Lab 3 來源頁籤以 JSON 顯示核對結果；FY2024 副標題仍寫 FY2025</td><td>以數字為準</td></tr></tbody></table></div>
+<tr><td>11</td><td>—</td><td>Lab 3 來源頁籤以 JSON 顯示核對結果；FY2024 副標題仍寫 FY2025</td><td>以數字為準</td></tr>
+<tr><td>12</td><td>腳本呼叫電腦上的 <code>copilot</code></td><td>全域 CLI 自動升級到 1.0.117 後，<code>probe.py</code> 和各 Lab 腳本報 “SDK protocol version mismatch”（macOS、Windows 都會）</td><td>2026-11-29 已修復：<code>git pull</code> 課程倉庫即可，不必固定 CLI 版本</td></tr></tbody></table></div>
 
 <h3 id="tw-a-safety">D · 資料與安全守則</h3>
 <ol><li>課堂只使用公開資料（微軟官網、年報）和明確標註的虛構資料。</li>
@@ -1384,6 +1485,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 
 <h3 id="tw-a-version">G · 版本與實跑記錄</h3>
 <p>實跑時間 2026-11-25 至 11-26（美國太平洋時間），Mac mini（Apple 晶片，macOS）。GitHub Copilot App（當日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 擴充功能 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。課程倉庫 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截圖中的帳號名、會話 ID 和本機路徑已打碼，macOS 選單欄已裁掉。</p>
+<p>2026-11-29 更新：新增 0.0（Launchpad 加入課程團隊）；補充 Windows 與國內映象的安裝方法（感謝同事實跑反饋）；修復全域 Copilot CLI 升級後 SDK 協議不匹配的問題，並加入 0.5 報錯對照表。</p>
 </article>
 <article class="edition" data-lang="en" lang="en" hidden><section class="hero">
   <span class="eyebrow">GitHub Copilot App · Hands-on workshop · Learner manual</span>
@@ -1422,8 +1524,27 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <hr class="rule">
 <p>This chapter combines setup with an App tour: each time you install something, you also see which App control it relates to. It takes about 25 minutes; please do it before class. After that, the four labs need only the App and one terminal window.</p>
 
+<h3 id="en-s0-0">0.0 Add your GitHub account to the course team with Launchpad</h3>
+<p>The course's Copilot licence and GPT-6 Luna come from ITD's GitHub enterprise. First register your GitHub username in Launchpad, which adds you to the course team.</p>
+<p class="why"><b>Why</b>Your personal GitHub account doesn't have the course's Copilot licence or model. Once you're on the team, the App and CLI you install next can use GPT-6 Luna with that account.</p>
+<ol><li><b>Have a GitHub account ready</b>: if you don't have one, sign up at <a href="https://github.com/signup">github.com/signup</a>. Signed in to github.com, click your avatar at the top right; the name at the top of the menu is your <b>username</b> (not your email or display name).</li>
+<li><b>Sign in to Launchpad</b>: open <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>, fill in three fields and click <b>Sign in</b>:
+<ul><li><b>Workshop ID</b>: this workshop's code, from the instructor.</li>
+<li><b>Student ID</b>: your own number from the instructor (like <code>student-001</code>); one per person, never shared.</li>
+<li><b>Invite code</b>: the code from the instructor.</li></ul></li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0a-launchpad-sign-in-focus.webp" alt="Launchpad sign-in: Workshop ID, Student ID and Invite code (student ID blurred)." loading="lazy"><figcaption>Launchpad sign-in: Workshop ID, Student ID and Invite code (student ID blurred).</figcaption></figure>
+<ol start="3"><li><b>Open the course</b>: after signing in you see the welcome page and the <b>GitHub Copilot App 实操课程</b> course card. <b>Read course</b> opens this manual; <b>GitHub Copilot</b> opens the account page.</li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0b-launchpad-dashboard-focus.webp" alt="Welcome page: the course card has two links, Read course and GitHub Copilot." loading="lazy"><figcaption>Welcome page: the course card has two links, Read course and GitHub Copilot.</figcaption></figure>
+<ol start="4"><li><b>Register your GitHub username</b>: on the <b>Get GitHub Copilot</b> page, enter the username from step 1 under <b>GitHub username</b> and submit. When it works, the page shows <b>Team membership active</b>, with the enterprise (<code>miruth</code>) and team (<code>ent:itd</code>) on the left.</li>
+<li><b>Accept the invitation</b>: if GitHub sends you an enterprise or organisation invitation (by email or in the notifications at the top right of github.com), open it and click <b>Accept</b>.</li>
+<li><b>Confirm the licence</b>: the page notes that team membership doesn't guarantee a Copilot seat. Wait a minute or two, click <b>Recheck status</b>, then check in 0.1 that the App shows GPT-6 Luna.</li></ol>
+<figure class="shot"><img src="../img/lab-manual/0.0c-launchpad-copilot-focus.webp" alt="Get GitHub Copilot page: GitHub enterprise = miruth, Team = ent:itd, status Team membership active (username blurred)." loading="lazy"><figcaption>Get GitHub Copilot page: GitHub enterprise = miruth, Team = ent:itd, status Team membership active (username blurred).</figcaption></figure>
+<div class="check"><b>Check</b>The page shows <b>Team membership active</b>, and in 0.1 you sign in to the App with the <b>same</b> GitHub account and see GPT-6 Luna in the model list.</div>
+<div class="warn"><b>Watch out</b>If you entered the wrong username or bound another account, the page says "Wrong account? Ask your administrator to reset this binding." You can't change it yourself; ask the instructor to reset it. <b>Retry same account</b> only resubmits the same account.</div>
+<div class="note"><b>Several organisations</b>If your GitHub account also belongs to another organisation with Copilot, the App may say "Billing setup required" or usage blocked. Open <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>, choose <b>miruth</b> under <b>Usage billed to</b>, and try again.</div>
+
 <h3 id="en-s0-1">0.1 Install and sign in to the App, check for GPT-6 Luna</h3>
-<p>Download the GitHub Copilot App from <a href="https://gh.io/app">gh.io/app</a> and sign in with a GitHub account that has a Copilot licence. Click <b>New</b> at the top left, then the model button under the prompt box (it reads something like <code>GPT-6 Luna · Medium</code>) and open <b>Model</b>.</p>
+<p>Download the GitHub Copilot App from <a href="https://gh.io/app">gh.io/app</a> and sign in with the GitHub account you registered in 0.0. Click <b>New</b> at the top left, then the model button under the prompt box (it reads something like <code>GPT-6 Luna · Medium</code>) and open <b>Model</b>.</p>
 <p class="why"><b>Why</b>All four labs use GPT-6 Luna. The course code checks the model and stops if it is missing; it never quietly switches to another model.</p>
 <figure class="shot"><img src="../img/lab-manual/0.1-model-menu-focus.webp" alt="Model menu: GPT-6 Luna is ticked; above it are Copilot Fusion, Effort and Context window." loading="lazy"><figcaption>Model menu: GPT-6 Luna is ticked; above it are Copilot Fusion, Effort and Context window.</figcaption><details class="full"><summary>Show the full window</summary><img src="../img/lab-manual/0.1-model-menu-full.webp" alt="" loading="lazy"></details></figure>
 <div class="check"><b>Check</b><b>GPT-6 Luna</b> is in the Model list. If not, ask an administrator to fix the account's or organisation's model access first. Don't carry on with another model.</div>
@@ -1460,7 +1581,22 @@ copilot --version</pre></div>
 <tr><td>FFmpeg / ffprobe</td><td>Any recent</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
 <tr><td>Copilot CLI</td><td>Signed in</td><td colspan="2"><code>npm install -g @github/copilot</code>, then <code>copilot login</code> and finish sign-in on the official page it opens</td><td>Model calls from the Python SDK</td></tr>
 </tbody></table></div>
-<div class="check"><b>Check</b>All seven commands print a version. In this run: Python 3.15.2, git 2.50.1, Node 26.13.0, npm 11.20.0, FFmpeg 9.0.2, Copilot CLI 1.0.106.</div>
+<div class="check"><b>Check</b>All seven commands print a version. In this run: Python 3.15.2, git 2.50.1, Node 26.13.0, npm 11.20.0, FFmpeg 9.0.2, Copilot CLI 1.0.106 (later auto-updated to 1.0.117, which doesn't affect the course scripts; see 0.5).</div>
+<details class="more os-win"><summary>Windows: if winget is slow or missing</summary>
+<p><b>Python</b>: download the official installer (tick "Add python.exe to PATH" during setup), reopen PowerShell and check with <code>py -3.12 --version</code>.</p>
+<ul><li>Most (Intel / AMD) PCs: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
+<li>ARM PCs (Snapdragon, for example): <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
+<li>Other versions: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
+<p><b>FFmpeg</b>: older Windows 10 builds may lack winget; install it with Chocolatey instead (the first line relaxes the execution policy for this window only):</p>
+<div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install ffmpeg -y</pre></div>
+<p>Reopen PowerShell and check with <code>ffmpeg -version</code>.</p></details>
+<details class="more"><summary>Slow downloads in mainland China: use local mirrors</summary>
+<p>Mirrors only change where files come from; you get the same versions as upstream.</p>
+<ul><li><b>Copilot CLI (npm)</b>: <code>npm install -g @github/copilot --registry=https://registry.npmmirror.com</code></li>
+<li><b>Python packages (pip)</b>: add <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code> to the install command in 0.4</li>
+<li><b>Playwright browser</b>: set the mirror before <code>playwright install</code> in 0.4; see the note there.</li></ul></details>
 <div class="warn"><b>Safety</b>Never paste a password or token into a prompt, code or screenshot. Sign in only on the official page.</div>
 
 <h3 id="en-s0-3">0.3 Create the working folder and clone the course</h3>
@@ -1500,6 +1636,13 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium</pre></div>
 <div class="check"><b>Check</b>No errors from any of the four commands; after activation the prompt starts with <code>(.venv)</code>.</div>
 <div class="note os-win"><b>Windows</b>If execution policy blocks <code>Activate.ps1</code>, don't change the organisation's policy. Use <code>.\.venv\Scripts\python.exe</code> wherever a later command says <code>python</code>.</div>
+<details class="more"><summary>Slow downloads in mainland China: pip and Playwright mirrors</summary>
+<div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+export PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
+python -m playwright install chromium</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"
+python -m playwright install chromium</pre></div>
+<p>The mirror setting applies to the current terminal window only.</p></details>
 <div class="note"><b>Note</b>Activate again in every new terminal: <code>source .venv/bin/activate</code> on macOS, <code>.\.venv\Scripts\Activate.ps1</code> on Windows.</div>
 
 <h3 id="en-s0-5">0.5 Run the capability probe</h3>
@@ -1508,8 +1651,14 @@ grep gpt-6-luna verification/capabilities.json</pre></div><div class="code cmd o
 Select-String gpt-6-luna verification\capabilities.json</pre></div>
 <p class="why"><b>Why</b>This proves a Python program can reach the model through the Copilot SDK. The App working doesn't prove the SDK works, and the lab scripts go through the SDK.</p>
 <div class="check"><b>Check</b><code>gpt-6-luna</code> is in the model list and the second command finds it; there is no sign-in error.</div>
+<div class="table wide"><table><thead><tr><th>Error you see</th><th>Cause</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>Course code from before 2026-11-29 called the global <code>copilot</code> on your computer; after it auto-updated to 1.0.117 its protocol no longer matched the Python SDK</td><td>Run <code>git pull</code> in the course root to get the fix (the SDK now uses its own matching runtime, so the global CLI version doesn't matter), then run <code>python tools/probe.py</code> again. No need to downgrade the CLI</td></tr>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot isn't signed in yet, or the account doesn't have the course licence yet</td><td>Run <code>copilot login</code> with the account from 0.0; if it still fails, go back to 0.0 and click Recheck status</td></tr>
+<tr><td><code>verification/capabilities.json: No such file or directory</code></td><td>The previous <code>probe.py</code> failed and didn't create the file, or you're not in the course root</td><td>Fix the <code>probe.py</code> error first; check with <code>pwd</code> (Windows: <code>Get-Location</code>) that you're in <code>Demo-GH/gh_app_workshop</code></td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>The input method was in Chinese mode and typed full-width dots</td><td>Switch the input method to English before typing commands; going up one folder is <code>cd ..</code> (two plain dots)</td></tr>
+</tbody></table></div>
 <aside class="feature"><span class="tag">CLI feature</span><h4>Copilot CLI and the Python SDK <span class="it">how they connect</span></h4>
-<ul><li>The Python <code>github-copilot-sdk</code> doesn't talk to the cloud itself: it starts the <code>copilot</code> command in the background and talks to it over standard input/output (stdio). That's why the CLI must be installed and signed in.</li>
+<ul><li>The Python <code>github-copilot-sdk</code> doesn't talk to the cloud itself: it starts a Copilot runtime in the background and talks to it over standard input/output (stdio). The course code uses the runtime that ships with and matches the SDK (downloaded on first run), so an automatic update of the global <code>copilot</code> can't cause a protocol mismatch. It signs in with the account from <code>copilot login</code>.</li>
 <li>The App and the CLI share the <code>~/.copilot</code> folder (<code>%USERPROFILE%\.copilot</code> on Windows): session records in <code>session-state/</code>, plus plugins, Skills and extensions. A plugin installed with the CLI shows up in the App without a restart (Lab 2 uses this).</li>
 <li>The course's <code>tools/agent.py</code> gives each session a single "task complete" tool: no browsing, no file access, no sub-agents, and no silent model switch when the model is unavailable.</li></ul></aside>
 
@@ -1966,7 +2115,8 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <tr><td>8</td><td>Changes shows this session's edits</td><td>Under Current checkout it shows the whole folder</td><td>Look only at this lab's files</td></tr>
 <tr><td>9</td><td>Use the browser's device mode for phone width</td><td>The App browser has no device mode</td><td>Use 1.10 Method A (Playwright) or Chrome DevTools</td></tr>
 <tr><td>10</td><td>Type the session UUID in Lab 4</td><td><code>install_canvas.py</code> now finds the current session itself</td><td>Just run it; no UUID needed</td></tr>
-<tr><td>11</td><td>—</td><td>Lab 3's sources tab shows the reconciliation as JSON; the FY2024 subtitle still says FY2025</td><td>Go by the figures</td></tr></tbody></table></div>
+<tr><td>11</td><td>—</td><td>Lab 3's sources tab shows the reconciliation as JSON; the FY2024 subtitle still says FY2025</td><td>Go by the figures</td></tr>
+<tr><td>12</td><td>Scripts call the <code>copilot</code> on your computer</td><td>After the global CLI auto-updated to 1.0.117, <code>probe.py</code> and the lab scripts failed with "SDK protocol version mismatch" (on macOS and Windows)</td><td>Fixed on 2026-11-29: <code>git pull</code> the course repository; no need to pin the CLI version</td></tr></tbody></table></div>
 
 <h3 id="en-a-safety">D · Data and safety rules</h3>
 <ol><li>The class uses only public material (Microsoft's website and annual report) and clearly labelled fictional data.</li>
@@ -1999,6 +2149,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 
 <h3 id="en-a-version">G · Versions and run record</h3>
 <p>Run on 2026-11-25 to 11-26 (US Pacific time) on a Mac mini (Apple silicon, macOS). GitHub Copilot App (latest that day), Copilot CLI 1.0.106, github-copilot-sdk (Python) 1.0.22, GPT-6 Luna · Medium · 272K, hyperframes plugin 0.9.96. Python 3.15.2, Node 26.13.0, FFmpeg 9.0.2, Playwright 1.64.0. Course repository: <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>. Account names, session IDs and local paths in screenshots are blurred, and the macOS menu bar is cropped.</p>
+<p>Updated 2026-11-29: new step 0.0 (joining the course team with Launchpad); Windows and mainland-China install alternatives (thanks to a colleague's test run); a fix for the SDK protocol mismatch after the global Copilot CLI updates, with an error table in 0.5.</p>
 </article>
     <footer class="foot"><span>ITD · Next Dimension</span><span>github.com/ITD-NextDimension/gh_app_workshop</span></footer>
   </main>

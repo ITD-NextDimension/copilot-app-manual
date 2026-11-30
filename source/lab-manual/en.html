@@ -35,8 +35,27 @@
 <hr class="rule">
 <p>This chapter combines setup with an App tour: each time you install something, you also see which App control it relates to. It takes about 25 minutes; please do it before class. After that, the four labs need only the App and one terminal window.</p>
 
+<h3 id="s0-0">0.0 Add your GitHub account to the course team with Launchpad</h3>
+<p>The course's Copilot licence and GPT-6 Luna come from ITD's GitHub enterprise. First register your GitHub username in Launchpad, which adds you to the course team.</p>
+<p class="why"><b>Why</b>Your personal GitHub account doesn't have the course's Copilot licence or model. Once you're on the team, the App and CLI you install next can use GPT-6 Luna with that account.</p>
+<ol><li><b>Have a GitHub account ready</b>: if you don't have one, sign up at <a href="https://github.com/signup">github.com/signup</a>. Signed in to github.com, click your avatar at the top right; the name at the top of the menu is your <b>username</b> (not your email or display name).</li>
+<li><b>Sign in to Launchpad</b>: open <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>, fill in three fields and click <b>Sign in</b>:
+<ul><li><b>Workshop ID</b>: this workshop's code, from the instructor.</li>
+<li><b>Student ID</b>: your own number from the instructor (like <code>student-001</code>); one per person, never shared.</li>
+<li><b>Invite code</b>: the code from the instructor.</li></ul></li></ol>
+<shot n="0.0a-launchpad-sign-in">Launchpad sign-in: Workshop ID, Student ID and Invite code (student ID blurred).</shot>
+<ol start="3"><li><b>Open the course</b>: after signing in you see the welcome page and the <b>GitHub Copilot App 实操课程</b> course card. <b>Read course</b> opens this manual; <b>GitHub Copilot</b> opens the account page.</li></ol>
+<shot n="0.0b-launchpad-dashboard">Welcome page: the course card has two links, Read course and GitHub Copilot.</shot>
+<ol start="4"><li><b>Register your GitHub username</b>: on the <b>Get GitHub Copilot</b> page, enter the username from step 1 under <b>GitHub username</b> and submit. When it works, the page shows <b>Team membership active</b>, with the enterprise (<code>miruth</code>) and team (<code>ent:itd</code>) on the left.</li>
+<li><b>Accept the invitation</b>: if GitHub sends you an enterprise or organisation invitation (by email or in the notifications at the top right of github.com), open it and click <b>Accept</b>.</li>
+<li><b>Confirm the licence</b>: the page notes that team membership doesn't guarantee a Copilot seat. Wait a minute or two, click <b>Recheck status</b>, then check in 0.1 that the App shows GPT-6 Luna.</li></ol>
+<shot n="0.0c-launchpad-copilot">Get GitHub Copilot page: GitHub enterprise = miruth, Team = ent:itd, status Team membership active (username blurred).</shot>
+<div class="check"><b>Check</b>The page shows <b>Team membership active</b>, and in 0.1 you sign in to the App with the <b>same</b> GitHub account and see GPT-6 Luna in the model list.</div>
+<div class="warn"><b>Watch out</b>If you entered the wrong username or bound another account, the page says "Wrong account? Ask your administrator to reset this binding." You can't change it yourself; ask the instructor to reset it. <b>Retry same account</b> only resubmits the same account.</div>
+<div class="note"><b>Several organisations</b>If your GitHub account also belongs to another organisation with Copilot, the App may say "Billing setup required" or usage blocked. Open <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>, choose <b>miruth</b> under <b>Usage billed to</b>, and try again.</div>
+
 <h3 id="s0-1">0.1 Install and sign in to the App, check for GPT-6 Luna</h3>
-<p>Download the GitHub Copilot App from <a href="https://gh.io/app">gh.io/app</a> and sign in with a GitHub account that has a Copilot licence. Click <b>New</b> at the top left, then the model button under the prompt box (it reads something like <code>GPT-6 Luna · Medium</code>) and open <b>Model</b>.</p>
+<p>Download the GitHub Copilot App from <a href="https://gh.io/app">gh.io/app</a> and sign in with the GitHub account you registered in 0.0. Click <b>New</b> at the top left, then the model button under the prompt box (it reads something like <code>GPT-6 Luna · Medium</code>) and open <b>Model</b>.</p>
 <p class="why"><b>Why</b>All four labs use GPT-6 Luna. The course code checks the model and stops if it is missing; it never quietly switches to another model.</p>
 <shot n="0.1-model-menu">Model menu: GPT-6 Luna is ticked; above it are Copilot Fusion, Effort and Context window.</shot>
 <div class="check"><b>Check</b><b>GPT-6 Luna</b> is in the Model list. If not, ask an administrator to fix the account's or organisation's model access first. Don't carry on with another model.</div>
@@ -73,7 +92,22 @@ copilot --version</win></cmd>
 <tr><td>FFmpeg / ffprobe</td><td>Any recent</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
 <tr><td>Copilot CLI</td><td>Signed in</td><td colspan="2"><code>npm install -g @github/copilot</code>, then <code>copilot login</code> and finish sign-in on the official page it opens</td><td>Model calls from the Python SDK</td></tr>
 </tbody></table></div>
-<div class="check"><b>Check</b>All seven commands print a version. In this run: Python 3.15.2, git 2.50.1, Node 26.13.0, npm 11.20.0, FFmpeg 9.0.2, Copilot CLI 1.0.106.</div>
+<div class="check"><b>Check</b>All seven commands print a version. In this run: Python 3.15.2, git 2.50.1, Node 26.13.0, npm 11.20.0, FFmpeg 9.0.2, Copilot CLI 1.0.106 (later auto-updated to 1.0.117, which doesn't affect the course scripts; see 0.5).</div>
+<details class="more os-win"><summary>Windows: if winget is slow or missing</summary>
+<p><b>Python</b>: download the official installer (tick "Add python.exe to PATH" during setup), reopen PowerShell and check with <code>py -3.12 --version</code>.</p>
+<ul><li>Most (Intel / AMD) PCs: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
+<li>ARM PCs (Snapdragon, for example): <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
+<li>Other versions: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
+<p><b>FFmpeg</b>: older Windows 10 builds may lack winget; install it with Chocolatey instead (the first line relaxes the execution policy for this window only):</p>
+<cmd os="win">Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install ffmpeg -y</cmd>
+<p>Reopen PowerShell and check with <code>ffmpeg -version</code>.</p></details>
+<details class="more"><summary>Slow downloads in mainland China: use local mirrors</summary>
+<p>Mirrors only change where files come from; you get the same versions as upstream.</p>
+<ul><li><b>Copilot CLI (npm)</b>: <code>npm install -g @github/copilot --registry=https://registry.npmmirror.com</code></li>
+<li><b>Python packages (pip)</b>: add <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code> to the install command in 0.4</li>
+<li><b>Playwright browser</b>: set the mirror before <code>playwright install</code> in 0.4; see the note there.</li></ul></details>
 <div class="warn"><b>Safety</b>Never paste a password or token into a prompt, code or screenshot. Sign in only on the official page.</div>
 
 <h3 id="s0-3">0.3 Create the working folder and clone the course</h3>
@@ -113,6 +147,13 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium</win></cmd>
 <div class="check"><b>Check</b>No errors from any of the four commands; after activation the prompt starts with <code>(.venv)</code>.</div>
 <div class="note os-win"><b>Windows</b>If execution policy blocks <code>Activate.ps1</code>, don't change the organisation's policy. Use <code>.\.venv\Scripts\python.exe</code> wherever a later command says <code>python</code>.</div>
+<details class="more"><summary>Slow downloads in mainland China: pip and Playwright mirrors</summary>
+<cmd><mac>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+export PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
+python -m playwright install chromium</mac><win>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"
+python -m playwright install chromium</win></cmd>
+<p>The mirror setting applies to the current terminal window only.</p></details>
 <div class="note"><b>Note</b>Activate again in every new terminal: <code>source .venv/bin/activate</code> on macOS, <code>.\.venv\Scripts\Activate.ps1</code> on Windows.</div>
 
 <h3 id="s0-5">0.5 Run the capability probe</h3>
@@ -121,8 +162,14 @@ grep gpt-6-luna verification/capabilities.json</mac><win>python tools\probe.py
 Select-String gpt-6-luna verification\capabilities.json</win></cmd>
 <p class="why"><b>Why</b>This proves a Python program can reach the model through the Copilot SDK. The App working doesn't prove the SDK works, and the lab scripts go through the SDK.</p>
 <div class="check"><b>Check</b><code>gpt-6-luna</code> is in the model list and the second command finds it; there is no sign-in error.</div>
+<div class="table wide"><table><thead><tr><th>Error you see</th><th>Cause</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>Course code from before 2026-11-29 called the global <code>copilot</code> on your computer; after it auto-updated to 1.0.117 its protocol no longer matched the Python SDK</td><td>Run <code>git pull</code> in the course root to get the fix (the SDK now uses its own matching runtime, so the global CLI version doesn't matter), then run <code>python tools/probe.py</code> again. No need to downgrade the CLI</td></tr>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot isn't signed in yet, or the account doesn't have the course licence yet</td><td>Run <code>copilot login</code> with the account from 0.0; if it still fails, go back to 0.0 and click Recheck status</td></tr>
+<tr><td><code>verification/capabilities.json: No such file or directory</code></td><td>The previous <code>probe.py</code> failed and didn't create the file, or you're not in the course root</td><td>Fix the <code>probe.py</code> error first; check with <code>pwd</code> (Windows: <code>Get-Location</code>) that you're in <code>Demo-GH/gh_app_workshop</code></td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>The input method was in Chinese mode and typed full-width dots</td><td>Switch the input method to English before typing commands; going up one folder is <code>cd ..</code> (two plain dots)</td></tr>
+</tbody></table></div>
 <aside class="feature"><span class="tag">CLI feature</span><h4>Copilot CLI and the Python SDK <span class="it">how they connect</span></h4>
-<ul><li>The Python <code>github-copilot-sdk</code> doesn't talk to the cloud itself: it starts the <code>copilot</code> command in the background and talks to it over standard input/output (stdio). That's why the CLI must be installed and signed in.</li>
+<ul><li>The Python <code>github-copilot-sdk</code> doesn't talk to the cloud itself: it starts a Copilot runtime in the background and talks to it over standard input/output (stdio). The course code uses the runtime that ships with and matches the SDK (downloaded on first run), so an automatic update of the global <code>copilot</code> can't cause a protocol mismatch. It signs in with the account from <code>copilot login</code>.</li>
 <li>The App and the CLI share the <code>~/.copilot</code> folder (<code>%USERPROFILE%\.copilot</code> on Windows): session records in <code>session-state/</code>, plus plugins, Skills and extensions. A plugin installed with the CLI shows up in the App without a restart (Lab 2 uses this).</li>
 <li>The course's <code>tools/agent.py</code> gives each session a single "task complete" tool: no browsing, no file access, no sub-agents, and no silent model switch when the model is unavailable.</li></ul></aside>
 
@@ -542,7 +589,8 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <tr><td>8</td><td>Changes shows this session's edits</td><td>Under Current checkout it shows the whole folder</td><td>Look only at this lab's files</td></tr>
 <tr><td>9</td><td>Use the browser's device mode for phone width</td><td>The App browser has no device mode</td><td>Use 1.10 Method A (Playwright) or Chrome DevTools</td></tr>
 <tr><td>10</td><td>Type the session UUID in Lab 4</td><td><code>install_canvas.py</code> now finds the current session itself</td><td>Just run it; no UUID needed</td></tr>
-<tr><td>11</td><td>—</td><td>Lab 3's sources tab shows the reconciliation as JSON; the FY2024 subtitle still says FY2025</td><td>Go by the figures</td></tr></tbody></table></div>
+<tr><td>11</td><td>—</td><td>Lab 3's sources tab shows the reconciliation as JSON; the FY2024 subtitle still says FY2025</td><td>Go by the figures</td></tr>
+<tr><td>12</td><td>Scripts call the <code>copilot</code> on your computer</td><td>After the global CLI auto-updated to 1.0.117, <code>probe.py</code> and the lab scripts failed with "SDK protocol version mismatch" (on macOS and Windows)</td><td>Fixed on 2026-11-29: <code>git pull</code> the course repository; no need to pin the CLI version</td></tr></tbody></table></div>
 
 <h3 id="a-safety">D · Data and safety rules</h3>
 <ol><li>The class uses only public material (Microsoft's website and annual report) and clearly labelled fictional data.</li>
@@ -575,3 +623,4 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 
 <h3 id="a-version">G · Versions and run record</h3>
 <p>Run on 2026-11-25 to 11-26 (US Pacific time) on a Mac mini (Apple silicon, macOS). GitHub Copilot App (latest that day), Copilot CLI 1.0.106, github-copilot-sdk (Python) 1.0.22, GPT-6 Luna · Medium · 272K, hyperframes plugin 0.9.96. Python 3.15.2, Node 26.13.0, FFmpeg 9.0.2, Playwright 1.64.0. Course repository: <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>. Account names, session IDs and local paths in screenshots are blurred, and the macOS menu bar is cropped.</p>
+<p>Updated 2026-11-29: new step 0.0 (joining the course team with Launchpad); Windows and mainland-China install alternatives (thanks to a colleague's test run); a fix for the SDK protocol mismatch after the global Copilot CLI updates, with an error table in 0.5.</p>

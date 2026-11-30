@@ -35,8 +35,27 @@
 <hr class="rule">
 <p>这一章边准备边认识 App：每装好一样东西，就顺手看清它在 App 里对应哪个按钮。全部做完大约 25 分钟，请在课前完成。做完后，四个 Lab 只需要 App 和一个终端窗口。</p>
 
+<h3 id="s0-0">0.0 用 Launchpad 把你的 GitHub 账号加入课程团队</h3>
+<p>课程用的 Copilot 授权和 GPT-6 Luna 来自 ITD 的 GitHub 企业。先在 Launchpad 登记你的 GitHub 用户名，系统会把你加入课程团队。</p>
+<p class="why"><b>为什么</b>你的个人 GitHub 账号默认没有课程的 Copilot 授权和模型。加入团队后，后面安装的 App 和 CLI 才能用这个账号调用 GPT-6 Luna。</p>
+<ol><li><b>准备 GitHub 账号</b>：没有的话先在 <a href="https://github.com/signup">github.com/signup</a> 注册。登录 github.com 后，点右上角头像，菜单顶部显示的就是你的<b>用户名</b>（不是邮箱，也不是显示名）。</li>
+<li><b>登录 Launchpad</b>：打开 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，填三项后点 <b>Sign in</b>：
+<ul><li><b>Workshop ID</b>：本场工作坊的编号，由讲师提供。</li>
+<li><b>Student ID</b>：讲师分配给你个人的编号（形如 <code>student-001</code>），每人一个，不要和别人共用。</li>
+<li><b>Invite code</b>：讲师提供的邀请码。</li></ul></li></ol>
+<shot n="0.0a-launchpad-sign-in">Launchpad 登录页：Workshop ID、Student ID、Invite code（学员编号已打码）。</shot>
+<ol start="3"><li><b>进入课程</b>：登录后看到欢迎页和课程卡片 <b>GitHub Copilot App 实操课程</b>。<b>Read course</b> 打开的就是本手册；点 <b>GitHub Copilot</b> 进入账号登记页。</li></ol>
+<shot n="0.0b-launchpad-dashboard">欢迎页：课程卡片下有 Read course 和 GitHub Copilot 两个入口。</shot>
+<ol start="4"><li><b>登记 GitHub 用户名</b>：在 <b>Get GitHub Copilot</b> 页的 <b>GitHub username</b> 填入第 1 步看到的用户名并提交。成功后显示 <b>Team membership active</b>，左侧是你加入的企业（<code>miruth</code>）和团队（<code>ent:itd</code>）。</li>
+<li><b>接受邀请</b>：如果 GitHub 给你发了企业或组织的邀请（邮箱或 github.com 右上角通知），点开并 <b>Accept</b>。</li>
+<li><b>确认授权</b>：页面提示团队成员身份不等于已经分到 Copilot 席位。等一两分钟后点 <b>Recheck status</b>，再按 0.1 在 App 里确认能看到 GPT-6 Luna。</li></ol>
+<shot n="0.0c-launchpad-copilot">Get GitHub Copilot 页：GitHub enterprise = miruth，Team = ent:itd，状态 Team membership active（用户名已打码）。</shot>
+<div class="check"><b>检查</b>页面显示 <b>Team membership active</b>；之后在 0.1 用<b>同一个</b> GitHub 账号登录 App，模型列表里有 GPT-6 Luna。</div>
+<div class="warn"><b>注意</b>用户名填错或绑定了别的账号，页面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，请找讲师重置绑定。<b>Retry same account</b> 只会对同一个账号重新提交。</div>
+<div class="note"><b>多个组织</b>如果你的 GitHub 账号同时属于其他有 Copilot 的组织，App 可能提示 “Billing setup required” 或 usage blocked。打开 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，在 <b>Usage billed to</b> 选 <b>miruth</b> 后重试。</div>
+
 <h3 id="s0-1">0.1 安装并登录 App，确认有 GPT-6 Luna</h3>
-<p>从 <a href="https://gh.io/app">gh.io/app</a> 下载 GitHub Copilot App，用有 Copilot 授权的 GitHub 账号登录。点左上角 <b>New</b>，再点输入框下方的模型按钮（显示为 <code>GPT-6 Luna · Medium</code> 之类），展开 <b>Model</b>。</p>
+<p>从 <a href="https://gh.io/app">gh.io/app</a> 下载 GitHub Copilot App，用 0.0 里登记的那个 GitHub 账号登录。点左上角 <b>New</b>，再点输入框下方的模型按钮（显示为 <code>GPT-6 Luna · Medium</code> 之类），展开 <b>Model</b>。</p>
 <p class="why"><b>为什么</b>四个 Lab 都用 GPT-6 Luna。课程代码会检查模型，列表里没有就直接停止，不会悄悄换成别的模型。</p>
 <shot n="0.1-model-menu">模型菜单：GPT-6 Luna 已勾选；上方还有 Copilot Fusion、Effort、Context window。</shot>
 <div class="check"><b>检查</b>Model 列表里有 <b>GPT-6 Luna</b>。没有的话，先找管理员解决账号或组织的模型权限，不要换模型继续。</div>
@@ -73,7 +92,22 @@ copilot --version</win></cmd>
 <tr><td>FFmpeg / ffprobe</td><td>任意新版</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
 <tr><td>Copilot CLI</td><td>已登录</td><td colspan="2"><code>npm install -g @github/copilot</code>，然后运行 <code>copilot login</code>，在打开的官方页面完成登录</td><td>Python SDK 调用模型</td></tr>
 </tbody></table></div>
-<div class="check"><b>检查</b>七条命令都打印版本。本次实跑：Python 3.15.2、git 2.50.1、Node 26.13.0、npm 11.20.0、FFmpeg 9.0.2、Copilot CLI 1.0.106。</div>
+<div class="check"><b>检查</b>七条命令都打印版本。本次实跑：Python 3.15.2、git 2.50.1、Node 26.13.0、npm 11.20.0、FFmpeg 9.0.2、Copilot CLI 1.0.106（之后自动更新到 1.0.117，课程脚本不受影响，见 0.5）。</div>
+<details class="more os-win"><summary>Windows：winget 太慢或不可用时</summary>
+<p><b>Python</b>：直接下载官方安装包（安装时勾选 “Add python.exe to PATH”），装完重开 PowerShell，运行 <code>py -3.12 --version</code> 验证。</p>
+<ul><li>普通（Intel / AMD）电脑：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
+<li>ARM 电脑（例如骁龙处理器）：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
+<li>其他版本：<a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
+<p><b>FFmpeg</b>：较旧的 Windows 10 可能没有 winget，可改用 Chocolatey 安装（第一行只对当前窗口放开执行策略）：</p>
+<cmd os="win">Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install ffmpeg -y</cmd>
+<p>装完重开 PowerShell，运行 <code>ffmpeg -version</code> 验证。</p></details>
+<details class="more"><summary>在中国大陆下载慢：换用国内镜像</summary>
+<p>以下镜像只影响下载来源，装出来的版本和官方相同。</p>
+<ul><li><b>Copilot CLI（npm）</b>：<code>npm install -g @github/copilot --registry=https://registry.npmmirror.com</code></li>
+<li><b>Python 依赖（pip）</b>：在 0.4 的安装命令末尾加 <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code></li>
+<li><b>Playwright 浏览器</b>：在 0.4 运行 <code>playwright install</code> 之前设置镜像，见 0.4 的说明。</li></ul></details>
 <div class="warn"><b>安全</b>不要把密码、令牌粘贴进提示词、代码或截图。登录只在官方页面完成。</div>
 
 <h3 id="s0-3">0.3 建工作目录，克隆课程</h3>
@@ -113,6 +147,13 @@ python -m pip install -r requirements.txt
 python -m playwright install chromium</win></cmd>
 <div class="check"><b>检查</b>四条命令都没有报错；激活后提示符前面出现 <code>(.venv)</code>。</div>
 <div class="note os-win"><b>Windows</b>如果 <code>Activate.ps1</code> 因执行策略被阻止，不要修改组织策略，直接把后面每条命令里的 <code>python</code> 换成 <code>.\.venv\Scripts\python.exe</code>。</div>
+<details class="more"><summary>在中国大陆下载慢：pip 与 Playwright 用镜像</summary>
+<cmd><mac>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+export PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
+python -m playwright install chromium</mac><win>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"
+python -m playwright install chromium</win></cmd>
+<p>镜像设置只对当前终端窗口有效。</p></details>
 <div class="note"><b>说明</b>每次新开终端都要重新激活：macOS 运行 <code>source .venv/bin/activate</code>，Windows 运行 <code>.\.venv\Scripts\Activate.ps1</code>。</div>
 
 <h3 id="s0-5">0.5 运行能力探测</h3>
@@ -121,8 +162,14 @@ grep gpt-6-luna verification/capabilities.json</mac><win>python tools\probe.py
 Select-String gpt-6-luna verification\capabilities.json</win></cmd>
 <p class="why"><b>为什么</b>这一步证明 Python 程序能通过 Copilot SDK 调到模型。App 能用不代表 SDK 能用，Lab 1–4 的脚本走的是 SDK。</p>
 <div class="check"><b>检查</b>输出的模型列表里有 <code>gpt-6-luna</code>，第二条命令能找到它；没有认证错误。</div>
+<div class="table wide"><table><thead><tr><th>看到的报错</th><th>原因</th><th>怎么办</th></tr></thead><tbody>
+<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>课程代码 2026-11-29 之前的版本会去调用电脑上的全局 <code>copilot</code>；它自动升级到 1.0.117 后，协议版本和 Python SDK 对不上</td><td>在课程根目录运行 <code>git pull</code> 获取修复版（现在 SDK 使用自带的匹配运行时，不再受全局 CLI 版本影响），再运行 <code>python tools/probe.py</code>。不需要降级 CLI</td></tr>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot 还没登录，或账号还没有课程授权</td><td>运行 <code>copilot login</code> 用 0.0 登记的账号登录；仍不行就回到 0.0 点 Recheck status</td></tr>
+<tr><td><code>verification/capabilities.json: No such file or directory</code></td><td>上一条 <code>probe.py</code> 失败了，没有生成这个文件；或者不在课程根目录</td><td>先解决 <code>probe.py</code> 的报错；用 <code>pwd</code>（Windows：<code>Get-Location</code>）确认在 <code>Demo-GH/gh_app_workshop</code></td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>输入法在中文状态，打出了全角句号</td><td>敲命令前把输入法切到英文；返回上一级是 <code>cd ..</code>（两个半角点）</td></tr>
+</tbody></table></div>
 <aside class="feature"><span class="tag">CLI 功能</span><h4>Copilot CLI 与 Python SDK <span class="it">CLI &amp; SDK</span></h4>
-<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接连云端：它在后台启动 <code>copilot</code> 命令，通过标准输入输出（stdio）和它对话。所以 CLI 必须装好、登录好。</li>
+<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接连云端：它在后台启动一个 Copilot 运行时，通过标准输入输出（stdio）和它对话。课程代码使用 SDK 自带并与之匹配的运行时（首次运行时自动下载），所以全局 <code>copilot</code> 自动升级也不会让脚本报协议不匹配。登录沿用 <code>copilot login</code> 的账号。</li>
 <li>App 和 CLI 共用 <code>~/.copilot</code> 目录（Windows 为 <code>%USERPROFILE%\.copilot</code>）：会话记录在 <code>session-state/</code>，插件、Skills、扩展也在这里。用 CLI 装的插件，App 不用重启就能看到（Lab 2 会用到）。</li>
 <li>课程的 <code>tools/agent.py</code> 给每个会话只开放“完成任务”一个工具，禁止它浏览网页、读写文件或创建子 Agent，并且不在模型不可用时偷偷换模型。</li></ul></aside>
 
@@ -542,7 +589,8 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <tr><td>8</td><td>Changes 显示本会话改动</td><td>Current checkout 下显示整个文件夹的改动</td><td>只看本 Lab 的文件</td></tr>
 <tr><td>9</td><td>用浏览器设备模式看手机宽度</td><td>App 浏览器没有设备模式</td><td>用 1.10 方法 A（Playwright）或 Chrome 开发者工具</td></tr>
 <tr><td>10</td><td>Lab 4 手填会话 UUID</td><td><code>install_canvas.py</code> 已能自动识别当前会话</td><td>直接运行，不用找 UUID</td></tr>
-<tr><td>11</td><td>—</td><td>Lab 3 来源页签以 JSON 显示核对结果；FY2024 副标题仍写 FY2025</td><td>以数字为准</td></tr></tbody></table></div>
+<tr><td>11</td><td>—</td><td>Lab 3 来源页签以 JSON 显示核对结果；FY2024 副标题仍写 FY2025</td><td>以数字为准</td></tr>
+<tr><td>12</td><td>脚本调用电脑上的 <code>copilot</code></td><td>全局 CLI 自动升级到 1.0.117 后，<code>probe.py</code> 和各 Lab 脚本报 “SDK protocol version mismatch”（macOS、Windows 都会）</td><td>2026-11-29 已修复：<code>git pull</code> 课程仓库即可，不必固定 CLI 版本</td></tr></tbody></table></div>
 
 <h3 id="a-safety">D · 数据与安全守则</h3>
 <ol><li>课堂只使用公开资料（微软官网、年报）和明确标注的虚构资料。</li>
@@ -575,3 +623,4 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 
 <h3 id="a-version">G · 版本与实跑记录</h3>
 <p>实跑时间 2026-11-25 至 11-26（美国太平洋时间），Mac mini（Apple 芯片，macOS）。GitHub Copilot App（当日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 插件 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。课程仓库 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截图中的账号名、会话 ID 和本机路径已打码，macOS 菜单栏已裁掉。</p>
+<p>2026-11-29 更新：新增 0.0（Launchpad 加入课程团队）；补充 Windows 与国内镜像的安装方法（感谢同事实跑反馈）；修复全局 Copilot CLI 升级后 SDK 协议不匹配的问题，并加入 0.5 报错对照表。</p>

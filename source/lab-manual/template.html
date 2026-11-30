@@ -132,6 +132,10 @@ body[data-os="mac"] .os-win, body[data-os="win"] .os-mac { display: none; }
 .dg .el { font: 500 10.5px var(--mono); fill: var(--ink-2); text-anchor: middle; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: var(--ink-3); margin: -8px 0 18px; }
 
+details.more { border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); padding: 4px 16px; margin: 8px 0 16px; max-width: 80ch; }
+details.more > summary { cursor: pointer; font-weight: 600; font-size: 14.5px; padding: 8px 0; }
+details.more[open] { padding-bottom: 8px; }
+details.more p, details.more li { font-size: 14.5px; }
 .done-list { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 10px 0 18px; max-width: 78ch; }
 .done-list .eyebrow { display: block; }
 .done-list ul { list-style: none; padding: 0; margin: 8px 0 0; }

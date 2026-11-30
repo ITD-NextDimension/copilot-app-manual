@@ -11,6 +11,7 @@ Markup available in the bodies:
   <prompt k="lab1-brief"></prompt>              prompt block with a copy button
   <cmd>…</cmd>                                  command for both systems
   <cmd><mac>…</mac><win>…</win></cmd>           macOS / Windows variants, switched by the page's OS toggle
+  <cmd os="win">…</cmd>                          one system only (os="mac" or os="win")
   <diagram k="lab1-logic"></diagram>            architecture diagram drawn from DIAGRAMS below
 
 Run:  cd source && npm i --no-save opencc-js@1.0.5 && python3 lab-manual/build.py
@@ -183,11 +184,17 @@ def render(body, lang):
                 f'<pre>{text}</pre></div>')
 
     def cmd(m):
-        inner = m.group(1)
+        only, inner = m.group(1), m.group(2)
         mac = re.search(r"<mac>(.*?)</mac>", inner, re.S)
         win = re.search(r"<win>(.*?)</win>", inner, re.S)
-        blocks = ([("mac", "macOS", mac.group(1)), ("win", "Windows PowerShell", win.group(1))]
-                  if mac and win else [("both", "macOS · Windows", inner)])
+        if mac and win:
+            blocks = [("mac", "macOS", mac.group(1)), ("win", "Windows PowerShell", win.group(1))]
+        elif only == "win":
+            blocks = [("win", "Windows PowerShell", inner)]
+        elif only == "mac":
+            blocks = [("mac", "macOS", inner)]
+        else:
+            blocks = [("both", "macOS · Windows", inner)]
         out = []
         for cls, label, text in blocks:
             out.append(f'<div class="code cmd os-{cls}"><div class="head"><span>{label}</span>'
@@ -197,7 +204,7 @@ def render(body, lang):
 
     body = re.sub(r'<shot n="([^"]+)">(.*?)</shot>', shot, body, flags=re.S)
     body = re.sub(r'<prompt k="([^"]+)"></prompt>', prompt, body)
-    body = re.sub(r"<cmd>(.*?)</cmd>", cmd, body, flags=re.S)
+    body = re.sub(r'<cmd(?: os="(mac|win)")?>(.*?)</cmd>', cmd, body, flags=re.S)
     body = re.sub(r'<diagram k="([^"]+)"></diagram>', lambda m: diagram(m.group(1), dl), body)
     return body
 
