@@ -65,16 +65,35 @@
 <li><b>Context window</b>: how much one session can remember (272K here). When it fills up, the App compacts older messages automatically.</li></ul></aside>
 <div class="note"><b>Note</b>This is the GitHub Copilot App, not Microsoft 365 Copilot. The home screen may show a promo card or an update prompt; close it, and don't restart the App mid-class.</div>
 
-<h3 id="s0-2">0.2 Make sure you have Git (the only thing to install first)</h3>
-<p>Open a terminal (Terminal on macOS, PowerShell on Windows) and run <code>git --version</code>. If it prints a version, go to 0.3.</p>
+<h3 id="s0-2">0.2 One command installs everything from zero (recommended)</h3>
+<p>Open a terminal (Terminal on macOS; on Windows, search the Start menu for PowerShell), paste this line and press Return. <b>You don't need Git or a clone first.</b></p>
+<cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</mac><win>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</win></cmd>
+<p class="why"><b>Why</b>Installing tools one by one usually fails in the same ways: something is forgotten, a version is wrong, or a program you just installed isn't found in the current window. This command installs them in one batch, checks every step, and ends with a checklist.</p>
+<p>It does three things in order. Finished parts are skipped, so it is safe to run again:</p>
+<ol>
+<li><b>Install the system tools in one batch</b>: Git, Python 3.12, Node.js and FFmpeg. macOS uses Homebrew (installing Homebrew first if needed); Windows uses winget.</li>
+<li><b>Get the course</b>: clones it into <code>Demo-GH/gh_app_workshop</code> in your home folder, or updates an existing clone.</li>
+<li><b>Install the rest</b>: runs the setup script described in 0.4, which installs the Copilot CLI, <code>.venv</code>, the Python and npm packages and the HyperFrames Skills, checks the model sign-in and prints the checklist.</li>
+</ol>
+<div class="check"><b>Check</b>It ends with "All checks passed. You are ready for Lab 1." For any FAIL line, follow 0.4 and 0.5, then paste the same line again. When everything passes, go to 0.6.</div>
+<p>With options, for example China mirrors and no Skills yet:</p>
+<cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</mac><win>& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</win></cmd>
+<p>The options are explained in the table in 0.4.</p>
+<div class="note"><b>Prompts you will see</b>On macOS, installing Homebrew asks for your Mac login password (nothing shows while you type; press Return when done). On Windows, winget may ask for administrator approval a few times while installing Git and Node.js: click Yes. On a fresh computer the first run downloads several GB and can take tens of minutes depending on the network; do it before class.</div>
+<div class="note"><b>Afterwards</b>On Windows, PowerShell is left in the course root. On macOS the terminal stays where it was, so run <code>cd ~/Demo-GH/gh_app_workshop</code> to enter the course root. Every later command runs there.</div>
+<div class="warn"><b>Safety</b>Only paste commands with this manual's <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> address. To see what the script does first, open the address in a browser and read it. Never paste passwords or tokens into prompts, code or screenshots; sign in only on the official pages.</div>
+
+<h3 id="s0-3">0.3 Step by step: install Git, then clone the course</h3>
+<p>If you can't run the one-line command in 0.2 (for example, a company PC that blocks scripts downloaded from the internet), do it step by step: make sure you have Git, clone the course, then run 0.4.</p>
+<p>Open a terminal (Terminal on macOS, PowerShell on Windows) and run <code>git --version</code>. If it prints a version, go straight to "Clone the course" below.</p>
 <p class="why"><b>Why</b>The one-step setup script lives in the course repository, so you need Git to clone it first. Everything else (Python, Node.js, FFmpeg, the Copilot CLI, the HyperFrames Skills) is handled by the script in 0.4. You don't install them one by one.</p>
 <cmd><mac>git --version</mac><win>git --version
 winget install -e --id Git.Git</win></cmd>
 <div class="note"><b>No Git yet</b>On macOS, the first <code>git --version</code> offers to install the Command Line Developer Tools: click Install. On Windows, run the second line, then <b>close this PowerShell window and open a new one</b> before running <code>git --version</code> again: a newly installed program is only found in a new window.</div>
 <div class="check"><b>Check</b><code>git --version</code> prints a version, for example <code>git version 2.50.1</code>.</div>
-<div class="warn"><b>Safety</b>Never paste passwords or tokens into prompts, code or screenshots. Sign in only on the official pages.</div>
 
-<h3 id="s0-3">0.3 Create the working folder and clone the course</h3>
+
+<p><b>Clone the course</b></p>
 <p>Create a <code>Demo-GH</code> folder in <b>your home folder</b> and clone the course into it. On macOS that is <code>/Users/&lt;your user name&gt;/Demo-GH</code>; on Windows, <code>C:\Users\&lt;your user name&gt;\Demo-GH</code>.</p>
 <p class="why"><b>Why</b>With everyone in the same place, the instructor can match paths at a glance when helping, and a path without spaces or non-English characters keeps Python and Node tools happy.</p>
 <cmd><mac>cd ~
@@ -99,8 +118,8 @@ Get-ChildItem</win></cmd>
 <div class="check"><b>Check</b>The last command lists <code>Lab1</code>–<code>Lab4</code>, <code>README.md</code>, <code>requirements.txt</code>, <code>scripts</code>, <code>tools</code> and <code>tests</code>.</div>
 <div class="note"><b>Note</b>You only clone <code>gh_app_workshop</code>. This manual's source is in a separate repository, <code>copilot-app-manual</code>, which instructors use to maintain it; learners don't need it. If you cloned the course earlier, run <code>git pull</code> in the course root to get the latest version (the setup scripts were added on 2026-12-01). Don't run <code>git clone URL .</code> in a folder that isn't empty.</div>
 
-<h3 id="s0-4">0.4 One command installs everything else</h3>
-<p>Still in the course root, run:</p>
+<h3 id="s0-4">0.4 The setup script and its checklist</h3>
+<p>If you used the one-line command in 0.2, this step has already run; just check the final checklist. If you went step by step, run this in the course root:</p>
 <cmd><mac>bash scripts/setup.sh</mac><win>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</win></cmd>
 <p class="why"><b>Why</b>Manual setup usually breaks in the same places: a program you just installed isn't found in the current window, the virtual environment wasn't created and nobody noticed, or the Skills and npm packages were forgotten. The script installs missing tools, reloads PATH in the current window, confirms <code>.venv</code> really has a Python, and ends with a checklist that says what failed and how to fix it.</p>
 <p>The script does four things in order. It is safe to run again; finished steps are skipped.</p>
@@ -646,7 +665,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 
 <h3 id="a-instructor">F · Instructor checklist before class</h3>
 <ul><li>Confirm learners' accounts have GPT-6 Luna and enterprise accounts have the Copilot CLI policy enabled; keep a few spare accounts.</li>
-<li>Run the Chapter 0 setup script on the instructor machine in advance (including the 2.5 GB HyperFrames download) and confirm the checklist passes. Send learners the 0.4 command before class and ask them to arrive with a passing checklist.</li>
+<li>Run the Chapter 0 setup script on the instructor machine in advance (including the 2.5 GB HyperFrames download) and confirm the checklist passes. Send learners the one-line command from 0.2 before class and ask them to arrive with a passing checklist.</li>
 <li>Turn off auto-lock and notifications on the instructor machine, so screenshots and screen sharing aren't interrupted.</li>
 <li>After each class, stop the servers and reset the course files (Appendices A and B).</li>
 <li>Learners who fall behind: the course repository already contains each lab's generated results, so they can continue from the "open the page / check" step.</li></ul>
@@ -654,4 +673,4 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <h3 id="a-version">G · Versions and run record</h3>
 <p>Run on 2026-11-25 to 11-26 (US Pacific time) on a Mac mini (Apple silicon, macOS). GitHub Copilot App (latest that day), Copilot CLI 1.0.106, github-copilot-sdk (Python) 1.0.22, GPT-6 Luna · Medium · 272K, hyperframes plugin 0.9.96. Python 3.15.2, Node 26.13.0, FFmpeg 9.0.2, Playwright 1.64.0. Course repository: <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>. Account names, session IDs and local paths in screenshots are blurred, and the macOS menu bar is cropped.</p>
 <p>Updated 2026-11-29: new step 0.0 (joining the course team with Launchpad); Windows and mainland-China install alternatives (thanks to a colleague's test run); a fix for the SDK protocol mismatch after the global Copilot CLI updates, with an error table in 0.5.</p>
-<p>Updated 2026-12-01: Chapter 0 is now "install Git, clone, then one command installs everything else". The course repository gained <code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code> and the <code>tools/doctor.py</code> check, fixing the Windows case where Python installed by winget isn't found in the same window and a missing <code>.venv</code> goes unnoticed (thanks to learner feedback). The Windows script targets PowerShell 5.1 and has no Windows screenshots yet.</p>
+<p>Updated 2026-12-01: Chapter 0 now starts with one pasted command that installs Git, Python, Node.js and FFmpeg in one batch, clones the course and installs the rest (the step-by-step way stays in 0.3 and 0.4). The course repository gained <code>scripts/bootstrap.sh</code>, <code>scripts/bootstrap.ps1</code>, <code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code> and the <code>tools/doctor.py</code> check, fixing the Windows case where Python installed by winget isn't found in the same window and a missing <code>.venv</code> goes unnoticed (thanks to learner feedback). The Windows script targets PowerShell 5.1 and has no Windows screenshots yet.</p>

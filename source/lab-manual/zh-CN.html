@@ -65,16 +65,35 @@
 <li><b>Context window</b>：单次会话能记住的上下文长度（本次为 272K）。快满时 App 会自动压缩旧消息。</li></ul></aside>
 <div class="note"><b>提示</b>这里的 Copilot 是 GitHub Copilot App，不是 Microsoft 365 Copilot。首页可能弹出促销卡片或更新提示，点关闭即可，课堂中途不要重启 App。</div>
 
-<h3 id="s0-2">0.2 先确认有 Git（只有它要先装）</h3>
-<p>打开终端（macOS 的“终端”，或 Windows 的 PowerShell），运行 <code>git --version</code>。打印出版本号就跳到 0.3。</p>
+<h3 id="s0-2">0.2 一条命令从零装好（推荐）</h3>
+<p>打开终端（macOS 的“终端”；Windows 在开始菜单搜索 PowerShell 打开），粘贴下面这一行并回车。<b>不需要先装 Git，也不需要先克隆课程。</b></p>
+<cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</mac><win>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</win></cmd>
+<p class="why"><b>为什么</b>一个个装工具，最容易出错的是漏装、版本不对、刚装的程序在当前窗口找不到。这条命令把它们批量装齐，并且每一步都检查结果，最后给你一张检查表。</p>
+<p>它依次做三件事，已完成的部分会跳过，可以放心重复运行：</p>
+<ol>
+<li><b>批量安装系统工具</b>：Git、Python 3.12、Node.js、FFmpeg。macOS 用 Homebrew（没有会先安装 Homebrew），Windows 用 winget。</li>
+<li><b>获取课程</b>：克隆到主目录下的 <code>Demo-GH/gh_app_workshop</code>；已经克隆过就更新到最新。</li>
+<li><b>安装其余部分</b>：运行 0.4 介绍的安装脚本，装好 Copilot CLI、<code>.venv</code>、Python 和 npm 依赖、HyperFrames Skills，检查模型登录，打印检查表。</li>
+</ol>
+<div class="check"><b>检查</b>最后打印“全部通过，可以开始 Lab 1。”有“缺少”的项，按 0.4、0.5 处理后再粘贴同一行命令。全部通过后跳到 0.6。</div>
+<p>需要加参数时，例如使用国内镜像并暂不装 Skills：</p>
+<cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</mac><win>& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</win></cmd>
+<p>参数的含义见 0.4 的表。</p>
+<div class="note"><b>会遇到的提示</b>macOS 安装 Homebrew 时会要求输入这台 Mac 的登录密码（输入时屏幕不显示字符，输完回车）。Windows 上 winget 安装 Git、Node.js 时可能弹出几次管理员确认，点“是”。全新电脑第一次运行要下载几 GB，视网速可能需要几十分钟，请在课前完成。</div>
+<div class="note"><b>运行完之后</b>Windows 的 PowerShell 会停在课程根目录。macOS 的终端还在原来的位置，请运行 <code>cd ~/Demo-GH/gh_app_workshop</code> 进入课程根目录。之后的命令都在课程根目录运行。</div>
+<div class="warn"><b>安全</b>只粘贴本手册里这个 <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> 地址的命令。想先看看脚本做什么，可以把地址粘到浏览器里打开阅读。不要把密码、令牌粘贴进提示词、代码或截图；登录只在官方页面完成。</div>
+
+<h3 id="s0-3">0.3 分步做：先装 Git，再克隆课程</h3>
+<p>不方便运行 0.2 的一行命令时（例如公司电脑不允许运行从网上下载的脚本），按下面分步做：先确认有 Git，再克隆课程，然后运行 0.4。</p>
+<p>打开终端（macOS 的“终端”，或 Windows 的 PowerShell），运行 <code>git --version</code>。打印出版本号就直接看下面的“克隆课程”。</p>
 <p class="why"><b>为什么</b>课程的一键安装脚本在课程仓库里，要先用 Git 把仓库克隆下来。其余工具（Python、Node.js、FFmpeg、Copilot CLI、HyperFrames Skills）都交给 0.4 的脚本，不用逐个安装。</p>
 <cmd><mac>git --version</mac><win>git --version
 winget install -e --id Git.Git</win></cmd>
 <div class="note"><b>没有 Git 时</b>macOS 第一次运行 <code>git --version</code> 会弹窗提示安装“命令行开发者工具”，点“安装”即可。Windows 运行上面第二行，装完<b>关掉这个 PowerShell 窗口，新开一个</b>再运行 <code>git --version</code>：新装的程序只有新窗口才能找到。</div>
 <div class="check"><b>检查</b><code>git --version</code> 打印出版本号，例如 <code>git version 2.50.1</code>。</div>
-<div class="warn"><b>安全</b>不要把密码、令牌粘贴进提示词、代码或截图。登录只在官方页面完成。</div>
 
-<h3 id="s0-3">0.3 建工作目录，克隆课程</h3>
+
+<p><b>克隆课程</b></p>
 <p>在<b>你的用户主目录</b>下建一个 <code>Demo-GH</code> 文件夹，把课程克隆进去。macOS 上它是 <code>/Users/&lt;你的用户名&gt;/Demo-GH</code>，Windows 上是 <code>C:\Users\&lt;你的用户名&gt;\Demo-GH</code>。</p>
 <p class="why"><b>为什么</b>固定在主目录下，所有人的路径都一样，讲师排错时一眼能对上；路径里也没有空格和中文，Python 和 Node 工具不会出错。</p>
 <cmd><mac>cd ~
@@ -99,8 +118,8 @@ Get-ChildItem</win></cmd>
 <div class="check"><b>检查</b>最后一条命令列出 <code>Lab1</code>–<code>Lab4</code>、<code>README.md</code>、<code>requirements.txt</code>、<code>scripts</code>、<code>tools</code>、<code>tests</code>。</div>
 <div class="note"><b>说明</b>只需要克隆 <code>gh_app_workshop</code> 这一个仓库。本手册的源码在另一个仓库 <code>copilot-app-manual</code>，那是讲师维护手册用的，学员不需要克隆。已经克隆过的话，在课程根目录运行 <code>git pull</code> 取最新版（一键脚本是 2026-12-01 加入的）。不要在非空文件夹里运行 <code>git clone URL .</code>。</div>
 
-<h3 id="s0-4">0.4 一条命令装好其余所有东西</h3>
-<p>仍在课程根目录，运行：</p>
+<h3 id="s0-4">0.4 安装脚本与检查表</h3>
+<p>用了 0.2 一行命令的，这一步已经自动运行过，直接核对最后的检查表。分步做的，在课程根目录运行：</p>
 <cmd><mac>bash scripts/setup.sh</mac><win>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</win></cmd>
 <p class="why"><b>为什么</b>手动安装最容易出错的地方是：刚装好的程序在当前窗口里找不到、虚拟环境没建成却没发现、Skills 和 npm 依赖漏装。脚本会自动补装缺少的工具、刷新当前窗口的 PATH、确认 <code>.venv</code> 里真的有 Python，最后打印一张检查表，哪一项没通过、怎么办，一目了然。</p>
 <p>脚本按顺序做四件事，可以放心重复运行，已完成的会跳过：</p>
@@ -645,7 +664,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 
 <h3 id="a-instructor">F · 讲师课前清单</h3>
 <ul><li>确认学员账号有 GPT-6 Luna；企业账号已开启 Copilot CLI 策略；准备几个备用账号。</li>
-<li>提前在讲师机跑一遍第 0 章的一键脚本（含 HyperFrames 约 2.5 GB 下载），确认检查表全部通过。课前把 0.4 的命令发给学员，请他们带着全部通过的检查表来上课。</li>
+<li>提前在讲师机跑一遍第 0 章的一键脚本（含 HyperFrames 约 2.5 GB 下载），确认检查表全部通过。课前把 0.2 的一行命令发给学员，请他们带着全部通过的检查表来上课。</li>
 <li>关闭讲师机的自动锁屏和通知（截图和投屏时不被打断）。</li>
 <li>每班结束按附录 A、B 停服务、复位课程文件。</li>
 <li>跟不上的学员：课程仓库已附带各 Lab 的生成结果，可直接从“打开页面 / 验收”那一步继续。</li></ul>
@@ -653,4 +672,4 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <h3 id="a-version">G · 版本与实跑记录</h3>
 <p>实跑时间 2026-11-25 至 11-26（美国太平洋时间），Mac mini（Apple 芯片，macOS）。GitHub Copilot App（当日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 插件 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。课程仓库 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截图中的账号名、会话 ID 和本机路径已打码，macOS 菜单栏已裁掉。</p>
 <p>2026-11-29 更新：新增 0.0（Launchpad 加入课程团队）；补充 Windows 与国内镜像的安装方法（感谢同事实跑反馈）；修复全局 Copilot CLI 升级后 SDK 协议不匹配的问题，并加入 0.5 报错对照表。</p>
-<p>2026-12-01 更新：第 0 章改为“先装 Git、克隆、一条命令装好其余所有东西”。课程仓库新增 <code>scripts/setup.sh</code>、<code>scripts/setup.ps1</code> 和自检 <code>tools/doctor.py</code>，解决 Windows 上 winget 装完 Python 后同一窗口找不到、<code>.venv</code> 没建成却没发现的问题（感谢学员实跑反馈）。Windows 脚本按 PowerShell 5.1 写成，尚未在 Windows 实机截图。</p>
+<p>2026-12-01 更新：第 0 章改为“一条命令从零装好”：粘贴一行即可批量安装 Git、Python、Node.js、FFmpeg、克隆课程并装好其余部分（分步做法保留在 0.3、0.4）。课程仓库新增 <code>scripts/bootstrap.sh</code>、<code>scripts/bootstrap.ps1</code>、<code>scripts/setup.sh</code>、<code>scripts/setup.ps1</code> 和自检 <code>tools/doctor.py</code>，解决 Windows 上 winget 装完 Python 后同一窗口找不到、<code>.venv</code> 没建成却没发现的问题（感谢学员实跑反馈）。Windows 脚本按 PowerShell 5.1 写成，尚未在 Windows 实机截图。</p>
