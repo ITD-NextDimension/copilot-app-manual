@@ -65,54 +65,18 @@
 <li><b>Context window</b>: how much one session can remember (272K here). When it fills up, the App compacts older messages automatically.</li></ul></aside>
 <div class="note"><b>Note</b>This is the GitHub Copilot App, not Microsoft 365 Copilot. The home screen may show a promo card or an update prompt; close it, and don't restart the App mid-class.</div>
 
-<h3 id="s0-2">0.2 Check the local tools and install what's missing</h3>
-<p>Open a terminal (Terminal on macOS, PowerShell on Windows) and run each version check. Each one should print a version.</p>
-<p class="why"><b>Why</b>The agent in the App runs these tools on your computer: Python for the course code, Node.js and FFmpeg to render the Lab 2 video, and the Copilot CLI to give Python programs access to the model.</p>
-<cmd><mac>python3 --version
-git --version
-node --version
-npm --version
-ffmpeg -version
-ffprobe -version
-copilot --version</mac><win>py --version
-git --version
-node --version
-npm --version
-ffmpeg -version
-ffprobe -version
-copilot --version</win></cmd>
-<p>Install anything missing from the table below, then open a new terminal and check again.</p>
-<div class="table wide"><table>
-<thead><tr><th>Tool</th><th>Needs</th><th>Install on macOS</th><th>Install on Windows</th><th>Used by</th></tr></thead>
-<tbody>
-<tr><td>Homebrew</td><td>macOS only</td><td><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></td><td>— (Windows uses the built-in winget)</td><td>Installing the rest</td></tr>
-<tr><td>Python</td><td>3.11 or later</td><td><code>brew install python@3.12</code></td><td><code>winget install -e --id Python.Python.3.12</code></td><td>All labs</td></tr>
-<tr><td>Git</td><td>Any recent</td><td><code>brew install git</code></td><td><code>winget install -e --id Git.Git</code></td><td>Cloning the course</td></tr>
-<tr><td>Node.js + npm</td><td>22 or later</td><td><code>brew install node</code></td><td><code>winget install -e --id OpenJS.NodeJS.LTS</code></td><td>Lab 2, Copilot CLI</td></tr>
-<tr><td>FFmpeg / ffprobe</td><td>Any recent</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
-<tr><td>Copilot CLI</td><td>Signed in</td><td colspan="2"><code>npm install -g @github/copilot</code>, then <code>copilot login</code> and finish sign-in on the official page it opens</td><td>Model calls from the Python SDK</td></tr>
-</tbody></table></div>
-<div class="check"><b>Check</b>All seven commands print a version. In this run: Python 3.15.2, git 2.50.1, Node 26.13.0, npm 11.20.0, FFmpeg 9.0.2, Copilot CLI 1.0.106 (later auto-updated to 1.0.117, which doesn't affect the course scripts; see 0.5).</div>
-<details class="more os-win"><summary>Windows: if winget is slow or missing</summary>
-<p><b>Python</b>: download the official installer (tick "Add python.exe to PATH" during setup), reopen PowerShell and check with <code>py -3.12 --version</code>.</p>
-<ul><li>Most (Intel / AMD) PCs: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
-<li>ARM PCs (Snapdragon, for example): <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
-<li>Other versions: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
-<p><b>FFmpeg</b>: older Windows 10 builds may lack winget; install it with Chocolatey instead (the first line relaxes the execution policy for this window only):</p>
-<cmd os="win">Set-ExecutionPolicy Bypass -Scope Process -Force
-iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
-choco install ffmpeg -y</cmd>
-<p>Reopen PowerShell and check with <code>ffmpeg -version</code>.</p></details>
-<details class="more"><summary>Slow downloads in mainland China: use local mirrors</summary>
-<p>Mirrors only change where files come from; you get the same versions as upstream.</p>
-<ul><li><b>Copilot CLI (npm)</b>: <code>npm install -g @github/copilot --registry=https://registry.npmmirror.com</code></li>
-<li><b>Python packages (pip)</b>: add <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code> to the install command in 0.4</li>
-<li><b>Playwright browser</b>: set the mirror before <code>playwright install</code> in 0.4; see the note there.</li></ul></details>
-<div class="warn"><b>Safety</b>Never paste a password or token into a prompt, code or screenshot. Sign in only on the official page.</div>
+<h3 id="s0-2">0.2 Make sure you have Git (the only thing to install first)</h3>
+<p>Open a terminal (Terminal on macOS, PowerShell on Windows) and run <code>git --version</code>. If it prints a version, go to 0.3.</p>
+<p class="why"><b>Why</b>The one-step setup script lives in the course repository, so you need Git to clone it first. Everything else (Python, Node.js, FFmpeg, the Copilot CLI, the HyperFrames Skills) is handled by the script in 0.4. You don't install them one by one.</p>
+<cmd><mac>git --version</mac><win>git --version
+winget install -e --id Git.Git</win></cmd>
+<div class="note"><b>No Git yet</b>On macOS, the first <code>git --version</code> offers to install the Command Line Developer Tools: click Install. On Windows, run the second line, then <b>close this PowerShell window and open a new one</b> before running <code>git --version</code> again: a newly installed program is only found in a new window.</div>
+<div class="check"><b>Check</b><code>git --version</code> prints a version, for example <code>git version 2.50.1</code>.</div>
+<div class="warn"><b>Safety</b>Never paste passwords or tokens into prompts, code or screenshots. Sign in only on the official pages.</div>
 
 <h3 id="s0-3">0.3 Create the working folder and clone the course</h3>
 <p>Create a <code>Demo-GH</code> folder in <b>your home folder</b> and clone the course into it. On macOS that is <code>/Users/&lt;your user name&gt;/Demo-GH</code>; on Windows, <code>C:\Users\&lt;your user name&gt;\Demo-GH</code>.</p>
-<p class="why"><b>Why</b>With the same path for everyone, the instructor can match it at a glance when troubleshooting, and a path without spaces or non-ASCII characters keeps the Python and Node tools happy.</p>
+<p class="why"><b>Why</b>With everyone in the same place, the instructor can match paths at a glance when helping, and a path without spaces or non-English characters keeps Python and Node tools happy.</p>
 <cmd><mac>cd ~
 mkdir -p Demo-GH
 cd Demo-GH
@@ -126,47 +90,112 @@ Get-Location
 git clone https://github.com/ITD-NextDimension/gh_app_workshop gh_app_workshop
 Set-Location gh_app_workshop
 Get-ChildItem</win></cmd>
-<div class="table"><table><thead><tr><th>After cloning</th><th>What it is</th></tr></thead><tbody>
-<tr><td><code>Demo-GH/gh_app_workshop/</code></td><td>The course root. Every later command runs here unless it says <code>cd</code>.</td></tr>
-<tr><td><code>Lab1/</code> … <code>Lab4/</code></td><td>Each lab's README and its <code>Code/</code></td></tr>
-<tr><td><code>tools/</code>, <code>tests/</code></td><td>Shared Python tools (model calls, local web server) and rule tests</td></tr>
-<tr><td><code>requirements.txt</code></td><td>Python dependencies</td></tr>
+<div class="table"><table><thead><tr><th>Folder after cloning</th><th>What it is</th></tr></thead><tbody>
+<tr><td><code>Demo-GH/gh_app_workshop/</code></td><td>The course root. Every later command runs here unless it starts with <code>cd</code>.</td></tr>
+<tr><td><code>Lab1/</code> … <code>Lab4/</code></td><td>Each lab's README and <code>Code/</code></td></tr>
+<tr><td><code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code></td><td>The one-step setup scripts (used in 0.4)</td></tr>
+<tr><td><code>tools/</code>, <code>tests/</code></td><td>Shared Python tools (model calls, local web server, the <code>doctor.py</code> check) and the business-rule tests</td></tr>
 </tbody></table></div>
-<div class="check"><b>Check</b>The last command lists <code>Lab1</code>–<code>Lab4</code>, <code>README.md</code>, <code>requirements.txt</code>, <code>tools</code> and <code>tests</code>.</div>
-<div class="note"><b>Note</b>You only need the <code>gh_app_workshop</code> repository. This manual's source lives in a separate repository, <code>copilot-app-manual</code>, which instructors use to maintain the manual; learners don't clone it. If you cloned the course before, run <code>git status --short --branch</code> to check for local changes first, and never run <code>git clone URL .</code> in a non-empty folder.</div>
+<div class="check"><b>Check</b>The last command lists <code>Lab1</code>–<code>Lab4</code>, <code>README.md</code>, <code>requirements.txt</code>, <code>scripts</code>, <code>tools</code> and <code>tests</code>.</div>
+<div class="note"><b>Note</b>You only clone <code>gh_app_workshop</code>. This manual's source is in a separate repository, <code>copilot-app-manual</code>, which instructors use to maintain it; learners don't need it. If you cloned the course earlier, run <code>git pull</code> in the course root to get the latest version (the setup scripts were added on 2026-12-01). Don't run <code>git clone URL .</code> in a folder that isn't empty.</div>
 
-<h3 id="s0-4">0.4 Create the Python virtual environment and install dependencies</h3>
+<h3 id="s0-4">0.4 One command installs everything else</h3>
 <p>Still in the course root, run:</p>
-<p class="why"><b>Why</b>The virtual environment (<code>.venv</code>) keeps the course's packages apart from the system Python. Homebrew's Python on macOS refuses system-wide installs (PEP 668); don't bypass that with <code>--break-system-packages</code>.</p>
+<cmd><mac>bash scripts/setup.sh</mac><win>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</win></cmd>
+<p class="why"><b>Why</b>Manual setup usually breaks in the same places: a program you just installed isn't found in the current window, the virtual environment wasn't created and nobody noticed, or the Skills and npm packages were forgotten. The script installs missing tools, reloads PATH in the current window, confirms <code>.venv</code> really has a Python, and ends with a checklist that says what failed and how to fix it.</p>
+<p>The script does four things in order. It is safe to run again; finished steps are skipped.</p>
+<ol>
+<li><b>System tools</b>: checks Python 3.11+, Git, Node.js 22+ and FFmpeg, and installs missing ones with Homebrew (macOS) or winget (Windows).</li>
+<li><b>Copilot CLI</b>: installs it with npm if it is missing.</li>
+<li><b>Python virtual environment</b>: creates <code>.venv</code> and confirms its Python exists; a half-created <code>.venv</code> is deleted and rebuilt.</li>
+<li><b>Everything else, then checks</b>: runs <code>tools/doctor.py --fix</code> with the <code>.venv</code> Python, which installs the Python packages, Playwright Chromium, the Lab 2 npm packages and the HyperFrames Skills, then calls the model once to confirm you are signed in.</li>
+</ol>
+<p>The checklist at the end should look like this (your version numbers will differ):</p>
+<out label="Sample output">[OK  ] 通过  Python (.venv)              3.12.16 · .venv
+[OK  ] 通过  Git                         git version 2.50.1 (Apple Git-155)
+[OK  ] 通过  Node.js 22+                 v26.13.0
+[OK  ] 通过  npm                         11.20.0
+[OK  ] 通过  FFmpeg                      ffmpeg version 9.0.2
+[OK  ] 通过  ffprobe                     ffprobe version 9.0.2
+[OK  ] 通过  Copilot CLI                 GitHub Copilot CLI 1.0.117-5
+[OK  ] 通过  Python 依赖 / packages      6 个包与 requirements.txt 一致 / match requirements.txt
+[OK  ] 通过  Playwright Chromium         已安装 / installed
+[OK  ] 通过  Lab 2 npm 依赖 / packages   Lab2/Code/node_modules 已就绪 / ready
+[OK  ] 通过  HyperFrames Skills          hyperframes v0.9.104
+[OK  ] 通过  Copilot 登录 + gpt-6-luna   SDK 已登录，能调用 gpt-6-luna / SDK signed in, gpt-6-luna available
+全部通过，可以开始 Lab 1。 / All checks passed. You are ready for Lab 1.</out>
+<div class="check"><b>Check</b>All 12 lines say OK. For any FAIL, do what its "fix" line says and run the same command again.</div>
+<div class="table wide"><table><thead><tr><th>Situation</th><th>macOS, add</th><th>Windows, add</th></tr></thead><tbody>
+<tr><td>In mainland China, downloads are slow: pip, npm and Playwright use mirrors; the versions installed are the same</td><td><code>--china</code></td><td><code>-China</code></td></tr>
+<tr><td>Not doing Lab 2 yet, or limited bandwidth: skips the 2.5 GB HyperFrames download; run the command again without it before Lab 2</td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
+<tr><td>Only check, install nothing</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
+</tbody></table></div>
+<p>For example: macOS <code>bash scripts/setup.sh --china</code>; Windows <code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -China</code>.</p>
+<div class="note"><b>Time</b>About a minute when the tools are already there. The first HyperFrames Skills download (about 2.5 GB) takes several minutes or more; do it before class.</div>
+<div class="note os-win"><b>Windows</b>winget may ask for administrator approval when it installs Git or Node.js: click Yes. <code>-ExecutionPolicy Bypass</code> applies to this one run only and changes no computer or organization setting. Red text during the run isn't necessarily a failure; the final checklist is what counts.</div>
+<details class="more"><summary>How to run the course's Python scripts later</summary>
+<p>Wherever this manual says <code>python …</code>, it means the Python in <code>.venv</code>. Either:</p>
+<ul><li><b>Activate first</b> (once per new terminal): macOS <code>source .venv/bin/activate</code>; Windows <code>.\.venv\Scripts\Activate.ps1</code>. When the prompt starts with <code>(.venv)</code>, just type <code>python</code>.</li>
+<li><b>Don't activate</b>: replace <code>python</code> with the full path, <code>.venv/bin/python</code> on macOS or <code>.\.venv\Scripts\python.exe</code> on Windows. If Windows' execution policy blocks activation, use this way; don't change the organization's policy.</li></ul>
+<p>To re-check the setup at any time (checks only, installs nothing):</p>
+<cmd><mac>.venv/bin/python tools/doctor.py</mac><win>.\.venv\Scripts\python.exe tools\doctor.py</win></cmd></details>
+<details class="more"><summary>Which tools the script installs (reference)</summary>
+<div class="table wide"><table>
+<thead><tr><th>Tool</th><th>Needs</th><th>macOS</th><th>Windows</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td>Python</td><td>3.11 or newer</td><td><code>brew install python@3.12</code></td><td><code>winget install -e --id Python.Python.3.12</code></td><td>All labs</td></tr>
+<tr><td>Git</td><td>Any recent</td><td><code>brew install git</code></td><td><code>winget install -e --id Git.Git</code></td><td>Cloning the course</td></tr>
+<tr><td>Node.js + npm</td><td>22 or newer</td><td><code>brew install node</code></td><td><code>winget install -e --id OpenJS.NodeJS.LTS</code></td><td>Lab 2, Copilot CLI</td></tr>
+<tr><td>FFmpeg / ffprobe</td><td>Any recent</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
+<tr><td>Copilot CLI</td><td>Signed in</td><td colspan="2"><code>npm install -g @github/copilot</code>; sign in with <code>copilot login</code></td><td>Python SDK model calls</td></tr>
+<tr><td>HyperFrames Skills</td><td>Plugin</td><td colspan="2"><code>copilot plugin marketplace add heygen-com/hyperframes</code> and <code>copilot plugin install hyperframes@hyperframes</code></td><td>Lab 2</td></tr>
+</tbody></table></div>
+<p>If macOS has no Homebrew, the script stops and shows the install command, <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code>. Install it, open a new terminal and run the script again.</p></details>
+<details class="more os-win"><summary>Windows: when winget isn't available</summary>
+<p>Without winget the script stops and lists what is missing. Install them as below, then <b>open a new PowerShell</b> and run the script again.</p>
+<p><b>Python</b>: download the official installer and tick "Add python.exe to PATH".</p>
+<ul><li>Standard (Intel / AMD) PCs: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
+<li>ARM PCs (for example Snapdragon): <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
+<li>Other versions: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
+<p><b>Git</b>: <a href="https://git-scm.com/download/win">git-scm.com/download/win</a>. <b>Node.js</b>: the LTS installer from <a href="https://nodejs.org/">nodejs.org</a>.</p>
+<p><b>FFmpeg</b>: older Windows 10 machines can use Chocolatey instead (the first line relaxes the execution policy for this window only):</p>
+<cmd os="win">Set-ExecutionPolicy Bypass -Scope Process -Force
+iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+choco install ffmpeg -y</cmd></details>
+<details class="more"><summary>If the script can't run: manual setup</summary>
+<p>For example, when organization policy blocks even <code>-ExecutionPolicy Bypass</code>. Install the system tools from the table above, then run these in the course root one at a time. Note the second line: <b>confirm <code>.venv</code> has a Python before going on</b>.</p>
 <cmd><mac>python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m playwright install chromium</mac><win>py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m playwright install chromium</win></cmd>
-<div class="check"><b>Check</b>No errors from any of the four commands; after activation the prompt starts with <code>(.venv)</code>.</div>
-<div class="note os-win"><b>Windows</b>If execution policy blocks <code>Activate.ps1</code>, don't change the organisation's policy. Use <code>.\.venv\Scripts\python.exe</code> wherever a later command says <code>python</code>.</div>
-<details class="more"><summary>Slow downloads in mainland China: pip and Playwright mirrors</summary>
-<cmd><mac>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-export PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
-python -m playwright install chromium</mac><win>python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"
-python -m playwright install chromium</win></cmd>
-<p>The mirror setting applies to the current terminal window only.</p></details>
-<div class="note"><b>Note</b>Activate again in every new terminal: <code>source .venv/bin/activate</code> on macOS, <code>.\.venv\Scripts\Activate.ps1</code> on Windows.</div>
+ls .venv/bin/python
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m playwright install chromium
+npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund
+copilot plugin marketplace add heygen-com/hyperframes
+copilot plugin install hyperframes@hyperframes
+.venv/bin/python tools/probe.py
+.venv/bin/python tools/doctor.py</mac><win>py -3.12 -m venv .venv
+Test-Path .\.venv\Scripts\python.exe
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m playwright install chromium
+npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund
+copilot plugin marketplace add heygen-com/hyperframes
+copilot plugin install hyperframes@hyperframes
+.\.venv\Scripts\python.exe tools\probe.py
+.\.venv\Scripts\python.exe tools\doctor.py</win></cmd>
+<p>The second line must print the path (macOS) or <code>True</code> (Windows). If not, the first line didn't create <code>.venv</code>; see the error table in 0.5. In mainland China, add <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code> to pip, <code>--registry https://registry.npmmirror.com</code> to npm, and set <code>PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright</code> before installing the browser (Windows: <code>$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"</code>).</p></details>
 
-<h3 id="s0-5">0.5 Run the capability probe</h3>
-<cmd><mac>python tools/probe.py
-grep gpt-6-luna verification/capabilities.json</mac><win>python tools\probe.py
-Select-String gpt-6-luna verification\capabilities.json</win></cmd>
-<p class="why"><b>Why</b>This proves a Python program can reach the model through the Copilot SDK. The App working doesn't prove the SDK works, and the lab scripts go through the SDK.</p>
-<div class="check"><b>Check</b><code>gpt-6-luna</code> is in the model list and the second command finds it; there is no sign-in error.</div>
+<h3 id="s0-5">0.5 Sign in to Copilot and read the errors</h3>
+<p>The last checklist line is "Copilot 登录 + gpt-6-luna" (sign-in and model). When it fails, it is almost always because the Copilot CLI isn't signed in yet:</p>
+<cmd>copilot login</cmd>
+<p>Sign in on the official page with the account you registered in 0.0, then <b>run the 0.4 command again</b> (finished steps are skipped, so it's quick).</p>
+<p class="why"><b>Why</b>This line proves a Python program can reach the model through the Copilot SDK. The App working doesn't mean the SDK works, and Labs 1–4 run their scripts through the SDK.</p>
+<div class="check"><b>Check</b>After the re-run, all 12 checklist lines say OK.</div>
 <div class="table wide"><table><thead><tr><th>Error you see</th><th>Cause</th><th>What to do</th></tr></thead><tbody>
-<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>Course code from before 2026-11-29 called the global <code>copilot</code> on your computer; after it auto-updated to 1.0.117 its protocol no longer matched the Python SDK</td><td>Run <code>git pull</code> in the course root to get the fix (the SDK now uses its own matching runtime, so the global CLI version doesn't matter), then run <code>python tools/probe.py</code> again. No need to downgrade the CLI</td></tr>
-<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot isn't signed in yet, or the account doesn't have the course licence yet</td><td>Run <code>copilot login</code> with the account from 0.0; if it still fails, go back to 0.0 and click Recheck status</td></tr>
-<tr><td><code>verification/capabilities.json: No such file or directory</code></td><td>The previous <code>probe.py</code> failed and didn't create the file, or you're not in the course root</td><td>Fix the <code>probe.py</code> error first; check with <code>pwd</code> (Windows: <code>Get-Location</code>) that you're in <code>Demo-GH/gh_app_workshop</code></td></tr>
-<tr><td><code>cd: no such file or directory: 。。</code></td><td>The input method was in Chinese mode and typed full-width dots</td><td>Switch the input method to English before typing commands; going up one folder is <code>cd ..</code> (two plain dots)</td></tr>
+<tr><td><code>.\.venv\Scripts\Activate.ps1 : The term '.\.venv\Scripts\Activate.ps1' is not recognized…</code> (or the same for <code>.\.venv\Scripts\python.exe</code>)</td><td><code>.venv</code> was never created. Most often Python was just installed with winget, <code>py</code> wasn't found in that same window, and <code>py -3.12 -m venv .venv</code> failed unnoticed</td><td>Run the one-step script from 0.4: it reloads PATH, finds Python, deletes a half-created <code>.venv</code> and rebuilds it. To check by hand, <code>Test-Path .\.venv\Scripts\python.exe</code> should print <code>True</code></td></tr>
+<tr><td><code>py : The term 'py' is not recognized…</code>, or <code>Python was not found; run without arguments to install from the Microsoft Store</code></td><td>Python was just installed and this window doesn't know yet, or Windows' Microsoft Store placeholder ran instead of Python</td><td>Close PowerShell and open a new one, or just run the one-step script: it skips the Store placeholder and looks in Python's install folder</td></tr>
+<tr><td><code>File …\setup.ps1 cannot be loaded because running scripts is disabled on this system</code></td><td>The script was started as <code>.\scripts\setup.ps1</code> and the execution policy stopped it</td><td>Use the full form from 0.4: <code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code>. If organization policy still blocks it, use the manual setup in 0.4</td></tr>
+<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot isn't signed in, or the account isn't licensed for the course yet</td><td>Run <code>copilot login</code> with the account from 0.0, then the 0.4 command again; if it still fails, go back to 0.0 and click Recheck status</td></tr>
+<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>The course code is older than 2026-11-29 and calls the auto-updated global <code>copilot</code></td><td>Run <code>git pull</code> in the course root, then the 0.4 command again. No need to downgrade the CLI</td></tr>
+<tr><td><code>cd: no such file or directory: 。。</code></td><td>The input method was in Chinese mode and typed full-width full stops</td><td>Switch the input method to English before typing commands; going up a folder is <code>cd ..</code> (two ASCII dots)</td></tr>
 </tbody></table></div>
 <aside class="feature"><span class="tag">CLI feature</span><h4>Copilot CLI and the Python SDK <span class="it">how they connect</span></h4>
 <ul><li>The Python <code>github-copilot-sdk</code> doesn't talk to the cloud itself: it starts a Copilot runtime in the background and talks to it over standard input/output (stdio). The course code uses the runtime that ships with and matches the SDK (downloaded on first run), so an automatic update of the global <code>copilot</code> can't cause a protocol mismatch. It signs in with the account from <code>copilot login</code>.</li>
@@ -224,7 +253,7 @@ Select-String gpt-6-luna verification\capabilities.json</win></cmd>
 <h3 id="s0-9">0.9 Checklist</h3>
 <div class="done-list"><span class="eyebrow">Chapter 0 is done when</span><ul>
 <li>GPT-6 Luna is in the App's model list</li>
-<li>All seven version commands print a version</li>
+<li>All 12 lines of the 0.4 checklist say OK (including Copilot sign-in and gpt-6-luna)</li>
 <li><code>Demo-GH/gh_app_workshop</code> is cloned and contains Lab1–Lab4</li>
 <li><code>.venv</code> exists, dependencies are installed, and <code>probe.py</code> lists gpt-6-luna</li>
 <li><code>gh_app_workshop</code> is under Sessions in the App, set to This computer · Current checkout · Approve all</li>
@@ -325,7 +354,7 @@ Select-String gpt-6-luna verification\capabilities.json</win></cmd>
 <shot n="1.10a-browser-menu-no-viewport">The App browser's … menu: no device or viewport option.</shot>
 
 <h3 id="s1-11">1.11 Run the rule tests in the terminal</h3>
-<p>Open a new terminal in the course root, activate <code>.venv</code> (see 0.4) and run:</p>
+<p>Open a new terminal in the course root, activate <code>.venv</code> (or use the full <code>.venv</code> Python path; see "How to run the course's Python scripts later" in 0.4) and run:</p>
 <cmd>python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</cmd>
 <p class="why"><b>Why</b>A few clicks cover a few moves; the tests cover every rule, including the horse's leg, the elephant's eye, cannon screens, facing generals and stalemate.</p>
 <div class="check"><b>Check</b>In this run: <b>19 passed</b>.</div>
@@ -353,16 +382,17 @@ Select-String gpt-6-luna verification\capabilities.json</win></cmd>
 <p><b>Code architecture:</b> the official product page and tech specs become source records with hashes (<code>source.json</code>, <code>facts.json</code>). The storyboard and script live in <code>story-*.json</code> and <code>narration-*.txt</code>. <code>video.py prepare</code> fetches images and fonts, <code>voice</code> makes the MP3 and SRT, and <code>film/</code> holds the six scenes (compositions) written in HTML. The HyperFrames CLI runs <code>check</code> and <code>render</code>, and <code>video.py probe</code> checks the final file with ffprobe.</p>
 
 <h3 id="s2-0">2.0 Teach Copilot to make video: install the HyperFrames Skills</h3>
-<p>In a terminal (course root, <code>.venv</code> active) run:</p>
+<p>The one-step script in 0.4 already installed the HyperFrames Skills and the Lab 2 npm packages (the "HyperFrames Skills" and "Lab 2 npm" checklist lines). Confirm it in a terminal:</p>
+<cmd>copilot plugin list</cmd>
+<p>If you used the skip option then (<code>--skip-skills</code> / <code>-SkipSkills</code>), run the 0.4 command again in the course root without it. For reference or a manual install, these are the commands the script runs:</p>
 <cmd>copilot plugin marketplace add heygen-com/hyperframes
 copilot plugin install hyperframes@hyperframes
-copilot plugin list
 npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <p class="why"><b>Why</b>A prompt only describes what you want. A Skill is a reusable how-to that teaches Copilot HyperFrames' own rules: how timelines are registered, what the <code>data-*</code> attributes mean, which commands render and check. Without it the agent guesses from general web experience, and the scenes often can't be rendered frame by frame.</p>
 <p>Then open <b>Customize → Installed</b> in the App and confirm the <code>hyperframes</code> plugin and its Skills are there. <b>No App restart needed.</b></p>
 <shot n="2.0-customize-hyperframes">Installed: hyperframes 0.9.96 under Plugins, and a new "hyperframes · Plugin · 9 skills" group under Skills.</shot>
 <shot n="2.0-hyperframes-skills">Expanded, these are the 9 Skills.</shot>
-<div class="check"><b>Check</b><code>copilot plugin list</code> shows <code>hyperframes@hyperframes</code>, and the App's Customize shows it. <code>npm ci</code> ends with "added … packages".</div>
+<div class="check"><b>Check</b><code>copilot plugin list</code> shows <code>hyperframes@hyperframes</code> under Installed plugins, and the App's Customize shows it.</div>
 <div class="note"><b>Time</b>The first <code>marketplace add</code> downloads the whole HyperFrames repository (about 2.5 GB) and took about 4 minutes in this run. Do it before class or in a break.</div>
 <aside class="feature"><span class="tag">Skills explained</span><h4>Which Skills this lab uses <span class="it">and why</span></h4>
 <div class="table"><table><thead><tr><th>Skill</th><th>What it covers</th><th>This lab</th></tr></thead><tbody>
@@ -616,7 +646,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 
 <h3 id="a-instructor">F · Instructor checklist before class</h3>
 <ul><li>Confirm learners' accounts have GPT-6 Luna and enterprise accounts have the Copilot CLI policy enabled; keep a few spare accounts.</li>
-<li>Run Chapter 0 and the Lab 2 plugin install on the instructor machine in advance (about a 2.5 GB download).</li>
+<li>Run the Chapter 0 setup script on the instructor machine in advance (including the 2.5 GB HyperFrames download) and confirm the checklist passes. Send learners the 0.4 command before class and ask them to arrive with a passing checklist.</li>
 <li>Turn off auto-lock and notifications on the instructor machine, so screenshots and screen sharing aren't interrupted.</li>
 <li>After each class, stop the servers and reset the course files (Appendices A and B).</li>
 <li>Learners who fall behind: the course repository already contains each lab's generated results, so they can continue from the "open the page / check" step.</li></ul>
@@ -624,3 +654,4 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <h3 id="a-version">G · Versions and run record</h3>
 <p>Run on 2026-11-25 to 11-26 (US Pacific time) on a Mac mini (Apple silicon, macOS). GitHub Copilot App (latest that day), Copilot CLI 1.0.106, github-copilot-sdk (Python) 1.0.22, GPT-6 Luna · Medium · 272K, hyperframes plugin 0.9.96. Python 3.15.2, Node 26.13.0, FFmpeg 9.0.2, Playwright 1.64.0. Course repository: <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>. Account names, session IDs and local paths in screenshots are blurred, and the macOS menu bar is cropped.</p>
 <p>Updated 2026-11-29: new step 0.0 (joining the course team with Launchpad); Windows and mainland-China install alternatives (thanks to a colleague's test run); a fix for the SDK protocol mismatch after the global Copilot CLI updates, with an error table in 0.5.</p>
+<p>Updated 2026-12-01: Chapter 0 is now "install Git, clone, then one command installs everything else". The course repository gained <code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code> and the <code>tools/doctor.py</code> check, fixing the Windows case where Python installed by winget isn't found in the same window and a missing <code>.venv</code> goes unnoticed (thanks to learner feedback). The Windows script targets PowerShell 5.1 and has no Windows screenshots yet.</p>

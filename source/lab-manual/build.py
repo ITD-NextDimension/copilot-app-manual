@@ -12,6 +12,7 @@ Markup available in the bodies:
   <cmd>…</cmd>                                  command for both systems
   <cmd><mac>…</mac><win>…</win></cmd>           macOS / Windows variants, switched by the page's OS toggle
   <cmd os="win">…</cmd>                          one system only (os="mac" or os="win")
+  <out label="输出示例">…</out>                   sample terminal output (no copy button)
   <diagram k="lab1-logic"></diagram>            architecture diagram drawn from DIAGRAMS below
 
 Run:  cd source && npm i --no-save opencc-js@1.0.5 && python3 lab-manual/build.py
@@ -207,6 +208,9 @@ def render(body, lang):
     body = re.sub(r'<shot n="([^"]+)">(.*?)</shot>', shot, body, flags=re.S)
     body = re.sub(r'<prompt k="([^"]+)"></prompt>', prompt, body)
     body = re.sub(r'<cmd(?: os="(mac|win)")?>(.*?)</cmd>', cmd, body, flags=re.S)
+    body = re.sub(r'<out label="([^"]+)">(.*?)</out>',
+                  lambda m: f'<div class="code output"><div class="head"><span>{m.group(1)}</span></div><pre>{esc(m.group(2))}</pre></div>',
+                  body, flags=re.S)
     body = re.sub(r'<diagram k="([^"]+)"></diagram>', lambda m: diagram(m.group(1), dl), body)
     return body
 
