@@ -79,6 +79,13 @@
 <p>需要加参数时，例如使用国内镜像并暂不装 Skills：</p>
 <cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</mac><win>& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</win></cmd>
 <p>参数的含义见 0.4 的表。</p>
+<details class="more os-win" id="s0-2-fallback"><summary>Windows：粘贴后报“赋值表达式无效”时的备用写法</summary>
+<p>报错类似 <code>[string]$Dir = (Join-Path $HOME "Demo-GH"),</code> 下面标红、提示“赋值表达式无效”或 <code>InvalidLeftHandSide</code>，说明拿到的是 2026-12-02 之前的旧脚本：它开头带一个隐藏的 BOM 字符，PowerShell 因此读不懂参数。新脚本已经修复；GitHub 缓存最多几分钟，先等一会儿重试原命令。仍然报错时，用下面的写法，它先去掉开头的 BOM 再运行：</p>
+<cmd os="win">$s = (irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1).TrimStart([char]0xFEFF)
+iex $s</cmd>
+<p>需要加参数时，在同一个窗口接着运行（不要再运行上面的 <code>iex $s</code>）：</p>
+<cmd os="win">& ([scriptblock]::Create($s)) -China -SkipSkills</cmd>
+</details>
 <div class="note"><b>会遇到的提示</b>macOS 安装 Homebrew 时会要求输入这台 Mac 的登录密码（输入时屏幕不显示字符，输完回车）。Windows 上 winget 安装 Git、Node.js 时可能弹出几次管理员确认，点“是”。全新电脑第一次运行要下载几 GB，视网速可能需要几十分钟，请在课前完成。</div>
 <div class="note"><b>运行完之后</b>Windows 的 PowerShell 会停在课程根目录。macOS 的终端还在原来的位置，请运行 <code>cd ~/Demo-GH/gh_app_workshop</code> 进入课程根目录。之后的命令都在课程根目录运行。</div>
 <div class="warn"><b>安全</b>只粘贴本手册里这个 <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> 地址的命令。想先看看脚本做什么，可以把地址粘到浏览器里打开阅读。不要把密码、令牌粘贴进提示词、代码或截图；登录只在官方页面完成。</div>
@@ -209,6 +216,7 @@ copilot plugin install hyperframes@hyperframes
 <p class="why"><b>为什么</b>这一项证明 Python 程序能通过 Copilot SDK 调到模型。App 能用不代表 SDK 能用，Lab 1–4 的脚本走的是 SDK。</p>
 <div class="check"><b>检查</b>重新运行后，检查表 12 项全部通过。</div>
 <div class="table wide"><table><thead><tr><th>看到的报错</th><th>原因</th><th>怎么办</th></tr></thead><tbody>
+<tr><td><code>赋值表达式无效</code> / <code>InvalidLeftHandSide</code>，标红的是 <code>[string]$Dir = (Join-Path $HOME "Demo-GH"),</code></td><td>下载到了 2026-12-02 之前的旧版 <code>bootstrap.ps1</code>，开头的 BOM 让 PowerShell 读不懂参数</td><td>等几分钟重试 0.2 的原命令；仍报错就用 0.2 的“<a href="#s0-2-fallback">备用写法</a>”（<code>TrimStart([char]0xFEFF)</code>）</td></tr>
 <tr><td><code>.\.venv\Scripts\Activate.ps1 : 无法将“.\.venv\Scripts\Activate.ps1”项识别为 cmdlet…</code>，或 <code>.\.venv\Scripts\python.exe</code> 同样报错</td><td><code>.venv</code> 根本没有建成。最常见：刚用 winget 装了 Python，在同一个窗口里 <code>py</code> 还找不到，<code>py -3.12 -m venv .venv</code> 失败了但没注意到</td><td>运行 0.4 的一键脚本：它会刷新 PATH、找到 Python、删除建了一半的 <code>.venv</code> 并重建。手动排查时先运行 <code>Test-Path .\.venv\Scripts\python.exe</code>，结果应为 <code>True</code></td></tr>
 <tr><td><code>py : 无法将“py”项识别为 cmdlet…</code>，或 <code>Python was not found; run without arguments to install from the Microsoft Store</code></td><td>Python 刚装好、当前窗口还不知道；或者打开的是 Windows 自带的“应用商店 Python”占位程序</td><td>关掉 PowerShell 新开一个；或直接运行一键脚本，它会跳过应用商店占位程序，到 Python 的安装目录里找</td></tr>
 <tr><td><code>无法加载文件 …\setup.ps1，因为在此系统上禁止运行脚本</code></td><td>直接写了 <code>.\scripts\setup.ps1</code>，被执行策略拦下</td><td>用 0.4 的完整写法：<code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code>。组织策略仍然禁止时，用 0.4 的“手动安装”</td></tr>
