@@ -26,6 +26,7 @@
 <li><b>Each step</b> goes: what to do → <b>why</b> (one or two sentences) → command or prompt → screenshot → <b>check</b> (what "done" looks like).</li>
 <li><b>Screenshots</b> show a close-up first; open "Show the full window" to see where it sits in the App. Account names and session IDs are blurred.</li>
 <li><b>Commands</b> follow the macOS / Windows switch at the top right. Screenshots were taken on macOS; Windows commands are written for PowerShell but were not run on a Windows machine for this edition.</li>
+<li><b>Highlights</b>: <mark>highlighted text</mark> marks what is easiest to get wrong and must be done as written; purple "Key point" boxes hold what matters most in each chapter.</li>
 <li><b>Feature cards</b> (App feature, CLI feature) explain the GitHub Copilot App or Copilot CLI capability a step uses. Read them the first time; skip them later.</li>
 <li><b>Prompts</b> stay in Chinese, exactly as learners paste them into the App. In the prompt box, <kbd>Shift</kbd>+<kbd>Return</kbd> adds a new line and <kbd>Return</kbd> sends.</li>
 </ul>
@@ -33,7 +34,14 @@
 
 <h2 id="ch0">Chapter 0 · Set up and get to know the App</h2>
 <hr class="rule">
-<p>This chapter combines setup with an App tour: each time you install something, you also see which App control it relates to. It takes about 25 minutes; please do it before class. After that, the four labs need only the App and one terminal window.</p>
+<p>This chapter combines setup with an App tour: each time you install something, you also see which App control it relates to. It takes about 25 minutes; <mark>please do it before class</mark>. After that, the four labs need only the App and one terminal window.</p>
+<div class="table roadmap"><table><thead><tr><th>Step</th><th>What</th><th>Where</th></tr></thead><tbody>
+<tr><td>0.0–0.1</td><td>Join the course team, install the App</td><td>Browser, App (by hand)</td></tr>
+<tr><td><b>0.2</b></td><td><b>Set up your computer: Way A (one command) or Way B (step by step), pick one</b></td><td>Terminal</td></tr>
+<tr><td>0.3–0.4</td><td>Read the checklist, sign in to the Copilot CLI; look up errors</td><td>Terminal</td></tr>
+<tr><td>0.5–0.7</td><td>Add the course folder in the App, set mode and where to work</td><td>App (<mark>no script can do this; everyone does it</mark>)</td></tr>
+<tr><td>0.8</td><td>Final check</td><td></td></tr>
+</tbody></table></div>
 
 <h3 id="s0-0">0.0 Add your GitHub account to the course team with Launchpad</h3>
 <p>The course's Copilot licence and GPT-6 Luna come from ITD's GitHub enterprise. First register your GitHub username in Launchpad, which adds you to the course team.</p>
@@ -65,131 +73,78 @@
 <li><b>Context window</b>: how much one session can remember (272K here). When it fills up, the App compacts older messages automatically.</li></ul></aside>
 <div class="note"><b>Note</b>This is the GitHub Copilot App, not Microsoft 365 Copilot. The home screen may show a promo card or an update prompt; close it, and don't restart the App mid-class.</div>
 
-<h3 id="s0-2">0.2 One command installs everything from zero (recommended)</h3>
-<p>Open a terminal (Terminal on macOS; on Windows, search the Start menu for PowerShell), paste this line and press Return. <b>You don't need Git or a clone first.</b></p>
+<h3 id="s0-2">0.2 Set up your computer: pick one of two ways</h3>
+<p>This step does three things: <b>① install the system tools</b> (Git, Python, Node.js, FFmpeg) → <b>② clone the course</b> into <code>Demo-GH/gh_app_workshop</code> → <b>③ run the setup script</b> (Copilot CLI, <code>.venv</code>, packages, Skills, then a checklist).</p>
+<div class="route">
+<div class="opt rec"><span class="badge">Way A · recommended</span><b>One command</b><p>Does ①②③ for you. Works on most computers.</p></div>
+<div class="opt"><span class="badge">Way B</span><b>Step by step</b><p>You run ①②③ yourself. Use it when a work computer <mark>won't run scripts downloaded from the web</mark>, or when Way A stopped and you want to see each step.</p></div>
+</div>
+<div class="key"><b>Key point</b>Both ways end in exactly the same state, so <mark>do only one</mark>. Both are safe to run again; finished parts are skipped. Then everyone continues at 0.3.</div>
+
+<h4 class="opt-h"><span class="badge">Way A</span>One command installs everything</h4>
+<p>Open a terminal (Terminal on macOS; on Windows, search the Start menu for <b>PowerShell</b>), paste this line and press Return. <b>You don't need Git or a clone first.</b></p>
 <cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</mac><win>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</win></cmd>
-<p class="why"><b>Why</b>Installing tools one by one usually fails in the same ways: something is forgotten, a version is wrong, or a program you just installed isn't found in the current window. This command installs them in one batch, checks every step, and ends with a checklist.</p>
-<p>It does three things in order. Finished parts are skipped, so it is safe to run again:</p>
-<ol>
-<li><b>Install the system tools in one batch</b>: Git, Python 3.12, Node.js and FFmpeg. macOS uses Homebrew (installing Homebrew first if needed); Windows uses winget.</li>
-<li><b>Get the course</b>: clones it into <code>Demo-GH/gh_app_workshop</code> in your home folder, or updates an existing clone.</li>
-<li><b>Install the rest</b>: runs the setup script described in 0.4, which installs the Copilot CLI, <code>.venv</code>, the Python and npm packages and the HyperFrames Skills, checks the model sign-in and prints the checklist.</li>
-</ol>
-<div class="check"><b>Check</b>It ends with "All checks passed. You are ready for Lab 1." For any FAIL line, follow 0.4 and 0.5, then paste the same line again. When everything passes, go to 0.6.</div>
-<p>With options, for example China mirrors and no Skills yet:</p>
+<p>To use mainland-China mirrors, or to skip the 2.5 GB Lab 2 Skills download for now, use the form with options (see "Options" below):</p>
 <cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</mac><win>& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</win></cmd>
-<p>The options are explained in the table in 0.4.</p>
+<div class="note"><b>Prompts you will see</b>On macOS, installing Homebrew asks for your Mac <b>login password</b> (nothing shows while you type). On Windows, winget may ask for administrator approval a few times: click <b>Yes</b>. If the Copilot CLI isn't signed in yet, the script pauses and asks you to <b>sign in in the browser</b> with the account from 0.0. The first run downloads several GB, so <mark>do it before class</mark>.</div>
+<div class="note"><b>Afterwards</b>On Windows, PowerShell is left in the course root; on macOS run <code>cd ~/Demo-GH/gh_app_workshop</code>. <b>Every later command runs in the course root.</b></div>
 <details class="more os-win" id="s0-2-fallback"><summary>Windows: fallback if pasting it fails with an invalid assignment</summary>
-<p>If <code>[string]$Dir = (Join-Path $HOME "Demo-GH"),</code> is underlined in red with "The assignment expression is not valid" or <code>InvalidLeftHandSide</code>, you got the old script from before 2026-12-02. It started with a hidden BOM character that stops PowerShell from reading its parameters. The script is fixed; GitHub can cache the old copy for a few minutes, so wait a moment and retry the original command first. If it still fails, use this form, which strips the BOM before running:</p>
+<p>You got the script from before 2026-12-02, which started with a hidden BOM character. Wait a few minutes and retry the original command first; if it still fails, use this form, which strips the BOM before running:</p>
 <cmd os="win">$s = (irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1).TrimStart([char]0xFEFF)
 iex $s</cmd>
 <p>With options, run this in the same window instead of <code>iex $s</code>:</p>
 <cmd os="win">& ([scriptblock]::Create($s)) -China -SkipSkills</cmd>
 </details>
-<div class="note"><b>Prompts you will see</b>On macOS, installing Homebrew asks for your Mac login password (nothing shows while you type; press Return when done). On Windows, winget may ask for administrator approval a few times while installing Git and Node.js: click Yes. On a fresh computer the first run downloads several GB and can take tens of minutes depending on the network; do it before class.</div>
-<div class="note"><b>Afterwards</b>On Windows, PowerShell is left in the course root. On macOS the terminal stays where it was, so run <code>cd ~/Demo-GH/gh_app_workshop</code> to enter the course root. Every later command runs there.</div>
-<div class="warn"><b>Safety</b>Only paste commands with this manual's <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> address. To see what the script does first, open the address in a browser and read it. Never paste passwords or tokens into prompts, code or screenshots; sign in only on the official pages.</div>
+<div class="warn"><b>Safety</b>Only paste commands with this manual's <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> address. To see what the script does first, open the address in a browser.</div>
 
-<h3 id="s0-3">0.3 Step by step: install Git, then clone the course</h3>
-<p>If you can't run the one-line command in 0.2 (for example, a company PC that blocks scripts downloaded from the internet), do it step by step: make sure you have Git, clone the course, then run 0.4.</p>
-<p>Open a terminal (Terminal on macOS, PowerShell on Windows) and run <code>git --version</code>. If it prints a version, go straight to "Clone the course" below.</p>
-<p class="why"><b>Why</b>The one-step setup script lives in the course repository, so you need Git to clone it first. Everything else (Python, Node.js, FFmpeg, the Copilot CLI, the HyperFrames Skills) is handled by the script in 0.4. You don't install them one by one.</p>
+<h4 class="opt-h"><span class="badge">Way B</span>Step by step</h4>
+<p><b>B1 · Check for Git.</b> Run <code>git --version</code>. If it prints a version, go to B2.</p>
 <cmd><mac>git --version</mac><win>git --version
 winget install -e --id Git.Git</win></cmd>
-<div class="note"><b>No Git yet</b>On macOS, the first <code>git --version</code> offers to install the Command Line Developer Tools: click Install. On Windows, run the second line, then <b>close this PowerShell window and open a new one</b> before running <code>git --version</code> again: a newly installed program is only found in a new window.</div>
-<div class="check"><b>Check</b><code>git --version</code> prints a version, for example <code>git version 2.50.1</code>.</div>
-
-
-<p><b>Clone the course</b></p>
-<p>Create a <code>Demo-GH</code> folder in <b>your home folder</b> and clone the course into it. On macOS that is <code>/Users/&lt;your user name&gt;/Demo-GH</code>; on Windows, <code>C:\Users\&lt;your user name&gt;\Demo-GH</code>.</p>
-<p class="why"><b>Why</b>With everyone in the same place, the instructor can match paths at a glance when helping, and a path without spaces or non-English characters keeps Python and Node tools happy.</p>
-<cmd><mac>cd ~
-mkdir -p Demo-GH
-cd Demo-GH
-pwd
+<div class="note"><b>No Git?</b>macOS offers to install the "command line developer tools": click Install. On Windows run the second line, then <mark>close PowerShell and open a new one</mark>: newly installed programs are only found in new windows.</div>
+<p><b>B2 · Clone the course.</b> It always goes in <code>Demo-GH</code> in your home folder: <code>/Users/&lt;you&gt;/Demo-GH</code> on macOS, <code>C:\Users\&lt;you&gt;\Demo-GH</code> on Windows.</p>
+<p class="why"><b>Why</b>Everyone has the same path, so instructors can troubleshoot at a glance, and there are no spaces or Chinese characters to trip up the tools.</p>
+<cmd><mac>mkdir -p ~/Demo-GH
+cd ~/Demo-GH
 git clone https://github.com/ITD-NextDimension/gh_app_workshop gh_app_workshop
-cd gh_app_workshop
-ls</mac><win>Set-Location $HOME
-New-Item -ItemType Directory -Force Demo-GH | Out-Null
-Set-Location Demo-GH
-Get-Location
+cd gh_app_workshop</mac><win>New-Item -ItemType Directory -Force "$HOME\Demo-GH" | Out-Null
+Set-Location "$HOME\Demo-GH"
 git clone https://github.com/ITD-NextDimension/gh_app_workshop gh_app_workshop
-Set-Location gh_app_workshop
-Get-ChildItem</win></cmd>
-<div class="table"><table><thead><tr><th>Folder after cloning</th><th>What it is</th></tr></thead><tbody>
-<tr><td><code>Demo-GH/gh_app_workshop/</code></td><td>The course root. Every later command runs here unless it starts with <code>cd</code>.</td></tr>
-<tr><td><code>Lab1/</code> … <code>Lab4/</code></td><td>Each lab's README and <code>Code/</code></td></tr>
-<tr><td><code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code></td><td>The one-step setup scripts (used in 0.4)</td></tr>
-<tr><td><code>tools/</code>, <code>tests/</code></td><td>Shared Python tools (model calls, local web server, the <code>doctor.py</code> check) and the business-rule tests</td></tr>
-</tbody></table></div>
-<div class="check"><b>Check</b>The last command lists <code>Lab1</code>–<code>Lab4</code>, <code>README.md</code>, <code>requirements.txt</code>, <code>scripts</code>, <code>tools</code> and <code>tests</code>.</div>
-<div class="note"><b>Note</b>You only clone <code>gh_app_workshop</code>. This manual's source is in a separate repository, <code>copilot-app-manual</code>, which instructors use to maintain it; learners don't need it. If you cloned the course earlier, run <code>git pull</code> in the course root to get the latest version (the setup scripts were added on 2026-12-01). Don't run <code>git clone URL .</code> in a folder that isn't empty.</div>
-
-<h3 id="s0-4">0.4 The setup script and its checklist</h3>
-<p>If you used the one-line command in 0.2, this step has already run; just check the final checklist. If you went step by step, run this in the course root:</p>
+Set-Location gh_app_workshop</win></cmd>
+<div class="note"><b>Already cloned?</b>Run <code>git pull</code> in the course root. This is the only repository you need; <code>copilot-app-manual</code> holds this manual's source and is for instructors.</div>
+<p><b>B3 · Run the setup script</b> in the course root:</p>
 <cmd><mac>bash scripts/setup.sh</mac><win>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</win></cmd>
-<p class="why"><b>Why</b>Manual setup usually breaks in the same places: a program you just installed isn't found in the current window, the virtual environment wasn't created and nobody noticed, or the Skills and npm packages were forgotten. The script installs missing tools, reloads PATH in the current window, confirms <code>.venv</code> really has a Python, and ends with a checklist that says what failed and how to fix it.</p>
-<p>The script does four things in order. It is safe to run again; finished steps are skipped.</p>
-<ol>
-<li><b>System tools</b>: checks Python 3.11+, Git, Node.js 22+ and FFmpeg, and installs missing ones with Homebrew (macOS) or winget (Windows).</li>
-<li><b>Copilot CLI</b>: installs it with npm if it is missing.</li>
-<li><b>Python virtual environment</b>: creates <code>.venv</code> and confirms its Python exists; a half-created <code>.venv</code> is deleted and rebuilt.</li>
-<li><b>Everything else, then checks</b>: runs <code>tools/doctor.py --fix</code> with the <code>.venv</code> Python, which installs the Python packages, Playwright Chromium, the Lab 2 npm packages and the HyperFrames Skills, then calls the model once to confirm you are signed in.</li>
-</ol>
-<p>The checklist at the end should look like this (your version numbers will differ):</p>
-<out label="Sample output">[OK  ] 通过  Python (.venv)              3.12.16 · .venv
-[OK  ] 通过  Git                         git version 2.50.1 (Apple Git-155)
-[OK  ] 通过  Node.js 22+                 v26.13.0
-[OK  ] 通过  npm                         11.20.0
-[OK  ] 通过  FFmpeg                      ffmpeg version 9.0.2
-[OK  ] 通过  ffprobe                     ffprobe version 9.0.2
-[OK  ] 通过  Copilot CLI                 GitHub Copilot CLI 1.0.117-5
-[OK  ] 通过  Python 依赖 / packages      6 个包与 requirements.txt 一致 / match requirements.txt
-[OK  ] 通过  Playwright Chromium         已安装 / installed
-[OK  ] 通过  Lab 2 npm 依赖 / packages   Lab2/Code/node_modules 已就绪 / ready
-[OK  ] 通过  HyperFrames Skills          hyperframes v0.9.104
-[OK  ] 通过  Copilot 登录 + gpt-6-luna   SDK 已登录，能调用 gpt-6-luna / SDK signed in, gpt-6-luna available
-全部通过，可以开始 Lab 1。 / All checks passed. You are ready for Lab 1.</out>
-<div class="check"><b>Check</b>All 12 lines say OK. For any FAIL, do what its "fix" line says and run the same command again.</div>
-<div class="table wide"><table><thead><tr><th>Situation</th><th>macOS, add</th><th>Windows, add</th></tr></thead><tbody>
-<tr><td>In mainland China, downloads are slow: pip, npm and Playwright use mirrors; the versions installed are the same</td><td><code>--china</code></td><td><code>-China</code></td></tr>
-<tr><td>Not doing Lab 2 yet, or limited bandwidth: skips the 2.5 GB HyperFrames download; run the command again without it before Lab 2</td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
-<tr><td>Only check, install nothing</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
+<p class="why"><b>Why</b>Manual installs usually fail the same ways: a program you just installed isn't found in this window, <code>.venv</code> wasn't created and nobody noticed, Skills or npm packages were missed. The script installs what's missing, reloads PATH, checks that <code>.venv</code> really has Python, and ends with a checklist.</p>
+<div class="note os-win"><b>Windows</b><code>-ExecutionPolicy Bypass</code> applies to this run only. The script also sets the execution policy for <b>your user</b> to RemoteSigned, so <code>copilot</code> and <code>Activate.ps1</code> run afterwards. Red text along the way isn't necessarily a failure; <b>the final checklist decides</b>.</div>
+
+<h4>Options (Way A and Way B)</h4>
+<div class="table wide"><table><thead><tr><th>Situation</th><th>macOS add</th><th>Windows add</th></tr></thead><tbody>
+<tr><td>In mainland China with slow downloads: mirrors for pip, npm and Playwright</td><td><code>--china</code></td><td><code>-China</code></td></tr>
+<tr><td>Not doing Lab 2 yet: skip the 2.5 GB HyperFrames Skills, and <b>run again without it before Lab 2</b></td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
+<tr><td>Check only, install nothing (B3 only)</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
 </tbody></table></div>
-<p>For example: macOS <code>bash scripts/setup.sh --china</code>; Windows <code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -China</code>.</p>
-<div class="note"><b>Time</b>About a minute when the tools are already there. The first HyperFrames Skills download (about 2.5 GB) takes several minutes or more; do it before class.</div>
-<div class="note os-win"><b>Windows</b>winget may ask for administrator approval when it installs Git or Node.js: click Yes. <code>-ExecutionPolicy Bypass</code> applies to this one run only and changes no computer or organization setting. Red text during the run isn't necessarily a failure; the final checklist is what counts.</div>
-<details class="more"><summary>How to run the course's Python scripts later</summary>
-<p>Wherever this manual says <code>python …</code>, it means the Python in <code>.venv</code>. Either:</p>
-<ul><li><b>Activate first</b> (once per new terminal): macOS <code>source .venv/bin/activate</code>; Windows <code>.\.venv\Scripts\Activate.ps1</code>. When the prompt starts with <code>(.venv)</code>, just type <code>python</code>.</li>
-<li><b>Don't activate</b>: replace <code>python</code> with the full path, <code>.venv/bin/python</code> on macOS or <code>.\.venv\Scripts\python.exe</code> on Windows. If Windows' execution policy blocks activation, use this way; don't change the organization's policy.</li></ul>
-<p>To re-check the setup at any time (checks only, installs nothing):</p>
-<cmd><mac>.venv/bin/python tools/doctor.py</mac><win>.\.venv\Scripts\python.exe tools\doctor.py</win></cmd></details>
-<details class="more"><summary>Which tools the script installs (reference)</summary>
+<details class="more"><summary>What the scripts install (reference)</summary>
 <div class="table wide"><table>
-<thead><tr><th>Tool</th><th>Needs</th><th>macOS</th><th>Windows</th><th>Used by</th></tr></thead>
+<thead><tr><th>Tool</th><th>Needs</th><th>macOS</th><th>Windows</th><th>Used in</th></tr></thead>
 <tbody>
-<tr><td>Python</td><td>3.11 or newer</td><td><code>brew install python@3.12</code></td><td><code>winget install -e --id Python.Python.3.12</code></td><td>All labs</td></tr>
-<tr><td>Git</td><td>Any recent</td><td><code>brew install git</code></td><td><code>winget install -e --id Git.Git</code></td><td>Cloning the course</td></tr>
-<tr><td>Node.js + npm</td><td>22 or newer</td><td><code>brew install node</code></td><td><code>winget install -e --id OpenJS.NodeJS.LTS</code></td><td>Lab 2, Copilot CLI</td></tr>
+<tr><td>Python</td><td>3.11+</td><td><code>brew install python@3.12</code></td><td><code>winget install -e --id Python.Python.3.12</code></td><td>All labs</td></tr>
+<tr><td>Git</td><td>Any recent</td><td><code>brew install git</code></td><td><code>winget install -e --id Git.Git</code></td><td>Cloning</td></tr>
+<tr><td>Node.js + npm</td><td>22+</td><td><code>brew install node</code></td><td><code>winget install -e --id OpenJS.NodeJS.LTS</code></td><td>Lab 2, Copilot CLI</td></tr>
 <tr><td>FFmpeg / ffprobe</td><td>Any recent</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
-<tr><td>Copilot CLI</td><td>Signed in</td><td colspan="2"><code>npm install -g @github/copilot</code>; sign in with <code>copilot login</code></td><td>Python SDK model calls</td></tr>
+<tr><td>Copilot CLI</td><td>Signed in</td><td colspan="2"><code>npm install -g @github/copilot</code>, sign in with <code>copilot login</code></td><td>Python SDK model calls</td></tr>
 <tr><td>HyperFrames Skills</td><td>Plugin</td><td colspan="2"><code>copilot plugin marketplace add heygen-com/hyperframes</code> and <code>copilot plugin install hyperframes@hyperframes</code></td><td>Lab 2</td></tr>
 </tbody></table></div>
-<p>If macOS has no Homebrew, the script stops and shows the install command, <code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code>. Install it, open a new terminal and run the script again.</p></details>
+<p>Without Homebrew, the macOS script stops and prints the install command; install it, open a new terminal and run again.</p></details>
 <details class="more os-win"><summary>Windows: when winget isn't available</summary>
-<p>Without winget the script stops and lists what is missing. Install them as below, then <b>open a new PowerShell</b> and run the script again.</p>
-<p><b>Python</b>: download the official installer and tick "Add python.exe to PATH".</p>
-<ul><li>Standard (Intel / AMD) PCs: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
-<li>ARM PCs (for example Snapdragon): <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
-<li>Other versions: <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
-<p><b>Git</b>: <a href="https://git-scm.com/download/win">git-scm.com/download/win</a>. <b>Node.js</b>: the LTS installer from <a href="https://nodejs.org/">nodejs.org</a>.</p>
-<p><b>FFmpeg</b>: older Windows 10 machines can use Chocolatey instead (the first line relaxes the execution policy for this window only):</p>
+<p>The script stops and lists what's missing. Install those by hand, then <b>open a new PowerShell</b> and run B3.</p>
+<ul><li><b>Python</b>: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a> (ARM computers: <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">arm64</a>); tick <b>Add python.exe to PATH</b></li>
+<li><b>Git</b>: <a href="https://git-scm.com/download/win">git-scm.com/download/win</a>; <b>Node.js</b>: the LTS installer from <a href="https://nodejs.org/">nodejs.org</a></li>
+<li><b>FFmpeg</b>: on older Windows 10, use Chocolatey:</li></ul>
 <cmd os="win">Set-ExecutionPolicy Bypass -Scope Process -Force
 iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 choco install ffmpeg -y</cmd></details>
-<details class="more"><summary>If the script can't run: manual setup</summary>
-<p>For example, when organization policy blocks even <code>-ExecutionPolicy Bypass</code>. Install the system tools from the table above, then run these in the course root one at a time. Note the second line: <b>confirm <code>.venv</code> has a Python before going on</b>.</p>
+<details class="more"><summary>When no script can run: install by hand</summary>
+<p>For example when an organization policy blocks even <code>-ExecutionPolicy Bypass</code>. With the system tools installed, run these one at a time in the course root. <mark>The second line must print a path (macOS) or <code>True</code> (Windows) before you go on.</mark></p>
 <cmd><mac>python3 -m venv .venv
 ls .venv/bin/python
 .venv/bin/python -m pip install -r requirements.txt
@@ -203,33 +158,56 @@ Test-Path .\.venv\Scripts\python.exe
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
 npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund
-copilot plugin marketplace add heygen-com/hyperframes
-copilot plugin install hyperframes@hyperframes
+copilot.cmd plugin marketplace add heygen-com/hyperframes
+copilot.cmd plugin install hyperframes@hyperframes
 .\.venv\Scripts\python.exe tools\probe.py
 .\.venv\Scripts\python.exe tools\doctor.py</win></cmd>
-<p>The second line must print the path (macOS) or <code>True</code> (Windows). If not, the first line didn't create <code>.venv</code>; see the error table in 0.5. In mainland China, add <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code> to pip, <code>--registry https://registry.npmmirror.com</code> to npm, and set <code>PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright</code> before installing the browser (Windows: <code>$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"</code>).</p></details>
+<p>In mainland China, add <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code> to pip and <code>--registry https://registry.npmmirror.com</code> to npm.</p></details>
 
-<h3 id="s0-5">0.5 Sign in to Copilot and read the errors</h3>
-<p>The last checklist line is "Copilot 登录 + gpt-6-luna" (sign-in and model). When it fails, it is almost always because the Copilot CLI isn't signed in yet:</p>
+<h3 id="s0-3">0.3 Read the checklist and sign in to the Copilot CLI</h3>
+<p>Way A and Way B both end with a checklist. <mark>You are ready when all 12 lines say OK.</mark></p>
+<out label="Sample output">[OK  ] 通过  Python (.venv)              3.12.16 · .venv
+[OK  ] 通过  Git                         git version 2.50.1
+[OK  ] 通过  Node.js 22+                 v26.13.0
+[OK  ] 通过  npm                         11.20.0
+[OK  ] 通过  FFmpeg                      ffmpeg version 9.0.2
+[OK  ] 通过  ffprobe                     ffprobe version 9.0.2
+[OK  ] 通过  Copilot CLI                 GitHub Copilot CLI 1.0.117-5
+[OK  ] 通过  Python 依赖 / packages      match requirements.txt
+[OK  ] 通过  Playwright Chromium         installed
+[OK  ] 通过  Lab 2 npm 依赖 / packages   Lab2/Code/node_modules ready
+[OK  ] 通过  HyperFrames Skills          hyperframes v0.9.104
+[OK  ] 通过  Copilot 登录 + gpt-6-luna   SDK signed in, gpt-6-luna available
+All checks passed. You are ready for Lab 1.</out>
+<p>For any FAIL line, do what its <b>"fix"</b> line says, then <b>run the same command again</b> (quick: finished steps are skipped). The most common one is the last line: the Copilot CLI isn't signed in.</p>
 <cmd>copilot login</cmd>
-<p>Sign in on the official page with the account you registered in 0.0, then <b>run the 0.4 command again</b> (finished steps are skipped, so it's quick).</p>
-<p class="why"><b>Why</b>This line proves a Python program can reach the model through the Copilot SDK. The App working doesn't mean the SDK works, and Labs 1–4 run their scripts through the SDK.</p>
-<div class="check"><b>Check</b>After the re-run, all 12 checklist lines say OK.</div>
-<div class="table wide"><table><thead><tr><th>Error you see</th><th>Cause</th><th>What to do</th></tr></thead><tbody>
-<tr><td><code>The assignment expression is not valid</code> / <code>InvalidLeftHandSide</code>, with <code>[string]$Dir = (Join-Path $HOME "Demo-GH"),</code> underlined</td><td>You downloaded the old <code>bootstrap.ps1</code> from before 2026-12-02; its leading BOM stops PowerShell from reading the parameters</td><td>Wait a few minutes and retry the 0.2 command; if it still fails, use the <a href="#s0-2-fallback">fallback</a> in 0.2 (<code>TrimStart([char]0xFEFF)</code>)</td></tr>
-<tr><td><code>.\.venv\Scripts\Activate.ps1 : The term '.\.venv\Scripts\Activate.ps1' is not recognized…</code> (or the same for <code>.\.venv\Scripts\python.exe</code>)</td><td><code>.venv</code> was never created. Most often Python was just installed with winget, <code>py</code> wasn't found in that same window, and <code>py -3.12 -m venv .venv</code> failed unnoticed</td><td>Run the one-step script from 0.4: it reloads PATH, finds Python, deletes a half-created <code>.venv</code> and rebuilds it. To check by hand, <code>Test-Path .\.venv\Scripts\python.exe</code> should print <code>True</code></td></tr>
-<tr><td><code>py : The term 'py' is not recognized…</code>, or <code>Python was not found; run without arguments to install from the Microsoft Store</code></td><td>Python was just installed and this window doesn't know yet, or Windows' Microsoft Store placeholder ran instead of Python</td><td>Close PowerShell and open a new one, or just run the one-step script: it skips the Store placeholder and looks in Python's install folder</td></tr>
-<tr><td><code>File …\setup.ps1 cannot be loaded because running scripts is disabled on this system</code></td><td>The script was started as <code>.\scripts\setup.ps1</code> and the execution policy stopped it</td><td>Use the full form from 0.4: <code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code>. If organization policy still blocks it, use the manual setup in 0.4</td></tr>
-<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot isn't signed in, or the account isn't licensed for the course yet</td><td>Run <code>copilot login</code> with the account from 0.0, then the 0.4 command again; if it still fails, go back to 0.0 and click Recheck status</td></tr>
-<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>The course code is older than 2026-11-29 and calls the auto-updated global <code>copilot</code></td><td>Run <code>git pull</code> in the course root, then the 0.4 command again. No need to downgrade the CLI</td></tr>
-<tr><td><code>cd: no such file or directory: 。。</code></td><td>The input method was in Chinese mode and typed full-width full stops</td><td>Switch the input method to English before typing commands; going up a folder is <code>cd ..</code> (two ASCII dots)</td></tr>
-</tbody></table></div>
-<aside class="feature"><span class="tag">CLI feature</span><h4>Copilot CLI and the Python SDK <span class="it">how they connect</span></h4>
-<ul><li>The Python <code>github-copilot-sdk</code> doesn't talk to the cloud itself: it starts a Copilot runtime in the background and talks to it over standard input/output (stdio). The course code uses the runtime that ships with and matches the SDK (downloaded on first run), so an automatic update of the global <code>copilot</code> can't cause a protocol mismatch. It signs in with the account from <code>copilot login</code>.</li>
-<li>The App and the CLI share the <code>~/.copilot</code> folder (<code>%USERPROFILE%\.copilot</code> on Windows): session records in <code>session-state/</code>, plus plugins, Skills and extensions. A plugin installed with the CLI shows up in the App without a restart (Lab 2 uses this).</li>
-<li>The course's <code>tools/agent.py</code> gives each session a single "task complete" tool: no browsing, no file access, no sub-agents, and no silent model switch when the model is unavailable.</li></ul></aside>
+<p class="why"><b>Why</b>The last line proves Python can reach the model through the Copilot SDK. <b>Being signed in to the App doesn't sign in the CLI</b>, and the Lab 1–4 scripts go through the SDK and CLI.</p>
+<div class="key"><b>Key point · new terminals</b>In every new terminal, <mark>go to the course root first</mark>, then use the Python in <code>.venv</code>:
+<ul><li><b>Activate</b>: macOS <code>source .venv/bin/activate</code>; Windows <code>.\.venv\Scripts\Activate.ps1</code>. Once the prompt starts with <code>(.venv)</code>, the manual's <code>python</code> works as written.</li>
+<li><b>Or don't activate</b>: replace <code>python</code> with the full path, <code>.venv/bin/python</code> on macOS, <code>.\.venv\Scripts\python.exe</code> on Windows.</li></ul>
+A new terminal doesn't pick up <code>.venv</code> by itself; <code>No module named …</code> almost always means this. <b>Don't pip install into the system Python.</b></div>
+<p>To recheck the environment at any time (check only):</p>
+<cmd><mac>.venv/bin/python tools/doctor.py</mac><win>.\.venv\Scripts\python.exe tools\doctor.py</win></cmd>
+<aside class="feature"><span class="tag">CLI feature</span><h4>Copilot CLI and the Python SDK <span class="it">CLI &amp; SDK</span></h4>
+<ul><li>The Python <code>github-copilot-sdk</code> starts a Copilot runtime in the background and talks to it over standard input/output (stdio). The course uses the runtime that ships with the SDK, so an auto-updated global <code>copilot</code> can't cause a protocol mismatch. Sign-in comes from <code>copilot login</code>.</li>
+<li>The App and the CLI share <code>~/.copilot</code> (<code>%USERPROFILE%\.copilot</code> on Windows): sessions, plugins, Skills and extensions live there. A plugin installed with the CLI shows up in the App without a restart.</li>
+<li>The course's <code>tools/agent.py</code> gives each session a single "finish the task" tool and never silently switches models when the requested one is unavailable.</li></ul></aside>
 
-<h3 id="s0-6">0.6 Add the course folder to the App</h3>
+<h3 id="s0-4">0.4 Common errors at a glance</h3>
+<p>Check the checklist's "fix" lines first. If the terminal shows one of these keywords, do what the right column says.</p>
+<div class="table wide err"><table><thead><tr><th>Keyword you see</th><th>Cause</th><th>What to do</th></tr></thead><tbody>
+<tr><td><code>copilot</code>: "<b>running scripts is disabled</b>" (<code>copilot.ps1</code>)</td><td>Windows blocks <code>.ps1</code> files by default, and npm installs copilot as <code>copilot.ps1</code></td><td>Run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once (affects only you). The current setup script does this for you. If an organization policy forbids it, type <code>copilot.cmd login</code></td></tr>
+<tr><td><code>setup.ps1</code>: "<b>running scripts is disabled</b>"</td><td>You ran <code>.\scripts\setup.ps1</code> directly</td><td>Use the full form: <code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code></td></tr>
+<tr><td><code>No module named pytest</code> / <code>playwright</code></td><td>The terminal uses the system Python, not <code>.venv</code>; or it is in an App worktree (path contains <code>copilot-worktrees</code>), which has no <code>.venv</code></td><td>Go back to the course root and activate or use the full path ("new terminals" in 0.3). Set the session to <b>Current checkout</b> (0.6)</td></tr>
+<tr><td><code>Activate.ps1</code> or <code>python.exe</code> <b>not recognized</b></td><td><code>.venv</code> was never created (often: Python was just installed with winget and <code>py</code> isn't found in that window)</td><td>Run the setup script again; it reloads PATH and rebuilds <code>.venv</code></td></tr>
+<tr><td><code>py</code> not recognized / <b>Python was not found</b></td><td>Python was just installed and this window doesn't know it, or the Microsoft Store stub opened</td><td>Open a new PowerShell, or run the setup script again</td></tr>
+<tr><td>Assignment expression not valid / <code>InvalidLeftHandSide</code></td><td>You downloaded the old <code>bootstrap.ps1</code></td><td>Wait a few minutes and retry; if it persists, use the <a href="#s0-2-fallback">fallback</a> in 0.2</td></tr>
+<tr><td><code>Not authenticated</code></td><td>The Copilot CLI isn't signed in, or the account has no course seat yet</td><td><code>copilot login</code>, then run the setup command again; if it persists, go back to 0.0 and click Recheck status</td></tr>
+<tr><td><code>SDK protocol version mismatch</code></td><td>Course code from before 2026-11-29</td><td><code>git pull</code> in the course root, then run the setup command again</td></tr>
+<tr><td><code>cd: no such file … 。。</code></td><td>The input method was in Chinese mode and typed full-width dots</td><td>Switch to English input; going up one level is <code>cd ..</code></td></tr>
+</tbody></table></div>
+
+<h3 id="s0-5">0.5 Add the course folder to the App</h3>
 <p>Click <b>+</b> next to <b>Sessions</b> in the App's left sidebar, choose <b>Add local folder or repository</b>, select <code>Demo-GH/gh_app_workshop</code> in "Select folder or repository" and click <b>Open</b>.</p>
 <p class="why"><b>Why</b>The App can only change folders it has opened. Once the course root is open, the agent can read all four labs' code.</p>
 <shot n="0.6a-plus-menu">The four options on the <b>+</b> menu: Chat, Add from GitHub, Add from URL, Add local folder or repository.</shot>
@@ -240,7 +218,7 @@ copilot plugin install hyperframes@hyperframes
 <li><b>Projects</b>: optional grouping; it doesn't clone code. Not needed for this course.</li>
 <li><b>Watch out</b>: <b>New</b> at the top left opens a blank chat with no folder. <b>Start every lab from the + next to <code>gh_app_workshop</code> under Sessions</b>, or the agent can't see the course files.</li></ul></aside>
 
-<h3 id="s0-7">0.7 Set the mode, permissions and workspace</h3>
+<h3 id="s0-6">0.6 Set the mode, permissions and workspace</h3>
 <p>In New session, check each button under the prompt box.</p>
 <h4>Mode</h4>
 <p>Click the mode button (it reads <code>Interactive</code> by default) to see the three modes. The prompt box border changes colour: grey for Interactive, blue for Plan, green for Autopilot.</p>
@@ -258,14 +236,15 @@ copilot plugin install hyperframes@hyperframes
 <shot n="0.7c3-where-to-work-default">Where to work: <b>the default is New worktree; change it to Current checkout</b>.</shot>
 <shot n="0.7c3b-current-checkout">After the change: <code>gh_app_workshop</code> · <code>This computer</code> · <code>Current checkout</code>.</shot>
 <p class="why"><b>Why</b>New worktree copies the folder for each session. The course changes, runs and checks the one copy you cloned, so use Current checkout.</p>
+<div class="key"><b>Key point · every new session</b>Before sending, check three things: the folder is <code>gh_app_workshop</code>; Where to work is <mark>Current checkout</mark> (not New worktree); the border colour matches the mode this lab needs. With New worktree, the session works in a copy under <code>copilot-worktrees</code> that has no <code>.venv</code>, so tests fail with <code>No module named …</code>.</div>
 <aside class="feature"><span class="tag">App feature</span><h4>Three modes and "mode memory" <span class="it">modes</span></h4>
 <ul><li><b>Interactive</b>: stops after each step; good when the direction isn't settled.</li>
 <li><b>Plan</b>: researches and writes a plan (<code>plan.md</code>); changes nothing until you approve. For vague, wide or costly-to-undo tasks (Lab 2).</li>
 <li><b>Autopilot</b>: runs to the end when the task is well bounded (Labs 1, 3 and 4).</li>
-<li><b>A new session keeps the previous session's mode.</b> In this run Lab 1 used Autopilot, so the Lab 2 session opened in Autopilot; Lab 2 used Plan, so the Lab 3 session opened in Plan. <b>Check the border colour before every send.</b></li>
+<li><b>A new session keeps the previous session's mode.</b> In this run Lab 1 used Autopilot, so the Lab 2 session opened in Autopilot; Lab 2 used Plan, so the Lab 3 session opened in Plan. <mark>Check the border colour before every send.</mark></li>
 <li><b>Where to work</b> and <b>Run on</b> are remembered too. Under Current checkout all sessions share one working folder, so the Changes panel shows the whole folder's changes, not just this session's (you'll see this in Lab 3).</li></ul></aside>
 
-<h3 id="s0-8">0.8 Look around Customize (look, don't install)</h3>
+<h3 id="s0-7">0.7 Look around Customize (look, don't install)</h3>
 <p>Click <b>Customize</b> in the sidebar and switch between the <b>Browse</b> and <b>Installed</b> tabs. The type filter at the top right has MCP, Plugins, Skills, Extensions and Canvas.</p>
 <shot n="0.7d-customize">Customize · Browse: installable capabilities grouped as Plan, Build, Review, Test and more.</shot>
 <shot n="0.7d-customize-installed">Installed: Plugins, Extensions, Canvas (built-in Editor, Browser, Terminal) and Skills.</shot>
@@ -277,10 +256,10 @@ copilot plugin install hyperframes@hyperframes
 <tr><td>Extensions</td><td>Code that adds capabilities to the App (for example a custom Canvas)</td><td>Lab 4 installs a session-level extension</td></tr>
 <tr><td>MCP</td><td>Connects outside data and tools to the model</td><td>Not used</td></tr></tbody></table></div></aside>
 
-<h3 id="s0-9">0.9 Checklist</h3>
+<h3 id="s0-8">0.8 Checklist</h3>
 <div class="done-list"><span class="eyebrow">Chapter 0 is done when</span><ul>
 <li>GPT-6 Luna is in the App's model list</li>
-<li>All 12 lines of the 0.4 checklist say OK (including Copilot sign-in and gpt-6-luna)</li>
+<li>All 12 lines of the 0.3 checklist say OK (including Copilot sign-in and gpt-6-luna)</li>
 <li><code>Demo-GH/gh_app_workshop</code> is cloned and contains Lab1–Lab4</li>
 <li><code>.venv</code> exists, dependencies are installed, and <code>probe.py</code> lists gpt-6-luna</li>
 <li><code>gh_app_workshop</code> is under Sessions in the App, set to This computer · Current checkout · Approve all</li>
@@ -314,12 +293,12 @@ copilot plugin install hyperframes@hyperframes
 <shot n="1.2-prompt-input">The pasted prompt. <kbd>Shift</kbd>+<kbd>Return</kbd> for new lines, <kbd>Return</kbd> to send.</shot>
 
 <h3 id="s1-3">1.3 First send: trust the repository</h3>
-<p>The first time you send a task in this folder, the App asks <b>Trust the gh_app_workshop repository?</b>. Confirm it's the course repository you cloned in 0.3 and choose <b>A. Always trust gh_app_workshop</b> (<kbd>⌘</kbd>+<kbd>Return</kbd>).</p>
+<p>The first time you send a task in this folder, the App asks <b>Trust the gh_app_workshop repository?</b>. Confirm it's the course repository you cloned in 0.2 and choose <b>A. Always trust gh_app_workshop</b> (<kbd>⌘</kbd>+<kbd>Return</kbd>).</p>
 <p class="why"><b>Why</b>A repository can carry configuration, hooks, extensions and plugins that run code. Only after you trust it can the agent run commands; if you skip, every Autopilot command is refused.</p>
 <shot n="1.3-trust-dialog">Trust dialog: A. Always trust gh_app_workshop / B. Skip for now.</shot>
 <aside class="feature"><span class="tag">App feature</span><h4>Repository trust vs tool permissions <span class="it">two separate gates</span></h4>
 <ul><li><b>Repository trust</b> decides whether this repository's configuration and extensions may run. It's remembered per repository.</li>
-<li><b>Tool permissions</b> (0.7) decide whether the agent asks you each time it uses a tool.</li>
+<li><b>Tool permissions</b> (0.6) decide whether the agent asks you each time it uses a tool.</li>
 <li>They're independent. Only trust repositories whose source you've checked.</li></ul></aside>
 
 <h3 id="s1-4">1.4 Watch it work</h3>
@@ -381,8 +360,11 @@ copilot plugin install hyperframes@hyperframes
 <shot n="1.10a-browser-menu-no-viewport">The App browser's … menu: no device or viewport option.</shot>
 
 <h3 id="s1-11">1.11 Run the rule tests in the terminal</h3>
-<p>Open a new terminal in the course root, activate <code>.venv</code> (or use the full <code>.venv</code> Python path; see "How to run the course's Python scripts later" in 0.4) and run:</p>
-<cmd>python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</cmd>
+<p>Open a new terminal, <mark>go back to the course root first</mark>, and run with the Python in <code>.venv</code> (written as a full path below, so no activation needed):</p>
+<cmd><mac>cd ~/Demo-GH/gh_app_workshop
+.venv/bin/python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</mac><win>Set-Location "$HOME\Demo-GH\gh_app_workshop"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</win></cmd>
+<div class="note"><b>No module named pytest?</b>The terminal isn't using the <code>.venv</code> Python, or it opened in an App worktree (path contains <code>copilot-worktrees</code>). Go back to the course root and run the command above; see "new terminals" in 0.3.</div>
 <p class="why"><b>Why</b>A few clicks cover a few moves; the tests cover every rule, including the horse's leg, the elephant's eye, cannon screens, facing generals and stalemate.</p>
 <div class="check"><b>Check</b>In this run: <b>19 passed</b>.</div>
 <div class="done-list"><span class="eyebrow">Lab 1 is done when</span><ul>
@@ -409,9 +391,9 @@ copilot plugin install hyperframes@hyperframes
 <p><b>Code architecture:</b> the official product page and tech specs become source records with hashes (<code>source.json</code>, <code>facts.json</code>). The storyboard and script live in <code>story-*.json</code> and <code>narration-*.txt</code>. <code>video.py prepare</code> fetches images and fonts, <code>voice</code> makes the MP3 and SRT, and <code>film/</code> holds the six scenes (compositions) written in HTML. The HyperFrames CLI runs <code>check</code> and <code>render</code>, and <code>video.py probe</code> checks the final file with ffprobe.</p>
 
 <h3 id="s2-0">2.0 Teach Copilot to make video: install the HyperFrames Skills</h3>
-<p>The one-step script in 0.4 already installed the HyperFrames Skills and the Lab 2 npm packages (the "HyperFrames Skills" and "Lab 2 npm" checklist lines). Confirm it in a terminal:</p>
+<p>The setup command in 0.2 already installed the HyperFrames Skills and the Lab 2 npm packages (the "HyperFrames Skills" and "Lab 2 npm" checklist lines). Confirm it in a terminal:</p>
 <cmd>copilot plugin list</cmd>
-<p>If you used the skip option then (<code>--skip-skills</code> / <code>-SkipSkills</code>), run the 0.4 command again in the course root without it. For reference or a manual install, these are the commands the script runs:</p>
+<p>If you used the skip option then (<code>--skip-skills</code> / <code>-SkipSkills</code>), run the 0.2 setup command again in the course root without it. For reference or a manual install, these are the commands the script runs:</p>
 <cmd>copilot plugin marketplace add heygen-com/hyperframes
 copilot plugin install hyperframes@hyperframes
 npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
@@ -436,8 +418,8 @@ npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <li>Plugins installed by the CLI live under <code>~/.copilot</code>, which the App reads directly, so they appear in the App straight away.</li></ul></aside>
 
 <h3 id="s2-1">2.1 Start a new session and switch to Plan</h3>
-<p>Start a new session from the <b>+</b> next to <code>gh_app_workshop</code>. <b>Look at the mode button first</b>: the previous session (Lab 1) used Autopilot, so this one opens in Autopilot too. Open the mode menu, choose <b>Plan</b>, and check the border turns blue.</p>
-<p class="why"><b>Why</b>A video involves source checks, downloads, narration and rendering, and mistakes are costly. Plan mode delivers a plan first and changes no files, so you decide before anything runs. If you forget to switch, the review panel never appears.</p>
+<p>Start a new session from the <b>+</b> next to <code>gh_app_workshop</code>. <b>Look at the mode button first</b>: the previous session (Lab 1) used Autopilot, so this one opens in Autopilot too. Open the mode menu, <mark>choose Plan and check the border turns blue</mark>.</p>
+<p class="why"><b>Why</b>A video involves source checks, downloads, narration and rendering, and mistakes are costly. Plan mode delivers a plan first and changes no files, so you decide before anything runs. <mark>If you forget to switch, the review panel never appears.</mark></p>
 <shot n="2.1a-new-session-default-mode">The new session opened in Autopilot (green border), carried over from Lab 1.</shot>
 <shot n="2.1c-plan-blue">After switching to Plan: blue border and "Plan a task…".</shot>
 
@@ -459,7 +441,7 @@ npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <shot n="2.3-review-plan">The Review plan panel: options A / B / C, with Cancel (Esc) and Continue (↩) at the bottom right.</shot>
 <p class="why"><b>Why</b>This is what Plan mode is for: changing direction is cheapest before the first file is touched. If you're not happy, choose C, write what to change and click Continue to get a revised plan.</p>
 <div class="note"><b>Note</b>The question the agent asks while planning can differ between runs: once it asked about the sound design, another time about the story route first. Pick the option that matches the request, or its recommended one if unsure.</div>
-<div class="warn"><b>Watch out</b><kbd>Esc</kbd> is the shortcut for the panel's <b>Cancel</b>. While the review panel is open, don't press <kbd>Esc</kbd> or click other buttons such as the microphone: the panel closes and the conversation shows "Plan not approved". If that happens, switch the mode to <b>Autopilot</b> yourself and send the execution prompt from 2.4; the result is the same (that's how this run recovered).</div>
+<div class="warn"><b>Watch out</b><kbd>Esc</kbd> is the shortcut for the panel's <b>Cancel</b>. <mark>While the review panel is open, don't press Esc</mark> or click other buttons such as the microphone: the panel closes and the conversation shows "Plan not approved". If that happens, switch the mode to <b>Autopilot</b> yourself and send the execution prompt from 2.4; the result is the same (that's how this run recovered).</div>
 
 <h3 id="s2-4">2.4 Execute (send this only if it didn't start by itself)</h3>
 <p>Choosing A normally starts execution straight away. Only if it didn't, or the panel was closed, send this in the same session in Autopilot:</p>
@@ -510,7 +492,7 @@ npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <p><b>Code architecture:</b> <code>tools/fetch_sources.py</code> fetches the report's tables and records a sha256. In <code>finance.py</code>, <code>dataset()</code> parses and reconciles and <code>view()</code> computes the filtered cards. <code>analyze.py</code> opens one locked-down SDK session to write three findings into <code>output/analysis.json</code>, and <code>app.py</code> serves <code>/api/data</code> and <code>/api/analysis</code> on port 8013.</p>
 
 <h3 id="s3-1">3.1 Start a new session and switch back to Autopilot</h3>
-<p>Start a new session from the <b>+</b> next to <code>gh_app_workshop</code>. <b>This time it opens in Plan</b> (carried over from Lab 2); switch the mode back to <b>Autopilot</b>, then paste:</p>
+<p>Start a new session from the <b>+</b> next to <code>gh_app_workshop</code>. <b>This time it opens in Plan</b> (carried over from Lab 2); <mark>switch the mode back to Autopilot (green border)</mark>, then paste:</p>
 <shot n="3.1a-new-session-default-plan">The new session opened in Plan (blue border); switch back to Autopilot.</shot>
 <prompt k="lab3-brief"></prompt>
 <p class="why"><b>Why</b>"One agent" isn't just one avatar in the UI. The reference code gives the analysis session a single "task complete" tool, so it can't create sub-agents, browse or edit files; it can only explain the numbers Python hands it.</p>
@@ -681,4 +663,5 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <h3 id="a-version">G · Versions and run record</h3>
 <p>Run on 2026-11-25 to 11-26 (US Pacific time) on a Mac mini (Apple silicon, macOS). GitHub Copilot App (latest that day), Copilot CLI 1.0.106, github-copilot-sdk (Python) 1.0.22, GPT-6 Luna · Medium · 272K, hyperframes plugin 0.9.96. Python 3.15.2, Node 26.13.0, FFmpeg 9.0.2, Playwright 1.64.0. Course repository: <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>. Account names, session IDs and local paths in screenshots are blurred, and the macOS menu bar is cropped.</p>
 <p>Updated 2026-11-29: new step 0.0 (joining the course team with Launchpad); Windows and mainland-China install alternatives (thanks to a colleague's test run); a fix for the SDK protocol mismatch after the global Copilot CLI updates, with an error table in 0.5.</p>
+<p>Updated 2026-12-02: Chapter 0 reorganized. 0.2 is now a choice between Way A (one command) and Way B (step by step), absorbing the old 0.3 and 0.4; the checklist and sign-in are 0.3, the error table is 0.4, and the App setup moves to 0.5–0.8. The setup script now signs in the Copilot CLI and, on Windows, sets the RemoteSigned execution policy for the current user so <code>copilot</code> is no longer blocked. Added help for <code>No module named pytest</code> in worktrees (thanks to learner feedback).</p>
 <p>Updated 2026-12-01: Chapter 0 now starts with one pasted command that installs Git, Python, Node.js and FFmpeg in one batch, clones the course and installs the rest (the step-by-step way stays in 0.3 and 0.4). The course repository gained <code>scripts/bootstrap.sh</code>, <code>scripts/bootstrap.ps1</code>, <code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code> and the <code>tools/doctor.py</code> check, fixing the Windows case where Python installed by winget isn't found in the same window and a missing <code>.venv</code> goes unnoticed (thanks to learner feedback). The Windows script targets PowerShell 5.1 and has no Windows screenshots yet.</p>

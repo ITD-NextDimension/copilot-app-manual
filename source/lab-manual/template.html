@@ -101,6 +101,22 @@ tr:last-child td { border-bottom: 0; }
 .warn { background: var(--warn-bg); color: var(--warn); }
 .check > b:first-child, .note > b:first-child, .warn > b:first-child { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-right: 8px; }
 
+/* emphasis: highlighter marks, key-point boxes, A/B choice cards */
+mark { background: linear-gradient(transparent 52%, #F2DB8C 52%, #F2DB8C 92%, transparent 92%); color: inherit; font-weight: 600; padding: 0 1px; }
+.key { background: #EEE9F6; border-left: 4px solid var(--ink); border-radius: 4px 10px 10px 4px; padding: 12px 16px; margin: 10px 0 18px; font-size: 15px; line-height: 1.7; color: var(--ink); max-width: 76ch; }
+.key > b:first-child { display: block; font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.key ul { margin: 6px 0; }
+.route { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 14px; max-width: 78ch; }
+.route .opt { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 15px; }
+.route .opt.rec { border: 2px solid var(--ink); }
+.route .opt > b { display: block; font-size: 17px; margin: 4px 0 2px; }
+.route .opt p { margin: 0; font-size: 14px; color: var(--ink-2); }
+.badge { display: inline-block; font: 600 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--code-ink); border-radius: 999px; padding: 2px 9px; }
+.route .opt:not(.rec) .badge { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-2); }
+h4.opt-h { display: flex; align-items: center; gap: 10px; margin-top: 26px; padding-top: 14px; border-top: 1px dashed var(--line-2); font-size: 18px; }
+.roadmap td:first-child { font-family: var(--mono); white-space: nowrap; }
+.err td:first-child { font-weight: 500; }
+@media (max-width: 640px) { .route { grid-template-columns: 1fr; } }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; margin: 14px 0 20px; max-width: 78ch; }
 .feature .tag { font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 .feature h4 { margin: 4px 0 6px; font-size: 16.5px; }

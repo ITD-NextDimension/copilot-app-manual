@@ -26,6 +26,7 @@
 <li><b>每一步</b>依次是：做什么 → <b>为什么</b>（一两句） → 命令或提示词 → 截图 → <b>检查</b>（怎样算完成）。</li>
 <li><b>截图</b>默认显示重点特写；点“查看整个窗口”可看它在 App 中的位置。账号名和会话 ID 已打码。</li>
 <li><b>命令</b>按右上角的 macOS / Windows 开关显示。截图在 macOS 上拍摄；Windows 命令已按 PowerShell 写好，但没有实机截图。</li>
+<li><b>重点标记</b>：<mark>荧光笔划线</mark>的是最容易出错、必须照做的地方；紫色的“重点”框是每章最要记住的事。</li>
 <li><b>功能卡</b>（App 功能、CLI 功能）讲这一步用到的 GitHub Copilot App 或 Copilot CLI 能力，第一次遇到时细读，之后可跳过。</li>
 <li><b>提示词</b>保留中文原文，因为这就是你要粘贴进 App 的内容。在 App 输入框里，多行用 <kbd>Shift</kbd>+<kbd>Return</kbd> 换行，单按 <kbd>Return</kbd> 发送。</li>
 </ul>
@@ -33,7 +34,14 @@
 
 <h2 id="ch0">第 0 章 · 准备环境并认识 App</h2>
 <hr class="rule">
-<p>这一章边准备边认识 App：每装好一样东西，就顺手看清它在 App 里对应哪个按钮。全部做完大约 25 分钟，请在课前完成。做完后，四个 Lab 只需要 App 和一个终端窗口。</p>
+<p>这一章边准备边认识 App：每装好一样东西，就顺手看清它在 App 里对应哪个按钮。全部做完大约 25 分钟，<mark>请在课前完成</mark>。做完后，四个 Lab 只需要 App 和一个终端窗口。</p>
+<div class="table roadmap"><table><thead><tr><th>步骤</th><th>做什么</th><th>在哪做</th></tr></thead><tbody>
+<tr><td>0.0–0.1</td><td>账号加入课程团队，装好 App</td><td>浏览器、App（手动）</td></tr>
+<tr><td><b>0.2</b></td><td><b>装好开发环境：方式 A 一条命令，或方式 B 分步做，二选一</b></td><td>终端</td></tr>
+<tr><td>0.3–0.4</td><td>核对检查表、登录 Copilot CLI；遇到报错查表</td><td>终端</td></tr>
+<tr><td>0.5–0.7</td><td>在 App 里添加课程文件夹、设置模式和工作位置</td><td>App（<mark>脚本做不了，人人都要做</mark>）</td></tr>
+<tr><td>0.8</td><td>完成检查</td><td></td></tr>
+</tbody></table></div>
 
 <h3 id="s0-0">0.0 用 Launchpad 把你的 GitHub 账号加入课程团队</h3>
 <p>课程用的 Copilot 授权和 GPT-6 Luna 来自 ITD 的 GitHub 企业。先在 Launchpad 登记你的 GitHub 用户名，系统会把你加入课程团队。</p>
@@ -65,131 +73,78 @@
 <li><b>Context window</b>：单次会话能记住的上下文长度（本次为 272K）。快满时 App 会自动压缩旧消息。</li></ul></aside>
 <div class="note"><b>提示</b>这里的 Copilot 是 GitHub Copilot App，不是 Microsoft 365 Copilot。首页可能弹出促销卡片或更新提示，点关闭即可，课堂中途不要重启 App。</div>
 
-<h3 id="s0-2">0.2 一条命令从零装好（推荐）</h3>
-<p>打开终端（macOS 的“终端”；Windows 在开始菜单搜索 PowerShell 打开），粘贴下面这一行并回车。<b>不需要先装 Git，也不需要先克隆课程。</b></p>
+<h3 id="s0-2">0.2 装好开发环境：两种方式选一种</h3>
+<p>这一步要做三件事：<b>① 装系统工具</b>（Git、Python、Node.js、FFmpeg）→ <b>② 克隆课程</b>到 <code>Demo-GH/gh_app_workshop</code> → <b>③ 运行安装脚本</b>（Copilot CLI、<code>.venv</code>、依赖、Skills，最后打印检查表）。</p>
+<div class="route">
+<div class="opt rec"><span class="badge">方式 A · 推荐</span><b>一条命令</b><p>①②③ 全自动，适合绝大多数电脑。</p></div>
+<div class="opt"><span class="badge">方式 B</span><b>分步做</b><p>自己执行①②③。用在公司电脑<mark>不允许运行网上下载的脚本</mark>，或方式 A 中途失败、想看清每一步时。</p></div>
+</div>
+<div class="key"><b>重点</b>两种方式结果完全一样，<mark>只做一种</mark>。都可以放心重复运行，已完成的部分会跳过。做完后统一进入 0.3。</div>
+
+<h4 class="opt-h"><span class="badge">方式 A</span>一条命令从零装好</h4>
+<p>打开终端（macOS 的“终端”；Windows 在开始菜单搜索 <b>PowerShell</b>），粘贴下面这一行并回车。<b>不需要先装 Git，也不需要先克隆。</b></p>
 <cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</mac><win>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</win></cmd>
-<p class="why"><b>为什么</b>一个个装工具，最容易出错的是漏装、版本不对、刚装的程序在当前窗口找不到。这条命令把它们批量装齐，并且每一步都检查结果，最后给你一张检查表。</p>
-<p>它依次做三件事，已完成的部分会跳过，可以放心重复运行：</p>
-<ol>
-<li><b>批量安装系统工具</b>：Git、Python 3.12、Node.js、FFmpeg。macOS 用 Homebrew（没有会先安装 Homebrew），Windows 用 winget。</li>
-<li><b>获取课程</b>：克隆到主目录下的 <code>Demo-GH/gh_app_workshop</code>；已经克隆过就更新到最新。</li>
-<li><b>安装其余部分</b>：运行 0.4 介绍的安装脚本，装好 Copilot CLI、<code>.venv</code>、Python 和 npm 依赖、HyperFrames Skills，检查模型登录，打印检查表。</li>
-</ol>
-<div class="check"><b>检查</b>最后打印“全部通过，可以开始 Lab 1。”有“缺少”的项，按 0.4、0.5 处理后再粘贴同一行命令。全部通过后跳到 0.6。</div>
-<p>需要加参数时，例如使用国内镜像并暂不装 Skills：</p>
+<p>在中国大陆想用国内镜像、或想暂不下载约 2.5 GB 的 Lab 2 Skills 时，改用带参数的写法（参数含义见下方“参数”）：</p>
 <cmd><mac>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</mac><win>& ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</win></cmd>
-<p>参数的含义见 0.4 的表。</p>
+<div class="note"><b>会遇到的提示</b>macOS 装 Homebrew 时要输入这台 Mac 的<b>登录密码</b>（输入时不显示字符）。Windows 上 winget 可能弹出几次管理员确认，点<b>“是”</b>。Copilot CLI 还没登录时，脚本会停下请你<b>在浏览器里登录</b>，用 0.0 登记的账号完成即可。第一次运行要下载几 GB，<mark>请在课前完成</mark>。</div>
+<div class="note"><b>运行完之后</b>Windows 的 PowerShell 会停在课程根目录；macOS 请运行 <code>cd ~/Demo-GH/gh_app_workshop</code>。<b>之后所有命令都在课程根目录运行。</b></div>
 <details class="more os-win" id="s0-2-fallback"><summary>Windows：粘贴后报“赋值表达式无效”时的备用写法</summary>
-<p>报错类似 <code>[string]$Dir = (Join-Path $HOME "Demo-GH"),</code> 下面标红、提示“赋值表达式无效”或 <code>InvalidLeftHandSide</code>，说明拿到的是 2026-12-02 之前的旧脚本：它开头带一个隐藏的 BOM 字符，PowerShell 因此读不懂参数。新脚本已经修复；GitHub 缓存最多几分钟，先等一会儿重试原命令。仍然报错时，用下面的写法，它先去掉开头的 BOM 再运行：</p>
+<p>说明拿到的是 2026-12-02 之前的旧脚本（开头有隐藏的 BOM 字符）。先等几分钟重试原命令；仍报错时，用下面的写法，它先去掉 BOM 再运行：</p>
 <cmd os="win">$s = (irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1).TrimStart([char]0xFEFF)
 iex $s</cmd>
-<p>需要加参数时，在同一个窗口接着运行（不要再运行上面的 <code>iex $s</code>）：</p>
+<p>需要加参数时，在同一个窗口改运行这一条（不要再运行上面的 <code>iex $s</code>）：</p>
 <cmd os="win">& ([scriptblock]::Create($s)) -China -SkipSkills</cmd>
 </details>
-<div class="note"><b>会遇到的提示</b>macOS 安装 Homebrew 时会要求输入这台 Mac 的登录密码（输入时屏幕不显示字符，输完回车）。Windows 上 winget 安装 Git、Node.js 时可能弹出几次管理员确认，点“是”。全新电脑第一次运行要下载几 GB，视网速可能需要几十分钟，请在课前完成。</div>
-<div class="note"><b>运行完之后</b>Windows 的 PowerShell 会停在课程根目录。macOS 的终端还在原来的位置，请运行 <code>cd ~/Demo-GH/gh_app_workshop</code> 进入课程根目录。之后的命令都在课程根目录运行。</div>
-<div class="warn"><b>安全</b>只粘贴本手册里这个 <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> 地址的命令。想先看看脚本做什么，可以把地址粘到浏览器里打开阅读。不要把密码、令牌粘贴进提示词、代码或截图；登录只在官方页面完成。</div>
+<div class="warn"><b>安全</b>只粘贴本手册里 <code>raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop</code> 地址的命令。想先看脚本做什么，把地址粘到浏览器里打开即可。</div>
 
-<h3 id="s0-3">0.3 分步做：先装 Git，再克隆课程</h3>
-<p>不方便运行 0.2 的一行命令时（例如公司电脑不允许运行从网上下载的脚本），按下面分步做：先确认有 Git，再克隆课程，然后运行 0.4。</p>
-<p>打开终端（macOS 的“终端”，或 Windows 的 PowerShell），运行 <code>git --version</code>。打印出版本号就直接看下面的“克隆课程”。</p>
-<p class="why"><b>为什么</b>课程的一键安装脚本在课程仓库里，要先用 Git 把仓库克隆下来。其余工具（Python、Node.js、FFmpeg、Copilot CLI、HyperFrames Skills）都交给 0.4 的脚本，不用逐个安装。</p>
+<h4 class="opt-h"><span class="badge">方式 B</span>分步做</h4>
+<p><b>B1 · 确认有 Git。</b>运行 <code>git --version</code>，打印出版本号就跳到 B2。</p>
 <cmd><mac>git --version</mac><win>git --version
 winget install -e --id Git.Git</win></cmd>
-<div class="note"><b>没有 Git 时</b>macOS 第一次运行 <code>git --version</code> 会弹窗提示安装“命令行开发者工具”，点“安装”即可。Windows 运行上面第二行，装完<b>关掉这个 PowerShell 窗口，新开一个</b>再运行 <code>git --version</code>：新装的程序只有新窗口才能找到。</div>
-<div class="check"><b>检查</b><code>git --version</code> 打印出版本号，例如 <code>git version 2.50.1</code>。</div>
-
-
-<p><b>克隆课程</b></p>
-<p>在<b>你的用户主目录</b>下建一个 <code>Demo-GH</code> 文件夹，把课程克隆进去。macOS 上它是 <code>/Users/&lt;你的用户名&gt;/Demo-GH</code>，Windows 上是 <code>C:\Users\&lt;你的用户名&gt;\Demo-GH</code>。</p>
-<p class="why"><b>为什么</b>固定在主目录下，所有人的路径都一样，讲师排错时一眼能对上；路径里也没有空格和中文，Python 和 Node 工具不会出错。</p>
-<cmd><mac>cd ~
-mkdir -p Demo-GH
-cd Demo-GH
-pwd
+<div class="note"><b>没有 Git 时</b>macOS 会弹窗提示安装“命令行开发者工具”，点“安装”。Windows 运行上面第二行，装完<mark>关掉 PowerShell、新开一个</mark>：新装的程序只有新窗口才找得到。</div>
+<p><b>B2 · 克隆课程。</b>固定放在用户主目录的 <code>Demo-GH</code> 下：macOS 是 <code>/Users/&lt;你&gt;/Demo-GH</code>，Windows 是 <code>C:\Users\&lt;你&gt;\Demo-GH</code>。</p>
+<p class="why"><b>为什么</b>所有人路径一致，讲师排错一眼能对上；路径里没有空格和中文，工具不会出错。</p>
+<cmd><mac>mkdir -p ~/Demo-GH
+cd ~/Demo-GH
 git clone https://github.com/ITD-NextDimension/gh_app_workshop gh_app_workshop
-cd gh_app_workshop
-ls</mac><win>Set-Location $HOME
-New-Item -ItemType Directory -Force Demo-GH | Out-Null
-Set-Location Demo-GH
-Get-Location
+cd gh_app_workshop</mac><win>New-Item -ItemType Directory -Force "$HOME\Demo-GH" | Out-Null
+Set-Location "$HOME\Demo-GH"
 git clone https://github.com/ITD-NextDimension/gh_app_workshop gh_app_workshop
-Set-Location gh_app_workshop
-Get-ChildItem</win></cmd>
-<div class="table"><table><thead><tr><th>克隆后的目录</th><th>是什么</th></tr></thead><tbody>
-<tr><td><code>Demo-GH/gh_app_workshop/</code></td><td>课程根目录。之后的命令，除非写了 <code>cd</code>，都在这里执行。</td></tr>
-<tr><td><code>Lab1/</code> … <code>Lab4/</code></td><td>每个 Lab 的 README 和 <code>Code/</code> 代码</td></tr>
-<tr><td><code>scripts/setup.sh</code>、<code>scripts/setup.ps1</code></td><td>一键安装脚本（0.4 用）</td></tr>
-<tr><td><code>tools/</code>、<code>tests/</code></td><td>共享 Python 工具（模型调用、本地网页服务、自检 <code>doctor.py</code>）和业务规则测试</td></tr>
-</tbody></table></div>
-<div class="check"><b>检查</b>最后一条命令列出 <code>Lab1</code>–<code>Lab4</code>、<code>README.md</code>、<code>requirements.txt</code>、<code>scripts</code>、<code>tools</code>、<code>tests</code>。</div>
-<div class="note"><b>说明</b>只需要克隆 <code>gh_app_workshop</code> 这一个仓库。本手册的源码在另一个仓库 <code>copilot-app-manual</code>，那是讲师维护手册用的，学员不需要克隆。已经克隆过的话，在课程根目录运行 <code>git pull</code> 取最新版（一键脚本是 2026-12-01 加入的）。不要在非空文件夹里运行 <code>git clone URL .</code>。</div>
-
-<h3 id="s0-4">0.4 安装脚本与检查表</h3>
-<p>用了 0.2 一行命令的，这一步已经自动运行过，直接核对最后的检查表。分步做的，在课程根目录运行：</p>
+Set-Location gh_app_workshop</win></cmd>
+<div class="note"><b>已经克隆过</b>在课程根目录运行 <code>git pull</code> 取最新版即可。只需要这一个仓库；手册源码仓库 <code>copilot-app-manual</code> 是讲师用的，学员不用克隆。</div>
+<p><b>B3 · 运行安装脚本。</b>在课程根目录运行：</p>
 <cmd><mac>bash scripts/setup.sh</mac><win>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</win></cmd>
-<p class="why"><b>为什么</b>手动安装最容易出错的地方是：刚装好的程序在当前窗口里找不到、虚拟环境没建成却没发现、Skills 和 npm 依赖漏装。脚本会自动补装缺少的工具、刷新当前窗口的 PATH、确认 <code>.venv</code> 里真的有 Python，最后打印一张检查表，哪一项没通过、怎么办，一目了然。</p>
-<p>脚本按顺序做四件事，可以放心重复运行，已完成的会跳过：</p>
-<ol>
-<li><b>系统工具</b>：检查 Python 3.11+、Git、Node.js 22+、FFmpeg，缺的用 Homebrew（macOS）或 winget（Windows）安装。</li>
-<li><b>Copilot CLI</b>：没有就用 npm 安装。</li>
-<li><b>Python 虚拟环境</b>：创建 <code>.venv</code>，并确认 <code>.venv</code> 里的 Python 存在；发现建了一半的 <code>.venv</code> 会删掉重建。</li>
-<li><b>其余依赖与检查</b>：用 <code>.venv</code> 的 Python 运行 <code>tools/doctor.py --fix</code>，安装 Python 依赖、Playwright Chromium、Lab 2 的 npm 依赖和 HyperFrames Skills，再调用一次模型确认登录。</li>
-</ol>
-<p>最后看到的检查表应该是这样（版本号以你电脑上的为准）：</p>
-<out label="输出示例">[OK  ] 通过  Python (.venv)              3.12.16 · .venv
-[OK  ] 通过  Git                         git version 2.50.1 (Apple Git-155)
-[OK  ] 通过  Node.js 22+                 v26.13.0
-[OK  ] 通过  npm                         11.20.0
-[OK  ] 通过  FFmpeg                      ffmpeg version 9.0.2
-[OK  ] 通过  ffprobe                     ffprobe version 9.0.2
-[OK  ] 通过  Copilot CLI                 GitHub Copilot CLI 1.0.117-5
-[OK  ] 通过  Python 依赖 / packages      6 个包与 requirements.txt 一致 / match requirements.txt
-[OK  ] 通过  Playwright Chromium         已安装 / installed
-[OK  ] 通过  Lab 2 npm 依赖 / packages   Lab2/Code/node_modules 已就绪 / ready
-[OK  ] 通过  HyperFrames Skills          hyperframes v0.9.104
-[OK  ] 通过  Copilot 登录 + gpt-6-luna   SDK 已登录，能调用 gpt-6-luna / SDK signed in, gpt-6-luna available
-全部通过，可以开始 Lab 1。 / All checks passed. You are ready for Lab 1.</out>
-<div class="check"><b>检查</b>12 项全部是“通过”。有“缺少”的，按它下面的“怎么办”处理，再运行同一条命令。</div>
+<p class="why"><b>为什么</b>手动安装最容易出的错是：刚装的程序在当前窗口找不到、<code>.venv</code> 没建成却没发现、漏装 Skills 或 npm 依赖。脚本会补装缺的工具、刷新 PATH、确认 <code>.venv</code> 里真有 Python，最后打印检查表。</p>
+<div class="note os-win"><b>Windows</b><code>-ExecutionPolicy Bypass</code> 只对这次运行有效。脚本还会把<b>当前用户</b>的执行策略设为 RemoteSigned，这样之后能直接运行 <code>copilot</code> 和 <code>Activate.ps1</code>。中途出现红字不一定是失败，<b>以最后的检查表为准</b>。</div>
+
+<h4>参数（方式 A、B 通用）</h4>
 <div class="table wide"><table><thead><tr><th>情况</th><th>macOS 加</th><th>Windows 加</th></tr></thead><tbody>
-<tr><td>在中国大陆，下载慢：pip、npm、Playwright 改用国内镜像，装出来的版本相同</td><td><code>--china</code></td><td><code>-China</code></td></tr>
-<tr><td>暂时不做 Lab 2 或流量有限：跳过约 2.5 GB 的 HyperFrames 下载，Lab 2 前再运行一次不加参数的命令</td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
-<tr><td>只想检查、不安装任何东西</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
+<tr><td>在中国大陆，下载慢：pip、npm、Playwright 改用国内镜像</td><td><code>--china</code></td><td><code>-China</code></td></tr>
+<tr><td>暂不做 Lab 2：跳过约 2.5 GB 的 HyperFrames Skills，<b>Lab 2 前不加参数再运行一次</b></td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
+<tr><td>只检查、不安装（仅 B3）</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
 </tbody></table></div>
-<p>例如：macOS <code>bash scripts/setup.sh --china</code>；Windows <code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1 -China</code>。</p>
-<div class="note"><b>耗时</b>工具都已装好时约 1 分钟。第一次下载 HyperFrames Skills（约 2.5 GB）需要几分钟到十几分钟，请在课前完成。</div>
-<div class="note os-win"><b>Windows</b>winget 安装 Git、Node.js 时可能弹出管理员确认，点“是”。<code>-ExecutionPolicy Bypass</code> 只对这一次运行有效，不会改动电脑或组织的设置。脚本运行中出现红字不一定是失败，以最后的检查表为准。</div>
-<details class="more"><summary>以后怎么运行课程里的 Python 脚本</summary>
-<p>手册后面写 <code>python …</code> 的地方，指 <code>.venv</code> 里的 Python。两种方式任选：</p>
-<ul><li><b>先激活</b>（每开一个新终端做一次）：macOS <code>source .venv/bin/activate</code>；Windows <code>.\.venv\Scripts\Activate.ps1</code>。提示符前出现 <code>(.venv)</code> 后，直接写 <code>python</code>。</li>
-<li><b>不激活</b>：把 <code>python</code> 换成完整路径。macOS <code>.venv/bin/python</code>；Windows <code>.\.venv\Scripts\python.exe</code>。Windows 的执行策略不允许激活时，用这种方式，不要修改组织策略。</li></ul>
-<p>随时想复查环境，运行（只检查，不安装）：</p>
-<cmd><mac>.venv/bin/python tools/doctor.py</mac><win>.\.venv\Scripts\python.exe tools\doctor.py</win></cmd></details>
 <details class="more"><summary>脚本会装哪些工具（参考）</summary>
 <div class="table wide"><table>
 <thead><tr><th>工具</th><th>要求</th><th>macOS</th><th>Windows</th><th>用在</th></tr></thead>
 <tbody>
-<tr><td>Python</td><td>3.11 或更高</td><td><code>brew install python@3.12</code></td><td><code>winget install -e --id Python.Python.3.12</code></td><td>全部 Lab</td></tr>
+<tr><td>Python</td><td>3.11+</td><td><code>brew install python@3.12</code></td><td><code>winget install -e --id Python.Python.3.12</code></td><td>全部 Lab</td></tr>
 <tr><td>Git</td><td>任意新版</td><td><code>brew install git</code></td><td><code>winget install -e --id Git.Git</code></td><td>克隆课程</td></tr>
-<tr><td>Node.js + npm</td><td>22 或更高</td><td><code>brew install node</code></td><td><code>winget install -e --id OpenJS.NodeJS.LTS</code></td><td>Lab 2、Copilot CLI</td></tr>
+<tr><td>Node.js + npm</td><td>22+</td><td><code>brew install node</code></td><td><code>winget install -e --id OpenJS.NodeJS.LTS</code></td><td>Lab 2、Copilot CLI</td></tr>
 <tr><td>FFmpeg / ffprobe</td><td>任意新版</td><td><code>brew install ffmpeg</code></td><td><code>winget install -e --id Gyan.FFmpeg</code></td><td>Lab 2</td></tr>
-<tr><td>Copilot CLI</td><td>已登录</td><td colspan="2"><code>npm install -g @github/copilot</code>，登录用 <code>copilot login</code></td><td>Python SDK 调用模型</td></tr>
+<tr><td>Copilot CLI</td><td>已登录</td><td colspan="2"><code>npm install -g @github/copilot</code>，登录 <code>copilot login</code></td><td>Python SDK 调用模型</td></tr>
 <tr><td>HyperFrames Skills</td><td>插件</td><td colspan="2"><code>copilot plugin marketplace add heygen-com/hyperframes</code> 和 <code>copilot plugin install hyperframes@hyperframes</code></td><td>Lab 2</td></tr>
 </tbody></table></div>
-<p>macOS 没有 Homebrew 时，脚本会停下并给出安装命令：<code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code>，装完新开终端再运行脚本。</p></details>
+<p>macOS 没有 Homebrew 时，脚本会停下并给出安装命令，装完新开终端再运行。</p></details>
 <details class="more os-win"><summary>Windows：winget 不可用时</summary>
-<p>脚本发现没有 winget 会停下，列出缺少的工具。按下面手动安装，装完<b>新开 PowerShell</b> 再运行脚本。</p>
-<p><b>Python</b>：下载官方安装包，安装时勾选 “Add python.exe to PATH”。</p>
-<ul><li>普通（Intel / AMD）电脑：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a></li>
-<li>ARM 电脑（例如骁龙处理器）：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">python-3.12.10-arm64.exe</a></li>
-<li>其他版本：<a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a></li></ul>
-<p><b>Git</b>：<a href="https://git-scm.com/download/win">git-scm.com/download/win</a>。<b>Node.js</b>：<a href="https://nodejs.org/">nodejs.org</a> 下载 LTS 安装包。</p>
-<p><b>FFmpeg</b>：较旧的 Windows 10 可改用 Chocolatey 安装（第一行只对当前窗口放开执行策略）：</p>
+<p>脚本发现没有 winget 会停下并列出缺少的工具。手动安装后<b>新开 PowerShell</b> 再运行 B3。</p>
+<ul><li><b>Python</b>：<a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe">python-3.12.10-amd64.exe</a>（ARM 电脑用 <a href="https://www.python.org/ftp/python/3.12.10/python-3.12.10-arm64.exe">arm64</a>），安装时勾选 <b>Add python.exe to PATH</b></li>
+<li><b>Git</b>：<a href="https://git-scm.com/download/win">git-scm.com/download/win</a>；<b>Node.js</b>：<a href="https://nodejs.org/">nodejs.org</a> 的 LTS 安装包</li>
+<li><b>FFmpeg</b>：较旧的 Windows 10 可用 Chocolatey：</li></ul>
 <cmd os="win">Set-ExecutionPolicy Bypass -Scope Process -Force
 iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
 choco install ffmpeg -y</cmd></details>
-<details class="more"><summary>脚本不能运行时：手动安装</summary>
-<p>例如组织策略连 <code>-ExecutionPolicy Bypass</code> 也不允许。先按上面的表装好系统工具，然后在课程根目录逐条运行。注意第二条：<b>确认 <code>.venv</code> 里有 Python 之后再往下做</b>。</p>
+<details class="more"><summary>脚本完全不能运行时：逐条手动安装</summary>
+<p>例如组织策略连 <code>-ExecutionPolicy Bypass</code> 也不允许。装好系统工具后，在课程根目录逐条运行。<mark>第二条必须输出路径（macOS）或 <code>True</code>（Windows）才能往下做。</mark></p>
 <cmd><mac>python3 -m venv .venv
 ls .venv/bin/python
 .venv/bin/python -m pip install -r requirements.txt
@@ -203,33 +158,56 @@ Test-Path .\.venv\Scripts\python.exe
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m playwright install chromium
 npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund
-copilot plugin marketplace add heygen-com/hyperframes
-copilot plugin install hyperframes@hyperframes
+copilot.cmd plugin marketplace add heygen-com/hyperframes
+copilot.cmd plugin install hyperframes@hyperframes
 .\.venv\Scripts\python.exe tools\probe.py
 .\.venv\Scripts\python.exe tools\doctor.py</win></cmd>
-<p>第二条必须输出路径（macOS）或 <code>True</code>（Windows）。如果不是，说明第一条没有建成 <code>.venv</code>，看 0.5 的报错表。在中国大陆可给 pip 加 <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code>，给 npm 加 <code>--registry https://registry.npmmirror.com</code>，并在装浏览器前设置 <code>PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright</code>（Windows：<code>$env:PLAYWRIGHT_DOWNLOAD_HOST = "https://npmmirror.com/mirrors/playwright"</code>）。</p></details>
+<p>在中国大陆可给 pip 加 <code>-i https://pypi.tuna.tsinghua.edu.cn/simple</code>，给 npm 加 <code>--registry https://registry.npmmirror.com</code>。</p></details>
 
-<h3 id="s0-5">0.5 登录 Copilot，看懂报错</h3>
-<p>检查表最后一项是“Copilot 登录 + gpt-6-luna”。它不通过，几乎都是因为 Copilot CLI 还没登录：</p>
+<h3 id="s0-3">0.3 核对检查表，登录 Copilot CLI</h3>
+<p>方式 A 或 B 跑完，最后都会打印一张检查表。<mark>12 项全部“通过”才算准备好。</mark></p>
+<out label="输出示例">[OK  ] 通过  Python (.venv)              3.12.16 · .venv
+[OK  ] 通过  Git                         git version 2.50.1
+[OK  ] 通过  Node.js 22+                 v26.13.0
+[OK  ] 通过  npm                         11.20.0
+[OK  ] 通过  FFmpeg                      ffmpeg version 9.0.2
+[OK  ] 通过  ffprobe                     ffprobe version 9.0.2
+[OK  ] 通过  Copilot CLI                 GitHub Copilot CLI 1.0.117-5
+[OK  ] 通过  Python 依赖 / packages      6 个包与 requirements.txt 一致
+[OK  ] 通过  Playwright Chromium         已安装 / installed
+[OK  ] 通过  Lab 2 npm 依赖 / packages   Lab2/Code/node_modules 已就绪
+[OK  ] 通过  HyperFrames Skills          hyperframes v0.9.104
+[OK  ] 通过  Copilot 登录 + gpt-6-luna   SDK 已登录，能调用 gpt-6-luna
+全部通过，可以开始 Lab 1。</out>
+<p>有“缺少”的项，照它下面的<b>“怎么办”</b>处理，然后<b>再运行一次同一条命令</b>（很快，已完成的会跳过）。最常见的是最后一项：Copilot CLI 没登录。</p>
 <cmd>copilot login</cmd>
-<p>在打开的官方页面用 0.0 登记的账号完成登录，然后<b>重新运行 0.4 的命令</b>（已完成的步骤会跳过，很快）。</p>
-<p class="why"><b>为什么</b>这一项证明 Python 程序能通过 Copilot SDK 调到模型。App 能用不代表 SDK 能用，Lab 1–4 的脚本走的是 SDK。</p>
-<div class="check"><b>检查</b>重新运行后，检查表 12 项全部通过。</div>
-<div class="table wide"><table><thead><tr><th>看到的报错</th><th>原因</th><th>怎么办</th></tr></thead><tbody>
-<tr><td><code>赋值表达式无效</code> / <code>InvalidLeftHandSide</code>，标红的是 <code>[string]$Dir = (Join-Path $HOME "Demo-GH"),</code></td><td>下载到了 2026-12-02 之前的旧版 <code>bootstrap.ps1</code>，开头的 BOM 让 PowerShell 读不懂参数</td><td>等几分钟重试 0.2 的原命令；仍报错就用 0.2 的“<a href="#s0-2-fallback">备用写法</a>”（<code>TrimStart([char]0xFEFF)</code>）</td></tr>
-<tr><td><code>.\.venv\Scripts\Activate.ps1 : 无法将“.\.venv\Scripts\Activate.ps1”项识别为 cmdlet…</code>，或 <code>.\.venv\Scripts\python.exe</code> 同样报错</td><td><code>.venv</code> 根本没有建成。最常见：刚用 winget 装了 Python，在同一个窗口里 <code>py</code> 还找不到，<code>py -3.12 -m venv .venv</code> 失败了但没注意到</td><td>运行 0.4 的一键脚本：它会刷新 PATH、找到 Python、删除建了一半的 <code>.venv</code> 并重建。手动排查时先运行 <code>Test-Path .\.venv\Scripts\python.exe</code>，结果应为 <code>True</code></td></tr>
-<tr><td><code>py : 无法将“py”项识别为 cmdlet…</code>，或 <code>Python was not found; run without arguments to install from the Microsoft Store</code></td><td>Python 刚装好、当前窗口还不知道；或者打开的是 Windows 自带的“应用商店 Python”占位程序</td><td>关掉 PowerShell 新开一个；或直接运行一键脚本，它会跳过应用商店占位程序，到 Python 的安装目录里找</td></tr>
-<tr><td><code>无法加载文件 …\setup.ps1，因为在此系统上禁止运行脚本</code></td><td>直接写了 <code>.\scripts\setup.ps1</code>，被执行策略拦下</td><td>用 0.4 的完整写法：<code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code>。组织策略仍然禁止时，用 0.4 的“手动安装”</td></tr>
-<tr><td><code>Not authenticated. Please authenticate first.</code></td><td>Copilot 还没登录，或账号还没有课程授权</td><td>运行 <code>copilot login</code> 用 0.0 登记的账号登录，再运行 0.4 的命令；仍不行就回到 0.0 点 Recheck status</td></tr>
-<tr><td><code>SDK protocol version mismatch: SDK supports versions 3-3, but server reports version 4</code></td><td>课程代码是 2026-11-29 之前的旧版本，会去调用电脑上自动升级过的全局 <code>copilot</code></td><td>在课程根目录运行 <code>git pull</code>，再运行 0.4 的命令。不需要降级 CLI</td></tr>
-<tr><td><code>cd: no such file or directory: 。。</code></td><td>输入法在中文状态，打出了全角句号</td><td>敲命令前把输入法切到英文；返回上一级是 <code>cd ..</code>（两个半角点）</td></tr>
-</tbody></table></div>
+<p class="why"><b>为什么</b>最后一项证明 Python 程序能通过 Copilot SDK 调到模型。<b>App 已登录不代表 CLI 已登录</b>，而 Lab 1–4 的脚本走的是 SDK + CLI。</p>
+<div class="key"><b>重点 · 新开终端</b>每次新开终端，<mark>先进入课程根目录</mark>，再用 <code>.venv</code> 里的 Python：
+<ul><li><b>先激活</b>：macOS <code>source .venv/bin/activate</code>；Windows <code>.\.venv\Scripts\Activate.ps1</code>。提示符前出现 <code>(.venv)</code> 后，手册里的 <code>python</code> 就能直接用。</li>
+<li><b>或不激活</b>：把 <code>python</code> 换成完整路径，macOS <code>.venv/bin/python</code>，Windows <code>.\.venv\Scripts\python.exe</code>。</li></ul>
+新终端不会自动用上 <code>.venv</code>；看到 <code>No module named …</code> 基本都是这个原因，<b>不要用 pip 往系统 Python 里补装</b>。</div>
+<p>随时想复查环境（只检查，不安装）：</p>
+<cmd><mac>.venv/bin/python tools/doctor.py</mac><win>.\.venv\Scripts\python.exe tools\doctor.py</win></cmd>
 <aside class="feature"><span class="tag">CLI 功能</span><h4>Copilot CLI 与 Python SDK <span class="it">CLI &amp; SDK</span></h4>
-<ul><li>Python 的 <code>github-copilot-sdk</code> 不直接连云端：它在后台启动一个 Copilot 运行时，通过标准输入输出（stdio）和它对话。课程代码使用 SDK 自带并与之匹配的运行时（首次运行时自动下载），所以全局 <code>copilot</code> 自动升级也不会让脚本报协议不匹配。登录沿用 <code>copilot login</code> 的账号。</li>
-<li>App 和 CLI 共用 <code>~/.copilot</code> 目录（Windows 为 <code>%USERPROFILE%\.copilot</code>）：会话记录在 <code>session-state/</code>，插件、Skills、扩展也在这里。用 CLI 装的插件，App 不用重启就能看到（Lab 2 会用到）。</li>
-<li>课程的 <code>tools/agent.py</code> 给每个会话只开放“完成任务”一个工具，禁止它浏览网页、读写文件或创建子 Agent，并且不在模型不可用时偷偷换模型。</li></ul></aside>
+<ul><li>Python 的 <code>github-copilot-sdk</code> 在后台启动一个 Copilot 运行时，通过标准输入输出（stdio）和它对话。课程用 SDK 自带的匹配版本，全局 <code>copilot</code> 自动升级也不会报协议不匹配。登录沿用 <code>copilot login</code> 的账号。</li>
+<li>App 和 CLI 共用 <code>~/.copilot</code>（Windows 为 <code>%USERPROFILE%\.copilot</code>）：会话记录、插件、Skills、扩展都在这里。用 CLI 装的插件，App 不用重启就能看到。</li>
+<li>课程的 <code>tools/agent.py</code> 只给每个会话开放“完成任务”一个工具，并且不在模型不可用时偷偷换模型。</li></ul></aside>
 
-<h3 id="s0-6">0.6 在 App 添加课程文件夹</h3>
+<h3 id="s0-4">0.4 常见报错速查</h3>
+<p>先看检查表的“怎么办”；终端里出现下面这些关键词时，按右侧处理。</p>
+<div class="table wide err"><table><thead><tr><th>看到的关键词</th><th>原因</th><th>怎么办</th></tr></thead><tbody>
+<tr><td>运行 <code>copilot</code> 时“<b>禁止运行脚本</b>”（<code>copilot.ps1</code>）</td><td>Windows 默认不允许运行 <code>.ps1</code>，而 npm 装的 copilot 就是 <code>copilot.ps1</code></td><td>运行一次 <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>（只影响你自己）。新版安装脚本会自动设置。组织策略不允许时，改写 <code>copilot.cmd login</code></td></tr>
+<tr><td>运行 <code>setup.ps1</code> 时“<b>禁止运行脚本</b>”</td><td>直接写了 <code>.\scripts\setup.ps1</code></td><td>用完整写法：<code>powershell -ExecutionPolicy Bypass -File scripts\setup.ps1</code></td></tr>
+<tr><td><code>No module named pytest</code> / <code>playwright</code></td><td>当前终端用的是系统 Python，不是 <code>.venv</code>；或者终端开在 App 的 worktree 目录（路径含 <code>copilot-worktrees</code>），那里没有 <code>.venv</code></td><td>回到课程根目录，按 0.3“新开终端”激活或用完整路径。会话按 0.6 改成 <b>Current checkout</b></td></tr>
+<tr><td><code>Activate.ps1</code> 或 <code>python.exe</code> <b>无法识别</b></td><td><code>.venv</code> 没建成（常见于刚用 winget 装完 Python，当前窗口找不到 <code>py</code>）</td><td>再运行一次安装脚本，它会刷新 PATH 并重建 <code>.venv</code></td></tr>
+<tr><td><code>py</code> 无法识别 / <b>Python was not found</b></td><td>Python 刚装好、当前窗口不知道；或打开了应用商店的 Python 占位程序</td><td>新开 PowerShell；或直接再运行安装脚本</td></tr>
+<tr><td>赋值表达式无效 / <code>InvalidLeftHandSide</code></td><td>下载到了旧版 <code>bootstrap.ps1</code></td><td>等几分钟重试；仍报错用 0.2 的<a href="#s0-2-fallback">备用写法</a></td></tr>
+<tr><td><code>Not authenticated</code></td><td>Copilot CLI 没登录，或账号还没有课程授权</td><td><code>copilot login</code>，再运行安装命令；仍不行回 0.0 点 Recheck status</td></tr>
+<tr><td><code>SDK protocol version mismatch</code></td><td>课程代码是 2026-11-29 之前的旧版</td><td>课程根目录 <code>git pull</code>，再运行安装命令</td></tr>
+<tr><td><code>cd: no such file … 。。</code></td><td>输入法在中文状态，打出了全角句号</td><td>切到英文输入法，返回上一级是 <code>cd ..</code></td></tr>
+</tbody></table></div>
+
+<h3 id="s0-5">0.5 在 App 添加课程文件夹</h3>
 <p>在 App 左侧 <b>Sessions</b> 旁点 <b>+</b>，选择 <b>Add local folder or repository</b>，在弹出的“Select folder or repository”里选中 <code>Demo-GH/gh_app_workshop</code>，点 <b>Open</b>。</p>
 <p class="why"><b>为什么</b>App 只能改它“打开”的文件夹。打开课程根目录后，Agent 才能读到四个 Lab 的代码。</p>
 <shot n="0.6a-plus-menu"><b>+</b> 菜单的四个选项：Chat、Add from GitHub、Add from URL、Add local folder or repository。</shot>
@@ -240,7 +218,7 @@ copilot plugin install hyperframes@hyperframes
 <li><b>Projects</b>：可选的项目分组，不会克隆代码。本课程不需要。</li>
 <li><b>注意</b>：左上角的 <b>New</b> 会开一个不挂文件夹的空白会话（Chat）。<b>每个 Lab 都要从 Sessions 里 <code>gh_app_workshop</code> 的 + 开始</b>，否则 Agent 看不到课程文件。</li></ul></aside>
 
-<h3 id="s0-7">0.7 设置模式、权限和工作位置</h3>
+<h3 id="s0-6">0.6 设置模式、权限和工作位置</h3>
 <p>在 New session 里依次检查输入框下方的按钮。</p>
 <h4>模式（Mode）</h4>
 <p>点模式按钮（默认显示 <code>Interactive</code>），弹出三种模式。输入框的边框颜色会跟着变：Interactive 灰色、Plan 蓝色、Autopilot 绿色。</p>
@@ -258,14 +236,15 @@ copilot plugin install hyperframes@hyperframes
 <shot n="0.7c3-where-to-work-default">Where to work：<b>默认是 New worktree，要改成 Current checkout</b>。</shot>
 <shot n="0.7c3b-current-checkout">改好后：<code>gh_app_workshop</code> · <code>This computer</code> · <code>Current checkout</code>。</shot>
 <p class="why"><b>为什么</b>New worktree 会为每个会话复制一份独立目录；课程要在你克隆的这一份上直接修改、运行和验收，所以用 Current checkout。</p>
+<div class="key"><b>重点 · 每次新开会话</b>发送前核对三样：文件夹是 <code>gh_app_workshop</code>；Where to work 是 <mark>Current checkout</mark>（不是 New worktree）；模式边框颜色是这个 Lab 要的。选成 New worktree 时，会话在 <code>copilot-worktrees</code> 下的副本里工作，那里没有 <code>.venv</code>，测试会报 <code>No module named …</code>。</div>
 <aside class="feature"><span class="tag">App 功能</span><h4>三种模式与“模式记忆” <span class="it">modes</span></h4>
 <ul><li><b>Interactive</b>：一步一停，适合方向未定时边做边看。</li>
 <li><b>Plan</b>：先调研、写计划（<code>plan.md</code>），你批准之前不改任何文件。适合需求模糊、牵涉面广、改错代价高的任务（Lab 2）。</li>
 <li><b>Autopilot</b>：边界清楚时连续执行到底（Lab 1、3、4）。</li>
-<li><b>新会话会沿用上一个会话的模式。</b>实跑中 Lab 1 用了 Autopilot，Lab 2 新会话默认就是 Autopilot；Lab 2 用了 Plan，Lab 3 新会话默认就是 Plan。<b>每次发送前看一眼边框颜色。</b></li>
+<li><b>新会话会沿用上一个会话的模式。</b>实跑中 Lab 1 用了 Autopilot，Lab 2 新会话默认就是 Autopilot；Lab 2 用了 Plan，Lab 3 新会话默认就是 Plan。<mark>每次发送前看一眼边框颜色。</mark></li>
 <li><b>Where to work</b> 和 <b>Run on</b> 会被记住；Current checkout 下所有会话共用同一份工作目录，所以 Changes 面板显示的是整个文件夹的改动，不只是当前会话的（Lab 3 会看到）。</li></ul></aside>
 
-<h3 id="s0-8">0.8 看一眼 Customize（只看不装）</h3>
+<h3 id="s0-7">0.7 看一眼 Customize（只看不装）</h3>
 <p>点左侧 <b>Customize</b>，在 <b>Browse</b> 和 <b>Installed</b> 两个页签之间切换，右上角的类型筛选有 MCP、Plugins、Skills、Extensions、Canvas。</p>
 <shot n="0.7d-customize">Customize · Browse：按 Plan、Build、Review、Test 等分类浏览可安装的能力。</shot>
 <shot n="0.7d-customize-installed">Installed：已装的 Plugins、Extensions、Canvas（内置 Editor、Browser、Terminal）和 Skills。</shot>
@@ -277,10 +256,10 @@ copilot plugin install hyperframes@hyperframes
 <tr><td>Extensions</td><td>给 App 增加新能力（例如自定义 Canvas）</td><td>Lab 4 安装会话级扩展</td></tr>
 <tr><td>MCP</td><td>把外部数据和工具接给模型</td><td>不使用</td></tr></tbody></table></div></aside>
 
-<h3 id="s0-9">0.9 完成检查</h3>
+<h3 id="s0-8">0.8 完成检查</h3>
 <div class="done-list"><span class="eyebrow">第 0 章完成标准</span><ul>
 <li>App 的模型列表里有 GPT-6 Luna</li>
-<li>0.4 的检查表 12 项全部通过（含 Copilot 登录和 gpt-6-luna）</li>
+<li>0.3 的检查表 12 项全部通过（含 Copilot 登录和 gpt-6-luna）</li>
 <li><code>Demo-GH/gh_app_workshop</code> 已克隆，里面有 Lab1–Lab4</li>
 <li>App 的 Sessions 下有 <code>gh_app_workshop</code>；设置为 This computer · Current checkout · Approve all</li>
 </ul></div>
@@ -313,12 +292,12 @@ copilot plugin install hyperframes@hyperframes
 <shot n="1.2-prompt-input">粘贴后的输入框。用 <kbd>Shift</kbd>+<kbd>Return</kbd> 换行，<kbd>Return</kbd> 发送。</shot>
 
 <h3 id="s1-3">1.3 第一次发送：信任仓库</h3>
-<p>第一次在这个文件夹发送任务时，App 会问 <b>Trust the gh_app_workshop repository?</b>。确认来源是你在 0.3 克隆的课程仓库，选 <b>A. Always trust gh_app_workshop</b>（<kbd>⌘</kbd>+<kbd>Return</kbd>）。</p>
+<p>第一次在这个文件夹发送任务时，App 会问 <b>Trust the gh_app_workshop repository?</b>。确认来源是你在 0.2 克隆的课程仓库，选 <b>A. Always trust gh_app_workshop</b>（<kbd>⌘</kbd>+<kbd>Return</kbd>）。</p>
 <p class="why"><b>为什么</b>仓库里可能带有配置、hooks、扩展和插件，它们能运行代码。只有信任之后，Agent 才能执行命令；跳过信任，Autopilot 的每条命令都会被拒绝。</p>
 <shot n="1.3-trust-dialog">信任对话框：A. Always trust gh_app_workshop / B. Skip for now。</shot>
 <aside class="feature"><span class="tag">App 功能</span><h4>仓库信任与工具权限 <span class="it">two separate gates</span></h4>
 <ul><li><b>仓库信任</b>决定“这个仓库里的配置和扩展能不能运行”，按仓库记住。</li>
-<li><b>Tool permissions</b>（0.7）决定“Agent 每次用工具时要不要问你”。</li>
+<li><b>Tool permissions</b>（0.6）决定“Agent 每次用工具时要不要问你”。</li>
 <li>两者独立：只信任你看过、认可来源的仓库。</li></ul></aside>
 
 <h3 id="s1-4">1.4 看它怎么干活</h3>
@@ -380,8 +359,11 @@ copilot plugin install hyperframes@hyperframes
 <shot n="1.10a-browser-menu-no-viewport">App 浏览器的 … 菜单：没有设备或视口切换项。</shot>
 
 <h3 id="s1-11">1.11 在终端跑规则测试</h3>
-<p>新开一个终端，进入课程根目录并激活 <code>.venv</code>（或把 <code>python</code> 换成 <code>.venv</code> 里的完整路径，见 0.4 的“以后怎么运行课程里的 Python 脚本”），运行：</p>
-<cmd>python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</cmd>
+<p>新开一个终端，<mark>先回到课程根目录</mark>，用 <code>.venv</code> 里的 Python 运行（下面已写成完整路径，不用激活）：</p>
+<cmd><mac>cd ~/Demo-GH/gh_app_workshop
+.venv/bin/python -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</mac><win>Set-Location "$HOME\Demo-GH\gh_app_workshop"
+.\.venv\Scripts\python.exe -m pytest -q tests/test_labs.py -k "initial_board or rules or horse or cannon or flying or crossed or stalemate"</win></cmd>
+<div class="note"><b>报 No module named pytest？</b>说明用的不是 <code>.venv</code> 的 Python，或终端开在了 App 的 worktree 目录（路径含 <code>copilot-worktrees</code>）。回到课程根目录再运行上面的命令，见 0.3 的“新开终端”。</div>
 <p class="why"><b>为什么</b>点几下只能覆盖几种走法；测试覆盖马腿、象眼、炮架、将帅照面、困毙等全部规则。</p>
 <div class="check"><b>检查</b>本次实跑：<b>19 passed</b>。</div>
 <div class="done-list"><span class="eyebrow">Lab 1 完成标准</span><ul>
@@ -408,9 +390,9 @@ copilot plugin install hyperframes@hyperframes
 <p><b>代码架构：</b>官方网页和技术规格先变成带哈希的来源记录（<code>source.json</code>、<code>facts.json</code>）；分镜和旁白写在 <code>story-*.json</code>、<code>narration-*.txt</code>；<code>video.py prepare</code> 准备图片和字体，<code>voice</code> 合成 MP3 和 SRT；<code>film/</code> 里是用 HTML 写的 6 个镜头（composition）；HyperFrames CLI 负责 <code>check</code> 和 <code>render</code>；<code>video.py probe</code> 用 ffprobe 验收成片规格。</p>
 
 <h3 id="s2-0">2.0 先教会 Copilot 做视频：安装 HyperFrames Skills</h3>
-<p>0.4 的一键脚本已经装好 HyperFrames Skills 和 Lab 2 的 npm 依赖（检查表里的“HyperFrames Skills”“Lab 2 npm 依赖”两项）。在终端确认一下：</p>
+<p>0.2 的安装命令已经装好 HyperFrames Skills 和 Lab 2 的 npm 依赖（检查表里的“HyperFrames Skills”“Lab 2 npm 依赖”两项）。在终端确认一下：</p>
 <cmd>copilot plugin list</cmd>
-<p>当时加了跳过参数（<code>--skip-skills</code> / <code>-SkipSkills</code>）的，现在在课程根目录重新运行 0.4 的命令、不加这个参数，就会补装。脚本内部执行的是下面几条，供了解或手动安装：</p>
+<p>当时加了跳过参数（<code>--skip-skills</code> / <code>-SkipSkills</code>）的，现在在课程根目录重新运行 0.2 的安装命令、不加这个参数，就会补装。脚本内部执行的是下面几条，供了解或手动安装：</p>
 <cmd>copilot plugin marketplace add heygen-com/hyperframes
 copilot plugin install hyperframes@hyperframes
 npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
@@ -435,8 +417,8 @@ npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <li>CLI 装的插件写在 <code>~/.copilot</code> 下，App 直接读取，所以装完 App 里就有。</li></ul></aside>
 
 <h3 id="s2-1">2.1 新开会话，切到 Plan</h3>
-<p>从 Sessions 下 <code>gh_app_workshop</code> 的 <b>+</b> 新开会话。<b>先看模式按钮</b>：因为上一个会话（Lab 1）用的是 Autopilot，新会话默认也是 Autopilot。打开模式菜单，选 <b>Plan</b>，确认边框变蓝。</p>
-<p class="why"><b>为什么</b>做视频涉及来源核对、素材下载、旁白、渲染多个环节，改错代价高。Plan 模式先交方案、不改文件，你看清楚再放行。忘了切模式，就不会出现审阅面板。</p>
+<p>从 Sessions 下 <code>gh_app_workshop</code> 的 <b>+</b> 新开会话。<b>先看模式按钮</b>：因为上一个会话（Lab 1）用的是 Autopilot，新会话默认也是 Autopilot。打开模式菜单，<mark>选 Plan，确认边框变蓝</mark>。</p>
+<p class="why"><b>为什么</b>做视频涉及来源核对、素材下载、旁白、渲染多个环节，改错代价高。Plan 模式先交方案、不改文件，你看清楚再放行。<mark>忘了切模式，就不会出现审阅面板。</mark></p>
 <shot n="2.1a-new-session-default-mode">新会话默认沿用了 Autopilot（绿色边框）。</shot>
 <shot n="2.1c-plan-blue">切到 Plan 后：蓝色边框，提示文字 “Plan a task…”。</shot>
 
@@ -458,7 +440,7 @@ npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <shot n="2.3-review-plan">Review plan 面板：A / B / C 三个选项，右下角是 Cancel（Esc）和 Continue（↩）。</shot>
 <p class="why"><b>为什么</b>这是 Plan 模式的价值所在：方向错了，在第一次改文件之前改最便宜。看不满意就选 C，写下修改意见再 Continue，让它改计划。</p>
 <div class="note"><b>说明</b>每次规划时 Agent 问的问题可能不同：一次问“声音方案”，另一次先问“故事路线”。选和需求一致的选项即可，拿不准就选它推荐的。</div>
-<div class="warn"><b>注意</b><kbd>Esc</kbd> 是面板上 <b>Cancel</b> 的快捷键。审阅面板出现时不要按 <kbd>Esc</kbd>，也不要去点麦克风等其他按钮，否则面板会被关掉，对话里显示 “Plan not approved”。万一发生：手动把模式切到 <b>Autopilot</b>，再发送 2.4 的执行提示词，效果相同（本次实跑就是这样恢复的）。</div>
+<div class="warn"><b>注意</b><kbd>Esc</kbd> 是面板上 <b>Cancel</b> 的快捷键。<mark>审阅面板出现时不要按 Esc</mark>，也不要去点麦克风等其他按钮，否则面板会被关掉，对话里显示 “Plan not approved”。万一发生：手动把模式切到 <b>Autopilot</b>，再发送 2.4 的执行提示词，效果相同（本次实跑就是这样恢复的）。</div>
 
 <h3 id="s2-4">2.4 执行（仅在没有自动开始时发送）</h3>
 <p>选 A 后通常会直接开始执行。只有没开始、或面板被关掉时，才在同一会话（Autopilot）发送：</p>
@@ -509,7 +491,7 @@ npm ci --prefix Lab2/Code --ignore-scripts --no-audit --no-fund</cmd>
 <p><b>代码架构：</b><code>tools/fetch_sources.py</code> 抓取年报表格并记录 sha256；<code>finance.py</code> 的 <code>dataset()</code> 解析并核对、<code>view()</code> 计算筛选后的卡片；<code>analyze.py</code> 开一个受限的 SDK 会话写 3 条观察，存进 <code>output/analysis.json</code>；<code>app.py</code> 在 8013 端口提供 <code>/api/data</code> 和 <code>/api/analysis</code>。</p>
 
 <h3 id="s3-1">3.1 新开会话，切回 Autopilot</h3>
-<p>从 <code>gh_app_workshop</code> 的 <b>+</b> 新开会话。<b>这次默认是 Plan</b>（沿用 Lab 2），把模式切回 <b>Autopilot</b>，再粘贴：</p>
+<p>从 <code>gh_app_workshop</code> 的 <b>+</b> 新开会话。<b>这次默认是 Plan</b>（沿用 Lab 2），<mark>把模式切回 Autopilot（绿色边框）</mark>，再粘贴：</p>
 <shot n="3.1a-new-session-default-plan">新会话默认是 Plan（蓝色边框），要切回 Autopilot。</shot>
 <prompt k="lab3-brief"></prompt>
 <p class="why"><b>为什么</b>“一个 Agent”不是界面上只画一个头像：参考代码只给分析会话一个“完成任务”工具，它无法创建子 Agent、上网或改文件，只能解释 Python 给它的数字。</p>
@@ -680,4 +662,5 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</cmd>
 <h3 id="a-version">G · 版本与实跑记录</h3>
 <p>实跑时间 2026-11-25 至 11-26（美国太平洋时间），Mac mini（Apple 芯片，macOS）。GitHub Copilot App（当日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 插件 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。课程仓库 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截图中的账号名、会话 ID 和本机路径已打码，macOS 菜单栏已裁掉。</p>
 <p>2026-11-29 更新：新增 0.0（Launchpad 加入课程团队）；补充 Windows 与国内镜像的安装方法（感谢同事实跑反馈）；修复全局 Copilot CLI 升级后 SDK 协议不匹配的问题，并加入 0.5 报错对照表。</p>
+<p>2026-12-02 更新：第 0 章重新编排：0.2 改为“方式 A 一条命令 / 方式 B 分步做”二选一，原 0.3、0.4 并入 0.2；检查表与登录为 0.3，报错速查为 0.4，App 设置顺延为 0.5–0.8。安装脚本会自动登录 Copilot CLI，并在 Windows 上为当前用户设置 RemoteSigned 执行策略，解决 <code>copilot</code> 被禁止运行的问题；补充 worktree 中 <code>No module named pytest</code> 的排障（感谢学员实跑反馈）。</p>
 <p>2026-12-01 更新：第 0 章改为“一条命令从零装好”：粘贴一行即可批量安装 Git、Python、Node.js、FFmpeg、克隆课程并装好其余部分（分步做法保留在 0.3、0.4）。课程仓库新增 <code>scripts/bootstrap.sh</code>、<code>scripts/bootstrap.ps1</code>、<code>scripts/setup.sh</code>、<code>scripts/setup.ps1</code> 和自检 <code>tools/doctor.py</code>，解决 Windows 上 winget 装完 Python 后同一窗口找不到、<code>.venv</code> 没建成却没发现的问题（感谢学员实跑反馈）。Windows 脚本按 PowerShell 5.1 写成，尚未在 Windows 实机截图。</p>
