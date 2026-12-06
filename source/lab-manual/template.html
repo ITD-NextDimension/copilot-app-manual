@@ -117,6 +117,11 @@ h4.opt-h { display: flex; align-items: center; gap: 10px; margin-top: 26px; padd
 .roadmap td:first-child { font-family: var(--mono); white-space: nowrap; }
 .err td:first-child { font-weight: 500; }
 @media (max-width: 640px) { .route { grid-template-columns: 1fr; } }
+/* required inputs: a red-ink tag readers can't skim past */
+.req { display: inline-block; font: 700 11px var(--mono); letter-spacing: .08em; color: #FFF; background: #A3342C; border-radius: 4px; padding: 1px 7px; margin-right: 6px; vertical-align: 1px; }
+ol.must { margin: 6px 0 2px; padding-left: 1.4em; }
+ol.must li { margin: 4px 0; }
+.fill td:first-child { white-space: nowrap; }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; margin: 14px 0 20px; max-width: 78ch; }
 .feature .tag { font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 .feature h4 { margin: 4px 0 6px; font-size: 16.5px; }

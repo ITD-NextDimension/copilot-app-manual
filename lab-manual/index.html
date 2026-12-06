@@ -117,6 +117,11 @@ h4.opt-h { display: flex; align-items: center; gap: 10px; margin-top: 26px; padd
 .roadmap td:first-child { font-family: var(--mono); white-space: nowrap; }
 .err td:first-child { font-weight: 500; }
 @media (max-width: 640px) { .route { grid-template-columns: 1fr; } }
+/* required inputs: a red-ink tag readers can't skim past */
+.req { display: inline-block; font: 700 11px var(--mono); letter-spacing: .08em; color: #FFF; background: #A3342C; border-radius: 4px; padding: 1px 7px; margin-right: 6px; vertical-align: 1px; }
+ol.must { margin: 6px 0 2px; padding-left: 1.4em; }
+ol.must li { margin: 4px 0; }
+.fill td:first-child { white-space: nowrap; }
 .feature { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 16px 18px; margin: 14px 0 20px; max-width: 78ch; }
 .feature .tag { font: 500 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); }
 .feature h4 { margin: 4px 0 6px; font-size: 16.5px; }
@@ -223,21 +228,37 @@ details.more p, details.more li { font-size: 14.5px; }
 <h3 id="zh-s0-0">0.0 用 Launchpad 把你的 GitHub 账号加入课程团队</h3>
 <p>课程用的 Copilot 授权和 GPT-6 Luna 来自 ITD 的 GitHub 企业。先在 Launchpad 登记你的 GitHub 用户名，系统会把你加入课程团队。</p>
 <p class="why"><b>为什么</b>你的个人 GitHub 账号默认没有课程的 Copilot 授权和模型。加入团队后，后面安装的 App 和 CLI 才能用这个账号调用 GPT-6 Luna。</p>
-<ol><li><b>准备 GitHub 账号</b>：没有的话先在 <a href="https://github.com/signup">github.com/signup</a> 注册。登录 github.com 后，点右上角头像，菜单顶部显示的就是你的<b>用户名</b>（不是邮箱，也不是显示名）。</li>
-<li><b>登录 Launchpad</b>：打开 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，填三项后点 <b>Sign in</b>：
-<ul><li><b>Workshop ID</b>：本场工作坊的编号，由讲师提供。</li>
-<li><b>Student ID</b>：讲师分配给你个人的编号（形如 <code>student-001</code>），每人一个，不要和别人共用。</li>
-<li><b>Invite code</b>：讲师提供的邀请码。</li></ul></li></ol>
+<div class="key"><b>重点 · 这一步有 4 处必填，漏一处后面全部用不了</b>
+<ol class="must"><li><span class="req">必填</span>Launchpad 登录的 <mark>Workshop ID、Student ID、Invite code</mark>（讲师提供）</li>
+<li><span class="req">必填</span>Get GitHub Copilot 页的 <mark>GitHub username</mark>（是用户名，不是邮箱）</li>
+<li><span class="req">必做</span>到邮箱或 github.com 通知里 <mark>Accept 邀请</mark></li>
+<li><span class="req">必做</span>等一两分钟点 <mark>Recheck status</mark>，直到显示 Team membership active</li></ol></div>
+
+<p><b>第 1 步 · 准备 GitHub 账号。</b>已有账号的，登录 github.com，点右上角头像，菜单顶部显示的就是你的<b>用户名</b>（不是邮箱，也不是显示名），记下来。</p>
+<div class="warn"><b>还没有账号？</b>打开 <a href="https://github.com/signup">github.com/signup</a> 注册。<mark>页面显示 blocked 或打不开时，改用浏览器的无痕 / InPrivate 窗口打开</mark>：Edge、Chrome 按 <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>N</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>，Safari 按 <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>N</kbd>，在新窗口里粘贴 <code>github.com/signup</code>。仍然被拦，就用手机流量或手机浏览器注册。注册要验证邮箱，请用你现场能收信的邮箱。</div>
+
+<p><b>第 2 步 · 登录 Launchpad。</b>打开 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，三项都填好后点 <b>Sign in</b>：</p>
+<div class="table fill"><table><thead><tr><th>字段</th><th>填什么</th><th>从哪来</th></tr></thead><tbody>
+<tr><td><span class="req">必填</span><b>Workshop ID</b></td><td>本场工作坊的编号</td><td>讲师</td></tr>
+<tr><td><span class="req">必填</span><b>Student ID</b></td><td>你个人的编号，形如 <code>student-001</code>。<mark>每人一个，不要和别人共用</mark></td><td>讲师分配</td></tr>
+<tr><td><span class="req">必填</span><b>Invite code</b></td><td>邀请码</td><td>讲师</td></tr>
+</tbody></table></div>
 <figure class="shot"><img src="../img/lab-manual/0.0a-launchpad-sign-in-focus.webp" alt="Launchpad 登录页：Workshop ID、Student ID、Invite code（学员编号已打码）。" loading="lazy"><figcaption>Launchpad 登录页：Workshop ID、Student ID、Invite code（学员编号已打码）。</figcaption></figure>
-<ol start="3"><li><b>进入课程</b>：登录后看到欢迎页和课程卡片 <b>GitHub Copilot App 实操课程</b>。<b>Read course</b> 打开的就是本手册；点 <b>GitHub Copilot</b> 进入账号登记页。</li></ol>
+<p><b>第 3 步 · 进入课程。</b>登录后看到欢迎页和课程卡片 <b>GitHub Copilot App 实操课程</b>。<b>Read course</b> 打开的就是本手册；点 <b>GitHub Copilot</b> 进入账号登记页。</p>
 <figure class="shot"><img src="../img/lab-manual/0.0b-launchpad-dashboard-focus.webp" alt="欢迎页：课程卡片下有 Read course 和 GitHub Copilot 两个入口。" loading="lazy"><figcaption>欢迎页：课程卡片下有 Read course 和 GitHub Copilot 两个入口。</figcaption></figure>
-<ol start="4"><li><b>登记 GitHub 用户名</b>：在 <b>Get GitHub Copilot</b> 页的 <b>GitHub username</b> 填入第 1 步看到的用户名并提交。成功后显示 <b>Team membership active</b>，左侧是你加入的企业（<code>miruth</code>）和团队（<code>ent:itd</code>）。</li>
-<li><b>接受邀请</b>：如果 GitHub 给你发了企业或组织的邀请（邮箱或 github.com 右上角通知），点开并 <b>Accept</b>。</li>
-<li><b>确认授权</b>：页面提示团队成员身份不等于已经分到 Copilot 席位。等一两分钟后点 <b>Recheck status</b>，再按 0.1 在 App 里确认能看到 GPT-6 Luna。</li></ol>
+<p><b>第 4 步 · <span class="req">必填</span>登记 GitHub 用户名。</b>在 <b>Get GitHub Copilot</b> 页的 <b>GitHub username</b> 填入第 1 步的用户名并提交。成功后显示 <b>Team membership active</b>，左侧是企业（<code>miruth</code>）和团队（<code>ent:itd</code>）。</p>
+<p><b>第 5 步 · <span class="req">必做</span>接受邀请。</b>GitHub 会把企业或组织的邀请发到你的邮箱和 github.com 右上角的通知里，点开并 <b>Accept</b>。<mark>不点 Accept，就分不到 Copilot 席位。</mark></p>
+<p><b>第 6 步 · <span class="req">必做</span>确认授权。</b>团队成员身份不等于已经分到席位。等一两分钟点 <b>Recheck status</b>，再按 0.1 在 App 里确认能看到 GPT-6 Luna。</p>
 <figure class="shot"><img src="../img/lab-manual/0.0c-launchpad-copilot-focus.webp" alt="Get GitHub Copilot 页：GitHub enterprise = miruth，Team = ent:itd，状态 Team membership active（用户名已打码）。" loading="lazy"><figcaption>Get GitHub Copilot 页：GitHub enterprise = miruth，Team = ent:itd，状态 Team membership active（用户名已打码）。</figcaption></figure>
 <div class="check"><b>检查</b>页面显示 <b>Team membership active</b>；之后在 0.1 用<b>同一个</b> GitHub 账号登录 App，模型列表里有 GPT-6 Luna。</div>
-<div class="warn"><b>注意</b>用户名填错或绑定了别的账号，页面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，请找讲师重置绑定。<b>Retry same account</b> 只会对同一个账号重新提交。</div>
-<div class="note"><b>多个组织</b>如果你的 GitHub 账号同时属于其他有 Copilot 的组织，App 可能提示 “Billing setup required” 或 usage blocked。打开 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，在 <b>Usage billed to</b> 选 <b>miruth</b> 后重试。</div>
+<div class="warn"><b>填错了用户名</b>页面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，请找讲师重置绑定。<b>Retry same account</b> 只会对同一个账号重新提交。</div>
+
+<h4 id="zh-s0-0-org">已有公司或其他组织的 Copilot：切换到课程的计费</h4>
+<p>你的 GitHub 账号如果已经属于别的有 Copilot 的组织（例如公司），加入课程后就同时有两份授权。App 可能提示 <b>Billing setup required</b> 或 usage blocked，或者用的是公司的模型列表、看不到 GPT-6 Luna。按下面切换：</p>
+<ol><li>打开 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>。</li>
+<li>在 <b>Usage billed to</b> 选 <mark>miruth</mark>。</li>
+<li>回到 App，<b>退出 App 再重新打开</b>，在模型菜单确认有 GPT-6 Luna。终端里已登录的 Copilot CLI 用的是同一个账号，不用重新登录。</li></ol>
+<div class="note"><b>课后</b>回公司项目时，把 <b>Usage billed to</b> 改回公司的组织。公司不允许账号加入外部企业时，用无痕窗口另注册一个个人账号参加课程，在 0.1 和 0.3 都用这个新账号登录。</div>
 
 <h3 id="zh-s0-1">0.1 安装并登录 App，确认有 GPT-6 Luna</h3>
 <p>从 <a href="https://gh.io/app">gh.io/app</a> 下载 GitHub Copilot App，用 0.0 里登记的那个 GitHub 账号登录。点左上角 <b>New</b>，再点输入框下方的模型按钮（显示为 <code>GPT-6 Luna · Medium</code> 之类），展开 <b>Model</b>。</p>
@@ -258,12 +279,13 @@ details.more p, details.more li { font-size: 14.5px; }
 </div>
 <div class="key"><b>重点</b>两种方式结果完全一样，<mark>只做一种</mark>。都可以放心重复运行，已完成的部分会跳过。做完后统一进入 0.3。</div>
 
+<div class="key" id="zh-s0-2-noadmin"><b>重点 · 没有管理员权限</b><ul><li><b>Windows</b>：<mark>不用做任何事，照常运行方式 A</mark>。脚本发现账号不是管理员，会把 Python、Git、Node.js、FFmpeg 都装到你自己的用户目录，不弹管理员确认。账号是管理员但拿不到确认密码时，在命令后加 <code>-NoAdmin</code>（写法见下方“参数”）。</li><li><b>macOS</b>：第一次装 Homebrew <mark>必须用管理员账号</mark>。不是管理员时脚本会停下，并打印两行命令；请 IT 或有管理员账号的同事在这台 Mac 上运行，之后你再运行方式 A。</li></ul></div>
 <h4 class="opt-h"><span class="badge">方式 A</span>一条命令从零装好</h4>
 <p>打开终端（macOS 的“终端”；Windows 在开始菜单搜索 <b>PowerShell</b>），粘贴下面这一行并回车。<b>不需要先装 Git，也不需要先克隆。</b></p>
 <div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</pre></div>
 <p>在中国大陆想用国内镜像、或想暂不下载约 2.5 GB 的 Lab 2 Skills 时，改用带参数的写法（参数含义见下方“参数”）：</p>
 <div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已复制" data-failed="请手动选择复制">复制</button></div><pre>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</pre></div>
-<div class="note"><b>会遇到的提示</b>macOS 装 Homebrew 时要输入这台 Mac 的<b>登录密码</b>（输入时不显示字符）。Windows 上 winget 可能弹出几次管理员确认，点<b>“是”</b>。Copilot CLI 还没登录时，脚本会停下请你<b>在浏览器里登录</b>，用 0.0 登记的账号完成即可。第一次运行要下载几 GB，<mark>请在课前完成</mark>。</div>
+<div class="note"><b>会遇到的提示</b>macOS 装 Homebrew 时要输入这台 Mac 的<b>登录密码</b>（输入时不显示字符）。Windows 上 winget 可能弹出几次管理员确认，点<b>“是”</b>；<mark>没有管理员权限的看上面的重点框</mark>。Copilot CLI 还没登录时，脚本会停下请你<b>在浏览器里登录</b>，用 0.0 登记的账号完成即可。第一次运行要下载几 GB，<mark>请在课前完成</mark>。</div>
 <div class="note"><b>运行完之后</b>Windows 的 PowerShell 会停在课程根目录；macOS 请运行 <code>cd ~/Demo-GH/gh_app_workshop</code>。<b>之后所有命令都在课程根目录运行。</b></div>
 <details class="more os-win" id="zh-s0-2-fallback"><summary>Windows：粘贴后报“赋值表达式无效”时的备用写法</summary>
 <p>说明拿到的是 2026-12-02 之前的旧脚本（开头有隐藏的 BOM 字符）。先等几分钟重试原命令；仍报错时，用下面的写法，它先去掉 BOM 再运行：</p>
@@ -298,6 +320,7 @@ Set-Location gh_app_workshop</pre></div>
 <div class="table wide"><table><thead><tr><th>情况</th><th>macOS 加</th><th>Windows 加</th></tr></thead><tbody>
 <tr><td>在中国大陆，下载慢：pip、npm、Playwright 改用国内镜像</td><td><code>--china</code></td><td><code>-China</code></td></tr>
 <tr><td>暂不做 Lab 2：跳过约 2.5 GB 的 HyperFrames Skills，<b>Lab 2 前不加参数再运行一次</b></td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
+<tr><td>账号是管理员但拿不到确认密码：全部装到当前用户目录（非管理员账号会自动这样做）</td><td>—</td><td><code>-NoAdmin</code></td></tr>
 <tr><td>只检查、不安装（仅 B3）</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
 </tbody></table></div>
 <details class="more"><summary>脚本会装哪些工具（参考）</summary>
@@ -379,6 +402,9 @@ copilot.cmd plugin install hyperframes@hyperframes
 <tr><td><code>Activate.ps1</code> 或 <code>python.exe</code> <b>无法识别</b></td><td><code>.venv</code> 没建成（常见于刚用 winget 装完 Python，当前窗口找不到 <code>py</code>）</td><td>再运行一次安装脚本，它会刷新 PATH 并重建 <code>.venv</code></td></tr>
 <tr><td><code>py</code> 无法识别 / <b>Python was not found</b></td><td>Python 刚装好、当前窗口不知道；或打开了应用商店的 Python 占位程序</td><td>新开 PowerShell；或直接再运行安装脚本</td></tr>
 <tr><td>赋值表达式无效 / <code>InvalidLeftHandSide</code></td><td>下载到了旧版 <code>bootstrap.ps1</code></td><td>等几分钟重试；仍报错用 0.2 的<a href="#zh-s0-2-fallback">备用写法</a></td></tr>
+<tr><td>弹出管理员确认但<b>没有密码</b>，或 winget 报<b>需要管理员</b></td><td>账号没有管理员权限，或拿不到确认密码</td><td>点“否”，在命令后加 <code>-NoAdmin</code> 重新运行，见 0.2 的<a href="#zh-s0-2-noadmin">没有管理员权限</a></td></tr>
+<tr><td><b>Billing setup required</b> / usage blocked / 看不到 GPT-6 Luna</td><td>账号同时属于公司等其他有 Copilot 的组织</td><td>按 0.0 的<a href="#zh-s0-0-org">切换到课程的计费</a>，Usage billed to 选 miruth</td></tr>
+<tr><td>注册 GitHub 页面显示 <b>blocked</b></td><td>浏览器扩展、缓存或网络拦截</td><td>用无痕 / InPrivate 窗口打开 <code>github.com/signup</code>，见 0.0 第 1 步</td></tr>
 <tr><td><code>Not authenticated</code></td><td>Copilot CLI 没登录，或账号还没有课程授权</td><td><code>copilot login</code>，再运行安装命令；仍不行回 0.0 点 Recheck status</td></tr>
 <tr><td><code>SDK protocol version mismatch</code></td><td>课程代码是 2026-11-29 之前的旧版</td><td>课程根目录 <code>git pull</code>，再运行安装命令</td></tr>
 <tr><td><code>cd: no such file … 。。</code></td><td>输入法在中文状态，打出了全角句号</td><td>切到英文输入法，返回上一级是 <code>cd ..</code></td></tr>
@@ -876,6 +902,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <h3 id="zh-a-version">G · 版本与实跑记录</h3>
 <p>实跑时间 2026-11-25 至 11-26（美国太平洋时间），Mac mini（Apple 芯片，macOS）。GitHub Copilot App（当日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 插件 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。课程仓库 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截图中的账号名、会话 ID 和本机路径已打码，macOS 菜单栏已裁掉。</p>
 <p>2026-11-29 更新：新增 0.0（Launchpad 加入课程团队）；补充 Windows 与国内镜像的安装方法（感谢同事实跑反馈）；修复全局 Copilot CLI 升级后 SDK 协议不匹配的问题，并加入 0.5 报错对照表。</p>
+<p>2026-12-06 更新：0.0 的必填项加红色“必填 / 必做”标记和重点框；补充 GitHub 注册页显示 blocked 时用无痕 / InPrivate 窗口、已有公司 Copilot 时切换 Usage billed to；安装脚本支持没有管理员权限的电脑（Windows 自动装到用户目录，可加 <code>-NoAdmin</code>）（感谢现场反馈）。</p>
 <p>2026-12-02 更新：第 0 章重新编排：0.2 改为“方式 A 一条命令 / 方式 B 分步做”二选一，原 0.3、0.4 并入 0.2；检查表与登录为 0.3，报错速查为 0.4，App 设置顺延为 0.5–0.8。安装脚本会自动登录 Copilot CLI，并在 Windows 上为当前用户设置 RemoteSigned 执行策略，解决 <code>copilot</code> 被禁止运行的问题；补充 worktree 中 <code>No module named pytest</code> 的排障（感谢学员实跑反馈）。</p>
 <p>2026-12-01 更新：第 0 章改为“一条命令从零装好”：粘贴一行即可批量安装 Git、Python、Node.js、FFmpeg、克隆课程并装好其余部分（分步做法保留在 0.3、0.4）。课程仓库新增 <code>scripts/bootstrap.sh</code>、<code>scripts/bootstrap.ps1</code>、<code>scripts/setup.sh</code>、<code>scripts/setup.ps1</code> 和自检 <code>tools/doctor.py</code>，解决 Windows 上 winget 装完 Python 后同一窗口找不到、<code>.venv</code> 没建成却没发现的问题（感谢学员实跑反馈）。Windows 脚本按 PowerShell 5.1 写成，尚未在 Windows 实机截图。</p>
 </article>
@@ -927,21 +954,37 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <h3 id="tw-s0-0">0.0 用 Launchpad 把你的 GitHub 帳號加入課程團隊</h3>
 <p>課程用的 Copilot 授權和 GPT-6 Luna 來自 ITD 的 GitHub 企業。先在 Launchpad 登記你的 GitHub 使用者名稱，系統會把你加入課程團隊。</p>
 <p class="why"><b>為什麼</b>你的個人 GitHub 帳號預設沒有課程的 Copilot 授權和模型。加入團隊後，後面安裝的 App 和 CLI 才能用這個帳號呼叫 GPT-6 Luna。</p>
-<ol><li><b>準備 GitHub 帳號</b>：沒有的話先在 <a href="https://github.com/signup">github.com/signup</a> 註冊。登入 github.com 後，點右上角頭像，選單頂部顯示的就是你的<b>使用者名稱</b>（不是郵箱，也不是顯示名）。</li>
-<li><b>登入 Launchpad</b>：開啟 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，填三項後點 <b>Sign in</b>：
-<ul><li><b>Workshop ID</b>：本場工作坊的編號，由講師提供。</li>
-<li><b>Student ID</b>：講師分配給你個人的編號（形如 <code>student-001</code>），每人一個，不要和別人共用。</li>
-<li><b>Invite code</b>：講師提供的邀請碼。</li></ul></li></ol>
+<div class="key"><b>重點 · 這一步有 4 處必填，漏一處後面全部用不了</b>
+<ol class="must"><li><span class="req">必填</span>Launchpad 登入的 <mark>Workshop ID、Student ID、Invite code</mark>（講師提供）</li>
+<li><span class="req">必填</span>Get GitHub Copilot 頁的 <mark>GitHub username</mark>（是使用者名稱，不是郵箱）</li>
+<li><span class="req">必做</span>到郵箱或 github.com 通知裡 <mark>Accept 邀請</mark></li>
+<li><span class="req">必做</span>等一兩分鐘點 <mark>Recheck status</mark>，直到顯示 Team membership active</li></ol></div>
+
+<p><b>第 1 步 · 準備 GitHub 帳號。</b>已有帳號的，登入 github.com，點右上角頭像，選單頂部顯示的就是你的<b>使用者名稱</b>（不是郵箱，也不是顯示名），記下來。</p>
+<div class="warn"><b>還沒有帳號？</b>開啟 <a href="https://github.com/signup">github.com/signup</a> 註冊。<mark>頁面顯示 blocked 或打不開時，改用瀏覽器的無痕 / InPrivate 視窗開啟</mark>：Edge、Chrome 按 <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>N</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>，Safari 按 <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>N</kbd>，在新視窗裡貼上 <code>github.com/signup</code>。仍然被攔，就用手機流量或手機瀏覽器註冊。註冊要驗證郵箱，請用你現場能收信的郵箱。</div>
+
+<p><b>第 2 步 · 登入 Launchpad。</b>開啟 <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>，三項都填好後點 <b>Sign in</b>：</p>
+<div class="table fill"><table><thead><tr><th>欄位</th><th>填什麼</th><th>從哪來</th></tr></thead><tbody>
+<tr><td><span class="req">必填</span><b>Workshop ID</b></td><td>本場工作坊的編號</td><td>講師</td></tr>
+<tr><td><span class="req">必填</span><b>Student ID</b></td><td>你個人的編號，形如 <code>student-001</code>。<mark>每人一個，不要和別人共用</mark></td><td>講師分配</td></tr>
+<tr><td><span class="req">必填</span><b>Invite code</b></td><td>邀請碼</td><td>講師</td></tr>
+</tbody></table></div>
 <figure class="shot"><img src="../img/lab-manual/0.0a-launchpad-sign-in-focus.webp" alt="Launchpad 登入頁：Workshop ID、Student ID、Invite code（學員編號已打碼）。" loading="lazy"><figcaption>Launchpad 登入頁：Workshop ID、Student ID、Invite code（學員編號已打碼）。</figcaption></figure>
-<ol start="3"><li><b>進入課程</b>：登入後看到歡迎頁和課程卡片 <b>GitHub Copilot App 實操課程</b>。<b>Read course</b> 開啟的就是本手冊；點 <b>GitHub Copilot</b> 進入帳號登記頁。</li></ol>
+<p><b>第 3 步 · 進入課程。</b>登入後看到歡迎頁和課程卡片 <b>GitHub Copilot App 實操課程</b>。<b>Read course</b> 開啟的就是本手冊；點 <b>GitHub Copilot</b> 進入帳號登記頁。</p>
 <figure class="shot"><img src="../img/lab-manual/0.0b-launchpad-dashboard-focus.webp" alt="歡迎頁：課程卡片下有 Read course 和 GitHub Copilot 兩個入口。" loading="lazy"><figcaption>歡迎頁：課程卡片下有 Read course 和 GitHub Copilot 兩個入口。</figcaption></figure>
-<ol start="4"><li><b>登記 GitHub 使用者名稱</b>：在 <b>Get GitHub Copilot</b> 頁的 <b>GitHub username</b> 填入第 1 步看到的使用者名稱並提交。成功後顯示 <b>Team membership active</b>，左側是你加入的企業（<code>miruth</code>）和團隊（<code>ent:itd</code>）。</li>
-<li><b>接受邀請</b>：如果 GitHub 給你發了企業或組織的邀請（郵箱或 github.com 右上角通知），點開並 <b>Accept</b>。</li>
-<li><b>確認授權</b>：頁面提示團隊成員身份不等於已經分到 Copilot 席位。等一兩分鐘後點 <b>Recheck status</b>，再按 0.1 在 App 裡確認能看到 GPT-6 Luna。</li></ol>
+<p><b>第 4 步 · <span class="req">必填</span>登記 GitHub 使用者名稱。</b>在 <b>Get GitHub Copilot</b> 頁的 <b>GitHub username</b> 填入第 1 步的使用者名稱並提交。成功後顯示 <b>Team membership active</b>，左側是企業（<code>miruth</code>）和團隊（<code>ent:itd</code>）。</p>
+<p><b>第 5 步 · <span class="req">必做</span>接受邀請。</b>GitHub 會把企業或組織的邀請發到你的郵箱和 github.com 右上角的通知裡，點開並 <b>Accept</b>。<mark>不點 Accept，就分不到 Copilot 席位。</mark></p>
+<p><b>第 6 步 · <span class="req">必做</span>確認授權。</b>團隊成員身份不等於已經分到席位。等一兩分鐘點 <b>Recheck status</b>，再按 0.1 在 App 裡確認能看到 GPT-6 Luna。</p>
 <figure class="shot"><img src="../img/lab-manual/0.0c-launchpad-copilot-focus.webp" alt="Get GitHub Copilot 頁：GitHub enterprise = miruth，Team = ent:itd，狀態 Team membership active（使用者名稱已打碼）。" loading="lazy"><figcaption>Get GitHub Copilot 頁：GitHub enterprise = miruth，Team = ent:itd，狀態 Team membership active（使用者名稱已打碼）。</figcaption></figure>
 <div class="check"><b>檢查</b>頁面顯示 <b>Team membership active</b>；之後在 0.1 用<b>同一個</b> GitHub 帳號登入 App，模型列表裡有 GPT-6 Luna。</div>
-<div class="warn"><b>注意</b>使用者名稱填錯或繫結了別的帳號，頁面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，請找講師重置繫結。<b>Retry same account</b> 只會對同一個帳號重新提交。</div>
-<div class="note"><b>多個組織</b>如果你的 GitHub 帳號同時屬於其他有 Copilot 的組織，App 可能提示 “Billing setup required” 或 usage blocked。開啟 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>，在 <b>Usage billed to</b> 選 <b>miruth</b> 後重試。</div>
+<div class="warn"><b>填錯了使用者名稱</b>頁面提示 “Wrong account? Ask your administrator to reset this binding.”：你不能自己改，請找講師重置繫結。<b>Retry same account</b> 只會對同一個帳號重新提交。</div>
+
+<h4 id="tw-s0-0-org">已有公司或其他組織的 Copilot：切換到課程的計費</h4>
+<p>你的 GitHub 帳號如果已經屬於別的有 Copilot 的組織（例如公司），加入課程後就同時有兩份授權。App 可能提示 <b>Billing setup required</b> 或 usage blocked，或者用的是公司的模型列表、看不到 GPT-6 Luna。按下面切換：</p>
+<ol><li>開啟 <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>。</li>
+<li>在 <b>Usage billed to</b> 選 <mark>miruth</mark>。</li>
+<li>回到 App，<b>退出 App 再重新開啟</b>，在模型選單確認有 GPT-6 Luna。終端裡已登入的 Copilot CLI 用的是同一個帳號，不用重新登入。</li></ol>
+<div class="note"><b>課後</b>回公司專案時，把 <b>Usage billed to</b> 改回公司的組織。公司不允許帳號加入外部企業時，用無痕視窗另註冊一個個人帳號參加課程，在 0.1 和 0.3 都用這個新帳號登入。</div>
 
 <h3 id="tw-s0-1">0.1 安裝並登入 App，確認有 GPT-6 Luna</h3>
 <p>從 <a href="https://gh.io/app">gh.io/app</a> 下載 GitHub Copilot App，用 0.0 裡登記的那個 GitHub 帳號登入。點左上角 <b>New</b>，再點輸入框下方的模型按鈕（顯示為 <code>GPT-6 Luna · Medium</code> 之類），展開 <b>Model</b>。</p>
@@ -962,12 +1005,13 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 </div>
 <div class="key"><b>重點</b>兩種方式結果完全一樣，<mark>只做一種</mark>。都可以放心重複執行，已完成的部分會跳過。做完後統一進入 0.3。</div>
 
+<div class="key" id="tw-s0-2-noadmin"><b>重點 · 沒有管理員權限</b><ul><li><b>Windows</b>：<mark>不用做任何事，照常執行方式 A</mark>。腳本發現帳號不是管理員，會把 Python、Git、Node.js、FFmpeg 都裝到你自己的使用者目錄，不彈管理員確認。帳號是管理員但拿不到確認密碼時，在命令後加 <code>-NoAdmin</code>（寫法見下方“參數”）。</li><li><b>macOS</b>：第一次裝 Homebrew <mark>必須用管理員帳號</mark>。不是管理員時腳本會停下，並列印兩行命令；請 IT 或有管理員帳號的同事在這臺 Mac 上執行，之後你再執行方式 A。</li></ul></div>
 <h4 class="opt-h"><span class="badge">方式 A</span>一條命令從零裝好</h4>
 <p>開啟終端（macOS 的“終端”；Windows 在開始選單搜尋 <b>PowerShell</b>），貼上下面這一行並回車。<b>不需要先裝 Git，也不需要先克隆。</b></p>
 <div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</pre></div>
 <p>在中國大陸想用國內映象、或想暫不下載約 2.5 GB 的 Lab 2 Skills 時，改用帶參數的寫法（參數含義見下方“參數”）：</p>
 <div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="已複製" data-failed="請手動選擇複製">複製</button></div><pre>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</pre></div>
-<div class="note"><b>會遇到的提示</b>macOS 裝 Homebrew 時要輸入這臺 Mac 的<b>登入密碼</b>（輸入時不顯示字元）。Windows 上 winget 可能彈出幾次管理員確認，點<b>“是”</b>。Copilot CLI 還沒登入時，腳本會停下請你<b>在瀏覽器裡登入</b>，用 0.0 登記的帳號完成即可。第一次執行要下載幾 GB，<mark>請在課前完成</mark>。</div>
+<div class="note"><b>會遇到的提示</b>macOS 裝 Homebrew 時要輸入這臺 Mac 的<b>登入密碼</b>（輸入時不顯示字元）。Windows 上 winget 可能彈出幾次管理員確認，點<b>“是”</b>；<mark>沒有管理員權限的看上面的重點框</mark>。Copilot CLI 還沒登入時，腳本會停下請你<b>在瀏覽器裡登入</b>，用 0.0 登記的帳號完成即可。第一次執行要下載幾 GB，<mark>請在課前完成</mark>。</div>
 <div class="note"><b>執行完之後</b>Windows 的 PowerShell 會停在課程根目錄；macOS 請執行 <code>cd ~/Demo-GH/gh_app_workshop</code>。<b>之後所有命令都在課程根目錄執行。</b></div>
 <details class="more os-win" id="tw-s0-2-fallback"><summary>Windows：貼上後報“賦值表示式無效”時的備用寫法</summary>
 <p>說明拿到的是 2026-12-02 之前的舊腳本（開頭有隱藏的 BOM 字元）。先等幾分鐘重試原命令；仍報錯時，用下面的寫法，它先去掉 BOM 再執行：</p>
@@ -1002,6 +1046,7 @@ Set-Location gh_app_workshop</pre></div>
 <div class="table wide"><table><thead><tr><th>情況</th><th>macOS 加</th><th>Windows 加</th></tr></thead><tbody>
 <tr><td>在中國大陸，下載慢：pip、npm、Playwright 改用國內映象</td><td><code>--china</code></td><td><code>-China</code></td></tr>
 <tr><td>暫不做 Lab 2：跳過約 2.5 GB 的 HyperFrames Skills，<b>Lab 2 前不加參數再執行一次</b></td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
+<tr><td>帳號是管理員但拿不到確認密碼：全部裝到當前使用者目錄（非管理員帳號會自動這樣做）</td><td>—</td><td><code>-NoAdmin</code></td></tr>
 <tr><td>只檢查、不安裝（僅 B3）</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
 </tbody></table></div>
 <details class="more"><summary>腳本會裝哪些工具（參考）</summary>
@@ -1083,6 +1128,9 @@ copilot.cmd plugin install hyperframes@hyperframes
 <tr><td><code>Activate.ps1</code> 或 <code>python.exe</code> <b>無法識別</b></td><td><code>.venv</code> 沒建成（常見於剛用 winget 裝完 Python，當前視窗找不到 <code>py</code>）</td><td>再執行一次安裝腳本，它會重新整理 PATH 並重建 <code>.venv</code></td></tr>
 <tr><td><code>py</code> 無法識別 / <b>Python was not found</b></td><td>Python 剛裝好、當前視窗不知道；或開啟了應用商店的 Python 佔位程式</td><td>新開 PowerShell；或直接再執行安裝腳本</td></tr>
 <tr><td>賦值表示式無效 / <code>InvalidLeftHandSide</code></td><td>下載到了舊版 <code>bootstrap.ps1</code></td><td>等幾分鐘重試；仍報錯用 0.2 的<a href="#tw-s0-2-fallback">備用寫法</a></td></tr>
+<tr><td>彈出管理員確認但<b>沒有密碼</b>，或 winget 報<b>需要管理員</b></td><td>帳號沒有管理員權限，或拿不到確認密碼</td><td>點“否”，在命令後加 <code>-NoAdmin</code> 重新執行，見 0.2 的<a href="#tw-s0-2-noadmin">沒有管理員權限</a></td></tr>
+<tr><td><b>Billing setup required</b> / usage blocked / 看不到 GPT-6 Luna</td><td>帳號同時屬於公司等其他有 Copilot 的組織</td><td>按 0.0 的<a href="#tw-s0-0-org">切換到課程的計費</a>，Usage billed to 選 miruth</td></tr>
+<tr><td>註冊 GitHub 頁面顯示 <b>blocked</b></td><td>瀏覽器擴充功能、快取或網路攔截</td><td>用無痕 / InPrivate 視窗開啟 <code>github.com/signup</code>，見 0.0 第 1 步</td></tr>
 <tr><td><code>Not authenticated</code></td><td>Copilot CLI 沒登入，或帳號還沒有課程授權</td><td><code>copilot login</code>，再執行安裝命令；仍不行回 0.0 點 Recheck status</td></tr>
 <tr><td><code>SDK protocol version mismatch</code></td><td>課程程式碼是 2026-11-29 之前的舊版</td><td>課程根目錄 <code>git pull</code>，再執行安裝命令</td></tr>
 <tr><td><code>cd: no such file … 。。</code></td><td>輸入法在中文狀態，打出了全形句號</td><td>切到英文輸入法，返回上一級是 <code>cd ..</code></td></tr>
@@ -1580,6 +1628,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <h3 id="tw-a-version">G · 版本與實跑記錄</h3>
 <p>實跑時間 2026-11-25 至 11-26（美國太平洋時間），Mac mini（Apple 晶片，macOS）。GitHub Copilot App（當日最新版），Copilot CLI 1.0.106，github-copilot-sdk（Python）1.0.22，GPT-6 Luna · Medium · 272K，hyperframes 擴充功能 0.9.96。Python 3.15.2、Node 26.13.0、FFmpeg 9.0.2、Playwright 1.64.0。課程倉庫 <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>。截圖中的帳號名、會話 ID 和本機路徑已打碼，macOS 選單欄已裁掉。</p>
 <p>2026-11-29 更新：新增 0.0（Launchpad 加入課程團隊）；補充 Windows 與國內映象的安裝方法（感謝同事實跑反饋）；修復全域 Copilot CLI 升級後 SDK 協議不匹配的問題，並加入 0.5 報錯對照表。</p>
+<p>2026-12-06 更新：0.0 的必填項加紅色“必填 / 必做”標記和重點框；補充 GitHub 註冊頁顯示 blocked 時用無痕 / InPrivate 視窗、已有公司 Copilot 時切換 Usage billed to；安裝腳本支援沒有管理員權限的電腦（Windows 自動裝到使用者目錄，可加 <code>-NoAdmin</code>）（感謝現場反饋）。</p>
 <p>2026-12-02 更新：第 0 章重新編排：0.2 改為“方式 A 一條命令 / 方式 B 分步做”二選一，原 0.3、0.4 併入 0.2；檢查表與登入為 0.3，報錯速查為 0.4，App 設定順延為 0.5–0.8。安裝腳本會自動登入 Copilot CLI，並在 Windows 上為當前使用者設定 RemoteSigned 執行策略，解決 <code>copilot</code> 被禁止執行的問題；補充 worktree 中 <code>No module named pytest</code> 的排障（感謝學員實跑反饋）。</p>
 <p>2026-12-01 更新：第 0 章改為“一條命令從零裝好”：貼上一行即可批次安裝 Git、Python、Node.js、FFmpeg、克隆課程並裝好其餘部分（分步做法保留在 0.3、0.4）。課程倉庫新增 <code>scripts/bootstrap.sh</code>、<code>scripts/bootstrap.ps1</code>、<code>scripts/setup.sh</code>、<code>scripts/setup.ps1</code> 和自檢 <code>tools/doctor.py</code>，解決 Windows 上 winget 裝完 Python 後同一視窗找不到、<code>.venv</code> 沒建成卻沒發現的問題（感謝學員實跑反饋）。Windows 腳本按 PowerShell 5.1 寫成，尚未在 Windows 實機截圖。</p>
 </article>
@@ -1631,21 +1680,37 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <h3 id="en-s0-0">0.0 Add your GitHub account to the course team with Launchpad</h3>
 <p>The course's Copilot licence and GPT-6 Luna come from ITD's GitHub enterprise. First register your GitHub username in Launchpad, which adds you to the course team.</p>
 <p class="why"><b>Why</b>Your personal GitHub account doesn't have the course's Copilot licence or model. Once you're on the team, the App and CLI you install next can use GPT-6 Luna with that account.</p>
-<ol><li><b>Have a GitHub account ready</b>: if you don't have one, sign up at <a href="https://github.com/signup">github.com/signup</a>. Signed in to github.com, click your avatar at the top right; the name at the top of the menu is your <b>username</b> (not your email or display name).</li>
-<li><b>Sign in to Launchpad</b>: open <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>, fill in three fields and click <b>Sign in</b>:
-<ul><li><b>Workshop ID</b>: this workshop's code, from the instructor.</li>
-<li><b>Student ID</b>: your own number from the instructor (like <code>student-001</code>); one per person, never shared.</li>
-<li><b>Invite code</b>: the code from the instructor.</li></ul></li></ol>
+<div class="key"><b>Key point · 4 required items; miss one and nothing later works</b>
+<ol class="must"><li><span class="req">Required</span>Launchpad sign-in: <mark>Workshop ID, Student ID, Invite code</mark> (from the instructor)</li>
+<li><span class="req">Required</span><mark>GitHub username</mark> on the Get GitHub Copilot page (the username, not your email)</li>
+<li><span class="req">Must do</span><mark>Accept the invitation</mark> in your email or github.com notifications</li>
+<li><span class="req">Must do</span>After a minute or two, click <mark>Recheck status</mark> until it shows Team membership active</li></ol></div>
+
+<p><b>Step 1 · Have a GitHub account ready.</b> If you have one, sign in to github.com and click your avatar at the top right; the name at the top of the menu is your <b>username</b> (not your email or display name). Note it down.</p>
+<div class="warn"><b>No account yet?</b>Sign up at <a href="https://github.com/signup">github.com/signup</a>. <mark>If the page shows "blocked" or won't open, open it in a private / InPrivate window</mark>: in Edge or Chrome press <span class="os-mac"><kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>N</kbd></span><span class="os-win"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></span>, in Safari <kbd>⌘</kbd>+<kbd>⇧</kbd>+<kbd>N</kbd>, then paste <code>github.com/signup</code> into the new window. If it's still blocked, sign up over your phone's data or in your phone's browser. Sign-up sends a verification email, so use an address you can read on the spot.</div>
+
+<p><b>Step 2 · Sign in to Launchpad.</b> Open <a href="https://mykey.itdnd.us/">https://mykey.itdnd.us/</a>, fill in all three fields and click <b>Sign in</b>:</p>
+<div class="table fill"><table><thead><tr><th>Field</th><th>What to enter</th><th>Where it comes from</th></tr></thead><tbody>
+<tr><td><span class="req">Required</span><b>Workshop ID</b></td><td>This workshop's code</td><td>Instructor</td></tr>
+<tr><td><span class="req">Required</span><b>Student ID</b></td><td>Your own number, like <code>student-001</code>. <mark>One per person; never share it</mark></td><td>Assigned by the instructor</td></tr>
+<tr><td><span class="req">Required</span><b>Invite code</b></td><td>The invite code</td><td>Instructor</td></tr>
+</tbody></table></div>
 <figure class="shot"><img src="../img/lab-manual/0.0a-launchpad-sign-in-focus.webp" alt="Launchpad sign-in: Workshop ID, Student ID and Invite code (student ID blurred)." loading="lazy"><figcaption>Launchpad sign-in: Workshop ID, Student ID and Invite code (student ID blurred).</figcaption></figure>
-<ol start="3"><li><b>Open the course</b>: after signing in you see the welcome page and the <b>GitHub Copilot App 实操课程</b> course card. <b>Read course</b> opens this manual; <b>GitHub Copilot</b> opens the account page.</li></ol>
+<p><b>Step 3 · Open the course.</b> After signing in you see the welcome page and the <b>GitHub Copilot App 实操课程</b> course card. <b>Read course</b> opens this manual; <b>GitHub Copilot</b> opens the account page.</p>
 <figure class="shot"><img src="../img/lab-manual/0.0b-launchpad-dashboard-focus.webp" alt="Welcome page: the course card has two links, Read course and GitHub Copilot." loading="lazy"><figcaption>Welcome page: the course card has two links, Read course and GitHub Copilot.</figcaption></figure>
-<ol start="4"><li><b>Register your GitHub username</b>: on the <b>Get GitHub Copilot</b> page, enter the username from step 1 under <b>GitHub username</b> and submit. When it works, the page shows <b>Team membership active</b>, with the enterprise (<code>miruth</code>) and team (<code>ent:itd</code>) on the left.</li>
-<li><b>Accept the invitation</b>: if GitHub sends you an enterprise or organisation invitation (by email or in the notifications at the top right of github.com), open it and click <b>Accept</b>.</li>
-<li><b>Confirm the licence</b>: the page notes that team membership doesn't guarantee a Copilot seat. Wait a minute or two, click <b>Recheck status</b>, then check in 0.1 that the App shows GPT-6 Luna.</li></ol>
+<p><b>Step 4 · <span class="req">Required</span>Register your GitHub username.</b> On the <b>Get GitHub Copilot</b> page, enter the username from step 1 under <b>GitHub username</b> and submit. When it works, the page shows <b>Team membership active</b>, with the enterprise (<code>miruth</code>) and team (<code>ent:itd</code>) on the left.</p>
+<p><b>Step 5 · <span class="req">Must do</span>Accept the invitation.</b> GitHub sends the enterprise or organisation invitation to your email and to the notifications at the top right of github.com: open it and click <b>Accept</b>. <mark>Without Accept you get no Copilot seat.</mark></p>
+<p><b>Step 6 · <span class="req">Must do</span>Confirm the licence.</b> Team membership doesn't guarantee a seat. Wait a minute or two, click <b>Recheck status</b>, then check in 0.1 that the App shows GPT-6 Luna.</p>
 <figure class="shot"><img src="../img/lab-manual/0.0c-launchpad-copilot-focus.webp" alt="Get GitHub Copilot page: GitHub enterprise = miruth, Team = ent:itd, status Team membership active (username blurred)." loading="lazy"><figcaption>Get GitHub Copilot page: GitHub enterprise = miruth, Team = ent:itd, status Team membership active (username blurred).</figcaption></figure>
 <div class="check"><b>Check</b>The page shows <b>Team membership active</b>, and in 0.1 you sign in to the App with the <b>same</b> GitHub account and see GPT-6 Luna in the model list.</div>
-<div class="warn"><b>Watch out</b>If you entered the wrong username or bound another account, the page says "Wrong account? Ask your administrator to reset this binding." You can't change it yourself; ask the instructor to reset it. <b>Retry same account</b> only resubmits the same account.</div>
-<div class="note"><b>Several organisations</b>If your GitHub account also belongs to another organisation with Copilot, the App may say "Billing setup required" or usage blocked. Open <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>, choose <b>miruth</b> under <b>Usage billed to</b>, and try again.</div>
+<div class="warn"><b>Wrong username?</b>The page says "Wrong account? Ask your administrator to reset this binding." You can't change it yourself; ask the instructor to reset it. <b>Retry same account</b> only resubmits the same account.</div>
+
+<h4 id="en-s0-0-org">Already have Copilot from your company or another organisation: switch billing to the course</h4>
+<p>If your GitHub account already belongs to another organisation with Copilot (your company, say), joining the course gives you two licences. The App may say <b>Billing setup required</b> or usage blocked, or show your company's model list without GPT-6 Luna. Switch like this:</p>
+<ol><li>Open <a href="https://github.com/settings/copilot/features">github.com/settings/copilot/features</a>.</li>
+<li>Under <b>Usage billed to</b>, choose <mark>miruth</mark>.</li>
+<li>Back in the App, <b>quit and reopen it</b>, then check the model menu for GPT-6 Luna. A Copilot CLI already signed in in the terminal uses the same account and needs no new sign-in.</li></ol>
+<div class="note"><b>After the course</b>Set <b>Usage billed to</b> back to your company's organisation for company work. If your company doesn't allow the account to join an outside enterprise, sign up for a separate personal account in a private window and use it in 0.1 and 0.3.</div>
 
 <h3 id="en-s0-1">0.1 Install and sign in to the App, check for GPT-6 Luna</h3>
 <p>Download the GitHub Copilot App from <a href="https://gh.io/app">gh.io/app</a> and sign in with the GitHub account you registered in 0.0. Click <b>New</b> at the top left, then the model button under the prompt box (it reads something like <code>GPT-6 Luna · Medium</code>) and open <b>Model</b>.</p>
@@ -1666,12 +1731,13 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 </div>
 <div class="key"><b>Key point</b>Both ways end in exactly the same state, so <mark>do only one</mark>. Both are safe to run again; finished parts are skipped. Then everyone continues at 0.3.</div>
 
+<div class="key" id="en-s0-2-noadmin"><b>Key point · no administrator rights</b><ul><li><b>Windows</b>: <mark>nothing extra to do; run Way A as usual</mark>. When the account isn't an administrator, the script installs Python, Git, Node.js and FFmpeg into your own user folders, with no admin prompt. If the account is an administrator but you can't get the approval password, add <code>-NoAdmin</code> to the command (see "Options" below).</li><li><b>macOS</b>: installing Homebrew the first time <mark>needs an administrator account</mark>. Without one the script stops and prints two lines; ask IT or a colleague with an admin account on this Mac to run them, then run Way A yourself.</li></ul></div>
 <h4 class="opt-h"><span class="badge">Way A</span>One command installs everything</h4>
 <p>Open a terminal (Terminal on macOS; on Windows, search the Start menu for <b>PowerShell</b>), paste this line and press Return. <b>You don't need Git or a clone first.</b></p>
 <div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1 | iex</pre></div>
 <p>To use mainland-China mirrors, or to skip the 2.5 GB Lab 2 Skills download for now, use the form with options (see "Options" below):</p>
 <div class="code cmd os-mac"><div class="head"><span>macOS</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>curl -fsSL https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.sh | bash -s -- --china --skip-skills</pre></div><div class="code cmd os-win"><div class="head"><span>Windows PowerShell</span><button type="button" class="copy" data-done="Copied" data-failed="Select to copy">Copy</button></div><pre>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/ITD-NextDimension/gh_app_workshop/main/scripts/bootstrap.ps1))) -China -SkipSkills</pre></div>
-<div class="note"><b>Prompts you will see</b>On macOS, installing Homebrew asks for your Mac <b>login password</b> (nothing shows while you type). On Windows, winget may ask for administrator approval a few times: click <b>Yes</b>. If the Copilot CLI isn't signed in yet, the script pauses and asks you to <b>sign in in the browser</b> with the account from 0.0. The first run downloads several GB, so <mark>do it before class</mark>.</div>
+<div class="note"><b>Prompts you will see</b>On macOS, installing Homebrew asks for your Mac <b>login password</b> (nothing shows while you type). On Windows, winget may ask for administrator approval a few times: click <b>Yes</b>; <mark>without admin rights, see the key point above</mark>. If the Copilot CLI isn't signed in yet, the script pauses and asks you to <b>sign in in the browser</b> with the account from 0.0. The first run downloads several GB, so <mark>do it before class</mark>.</div>
 <div class="note"><b>Afterwards</b>On Windows, PowerShell is left in the course root; on macOS run <code>cd ~/Demo-GH/gh_app_workshop</code>. <b>Every later command runs in the course root.</b></div>
 <details class="more os-win" id="en-s0-2-fallback"><summary>Windows: fallback if pasting it fails with an invalid assignment</summary>
 <p>You got the script from before 2026-12-02, which started with a hidden BOM character. Wait a few minutes and retry the original command first; if it still fails, use this form, which strips the BOM before running:</p>
@@ -1706,6 +1772,7 @@ Set-Location gh_app_workshop</pre></div>
 <div class="table wide"><table><thead><tr><th>Situation</th><th>macOS add</th><th>Windows add</th></tr></thead><tbody>
 <tr><td>In mainland China with slow downloads: mirrors for pip, npm and Playwright</td><td><code>--china</code></td><td><code>-China</code></td></tr>
 <tr><td>Not doing Lab 2 yet: skip the 2.5 GB HyperFrames Skills, and <b>run again without it before Lab 2</b></td><td><code>--skip-skills</code></td><td><code>-SkipSkills</code></td></tr>
+<tr><td>An administrator account but no approval password: install everything for this user (non-admin accounts do this automatically)</td><td>—</td><td><code>-NoAdmin</code></td></tr>
 <tr><td>Check only, install nothing (B3 only)</td><td><code>--no-install</code></td><td><code>-NoInstall</code></td></tr>
 </tbody></table></div>
 <details class="more"><summary>What the scripts install (reference)</summary>
@@ -1787,6 +1854,9 @@ A new terminal doesn't pick up <code>.venv</code> by itself; <code>No module nam
 <tr><td><code>Activate.ps1</code> or <code>python.exe</code> <b>not recognized</b></td><td><code>.venv</code> was never created (often: Python was just installed with winget and <code>py</code> isn't found in that window)</td><td>Run the setup script again; it reloads PATH and rebuilds <code>.venv</code></td></tr>
 <tr><td><code>py</code> not recognized / <b>Python was not found</b></td><td>Python was just installed and this window doesn't know it, or the Microsoft Store stub opened</td><td>Open a new PowerShell, or run the setup script again</td></tr>
 <tr><td>Assignment expression not valid / <code>InvalidLeftHandSide</code></td><td>You downloaded the old <code>bootstrap.ps1</code></td><td>Wait a few minutes and retry; if it persists, use the <a href="#en-s0-2-fallback">fallback</a> in 0.2</td></tr>
+<tr><td>An admin prompt appears but you have <b>no password</b>, or winget says it <b>needs administrator</b></td><td>The account has no admin rights, or you can't get the approval password</td><td>Click No and run again with <code>-NoAdmin</code> added; see <a href="#en-s0-2-noadmin">no administrator rights</a> in 0.2</td></tr>
+<tr><td><b>Billing setup required</b> / usage blocked / no GPT-6 Luna</td><td>The account also belongs to another organisation with Copilot, such as your company</td><td>Follow <a href="#en-s0-0-org">switch billing to the course</a> in 0.0: choose miruth under Usage billed to</td></tr>
+<tr><td>GitHub sign-up page shows <b>blocked</b></td><td>A browser extension, cached data or the network blocks it</td><td>Open <code>github.com/signup</code> in a private / InPrivate window; see step 1 of 0.0</td></tr>
 <tr><td><code>Not authenticated</code></td><td>The Copilot CLI isn't signed in, or the account has no course seat yet</td><td><code>copilot login</code>, then run the setup command again; if it persists, go back to 0.0 and click Recheck status</td></tr>
 <tr><td><code>SDK protocol version mismatch</code></td><td>Course code from before 2026-11-29</td><td><code>git pull</code> in the course root, then run the setup command again</td></tr>
 <tr><td><code>cd: no such file … 。。</code></td><td>The input method was in Chinese mode and typed full-width dots</td><td>Switch to English input; going up one level is <code>cd ..</code></td></tr>
@@ -2285,6 +2355,7 @@ git clean -fd -- Lab1 Lab2 Lab3 Lab4</pre></div>
 <h3 id="en-a-version">G · Versions and run record</h3>
 <p>Run on 2026-11-25 to 11-26 (US Pacific time) on a Mac mini (Apple silicon, macOS). GitHub Copilot App (latest that day), Copilot CLI 1.0.106, github-copilot-sdk (Python) 1.0.22, GPT-6 Luna · Medium · 272K, hyperframes plugin 0.9.96. Python 3.15.2, Node 26.13.0, FFmpeg 9.0.2, Playwright 1.64.0. Course repository: <a href="https://github.com/ITD-NextDimension/gh_app_workshop">ITD-NextDimension/gh_app_workshop</a>. Account names, session IDs and local paths in screenshots are blurred, and the macOS menu bar is cropped.</p>
 <p>Updated 2026-11-29: new step 0.0 (joining the course team with Launchpad); Windows and mainland-China install alternatives (thanks to a colleague's test run); a fix for the SDK protocol mismatch after the global Copilot CLI updates, with an error table in 0.5.</p>
+<p>Updated 2026-12-06: required items in 0.0 now carry red "Required / Must do" tags and a key-point box; added a private / InPrivate window for a blocked GitHub sign-up page and switching Usage billed to for people who already have company Copilot; the setup scripts now work without administrator rights (Windows installs per user automatically, or with <code>-NoAdmin</code>) (thanks to on-site feedback).</p>
 <p>Updated 2026-12-02: Chapter 0 reorganized. 0.2 is now a choice between Way A (one command) and Way B (step by step), absorbing the old 0.3 and 0.4; the checklist and sign-in are 0.3, the error table is 0.4, and the App setup moves to 0.5–0.8. The setup script now signs in the Copilot CLI and, on Windows, sets the RemoteSigned execution policy for the current user so <code>copilot</code> is no longer blocked. Added help for <code>No module named pytest</code> in worktrees (thanks to learner feedback).</p>
 <p>Updated 2026-12-01: Chapter 0 now starts with one pasted command that installs Git, Python, Node.js and FFmpeg in one batch, clones the course and installs the rest (the step-by-step way stays in 0.3 and 0.4). The course repository gained <code>scripts/bootstrap.sh</code>, <code>scripts/bootstrap.ps1</code>, <code>scripts/setup.sh</code>, <code>scripts/setup.ps1</code> and the <code>tools/doctor.py</code> check, fixing the Windows case where Python installed by winget isn't found in the same window and a missing <code>.venv</code> goes unnoticed (thanks to learner feedback). The Windows script targets PowerShell 5.1 and has no Windows screenshots yet.</p>
 </article>
